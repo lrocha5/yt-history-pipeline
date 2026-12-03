@@ -11,6 +11,10 @@ on:
       publish:
         description: "youtube | drive | none (empty = repo variable PUBLISH_MODE)"
         required: false
+      smoke:
+        description: "Smoke test: real voice + render of the sample script, no Claude, no publish"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -63,11 +67,17 @@ jobs:
       - name: Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code
 
+      - name: Smoke test (sample script, real TTS, no publish)
+        if: ${{ inputs.smoke }}
+        run: python -m pipeline.run --script-file tests/fixtures/sample_script.json --publish none
+
       - name: Check secrets
+        if: ${{ !inputs.smoke }}
         run: |
           test -n "$CLAUDE_CODE_OAUTH_TOKEN" || { echo "::error::Missing secret CLAUDE_CODE_OAUTH_TOKEN (run 'claude setup-token')"; exit 1; }
 
       - name: Make the episode
+        if: ${{ !inputs.smoke }}
         run: python -m pipeline.run ${{ inputs.topic && format('--topic {0}', inputs.topic) || '' }}
 
       - name: Keep the files (video, thumbnail, metadata)
@@ -87,7 +97,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Save backlog and episode metadata
-        if: always()
+        if: ${{ always() && !inputs.smoke }}
         run: |
           git config user.name "erased-page-bot"
           git config user.email "actions@users.noreply.github.com"
