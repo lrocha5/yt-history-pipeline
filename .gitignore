@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+client_secret*.json
+token*.json
+.env
+
+# heavy per-episode outputs (kept as workflow artifacts / on Drive / on YouTube)
+episodes/*/final.mp4
+episodes/*/audio/
+episodes/*/video/
+episodes/*/fonts/
+episodes/*/paper.png
+episodes/*/thumbnail.html
+episodes/*/description.txt

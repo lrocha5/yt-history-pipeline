@@ -1,0 +1,103 @@
+# Episode backlog. The pipeline takes the first item with status: todo.
+# The weekly "topics" workflow appends new researched ideas and re-ranks this list.
+topics:
+  - id: geta-damnatio
+    pillar: erased
+    working_title: "The Emperor Rome Was Forbidden to Remember"
+    angle: "Caracalla murders his brother Geta in 211 AD and orders his name and face removed across the empire; the Severan Tondo with the scraped-out face."
+    status: todo
+  - id: hatshepsut-erasure
+    pillar: erased
+    working_title: "Why Egypt Chiseled Away Its Greatest Female Pharaoh"
+    angle: "Hatshepsut's monuments defaced decades after her death under Thutmose III; why the timing matters."
+    status: todo
+  - id: herostratus
+    pillar: erased
+    working_title: "The Man Ephesus Banned You From Naming"
+    angle: "Herostratus burns the Temple of Artemis in 356 BC for fame; the city makes saying his name a crime."
+    status: todo
+  - id: yezhov-photo
+    pillar: erased
+    working_title: "The Man Stalin Removed From a Photograph"
+    angle: "Nikolai Yezhov, head of the NKVD, executed in 1940 and retouched out of the canal photo with Stalin."
+    status: todo
+  - id: marino-faliero
+    pillar: erased
+    working_title: "The Black Shroud in Venice's Hall of Doges"
+    angle: "Doge Marino Faliero beheaded in 1355 for a coup; his portrait replaced with a painted black cloth."
+    status: todo
+  - id: akhenaten-amarna
+    pillar: erased
+    working_title: "The Pharaoh Egypt Called 'That Criminal'"
+    angle: "Akhenaten's religious revolution, Amarna abandoned, his name removed from king lists."
+    status: todo
+  - id: sejanus
+    pillar: erased
+    working_title: "From Rome's Second Man to Unperson in One Day"
+    angle: "Sejanus in 31 AD: the Senate letter from Tiberius, the execution, statues torn down."
+    status: todo
+  - id: year-without-summer
+    pillar: forgotten
+    working_title: "1816: The Year Summer Never Came"
+    angle: "Tambora's 1815 eruption, snow in June in New England, famine in Europe; why nobody knew the cause then."
+    status: todo
+  - id: london-beer-flood
+    pillar: forgotten
+    working_title: "The Day a Wave of Beer Hit London"
+    angle: "Meux brewery vat failure in St Giles, 1814; eight dead; the inquest ruled it an act of God."
+    status: todo
+  - id: carrington-event
+    pillar: forgotten
+    working_title: "1859: The Night the Telegraph Lines Caught Fire"
+    angle: "The Carrington solar storm, auroras near the tropics, telegraphs running without batteries."
+    status: todo
+  - id: halifax-explosion
+    pillar: forgotten
+    working_title: "The Biggest Explosion Before the Atomic Bomb"
+    angle: "Halifax Harbour, 6 December 1917, the Mont-Blanc and the Imo; Vince Coleman's telegraph warning."
+    status: todo
+  - id: cambyses-army
+    pillar: mystery
+    working_title: "The Persian Army the Desert Swallowed"
+    angle: "Herodotus's account of 50,000 soldiers lost in a sandstorm; the evidence for and against."
+    status: todo
+  - id: roanoke
+    pillar: mystery
+    working_title: "Croatoan: What Really Happened at Roanoke"
+    angle: "John White returns in 1590 to an empty colony; the archaeology at Hatteras and Site X."
+    status: todo
+  - id: mary-celeste
+    pillar: mystery
+    working_title: "The Ship Found Sailing With No One Aboard"
+    angle: "Mary Celeste found in 1872; separating the facts from Conan Doyle's fiction that replaced them."
+    status: todo
+  - id: library-ashurbanipal
+    pillar: erased
+    working_title: "The Fire That Saved a Library"
+    angle: "Nineveh sacked in 612 BC; the clay tablets baked hard by the fire; rediscovery in the 1850s."
+    status: todo
+  - id: princes-in-tower
+    pillar: mystery
+    working_title: "Two Princes Walked Into the Tower and Vanished"
+    angle: "Edward V and Richard of Shrewsbury, 1483; the 1674 bones; competing suspects."
+    status: todo
+  - id: tunguska
+    pillar: mystery
+    working_title: "Something Flattened 80 Million Trees in Siberia"
+    angle: "Tunguska 1908, the delayed 1927 Kulik expedition, airburst evidence."
+    status: todo
+  - id: antikythera
+    pillar: mystery
+    working_title: "A 2,000-Year-Old Computer Pulled From a Shipwreck"
+    angle: "Sponge divers in 1901, the corroded lump, X-ray CT reading of the inscriptions."
+    status: todo
+  - id: cadaver-synod
+    pillar: erased
+    working_title: "The Pope Who Was Put on Trial After Death"
+    angle: "897 AD, Stephen VI exhumes Formosus, the verdict annulling his acts, the body in the Tiber."
+    status: todo
+  - id: bronze-age-collapse
+    pillar: forgotten
+    working_title: "The Year Civilization Almost Ended (1177 BC)"
+    angle: "Sea Peoples, Medinet Habu reliefs, the Ugarit letters never sent."
+    status: todo

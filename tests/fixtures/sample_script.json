@@ -1,0 +1,23 @@
+{
+  "id": "render-test",
+  "title": "The Emperor Rome Was Forbidden to Remember",
+  "title_options": [],
+  "description": "Render test fixture.",
+  "tags": ["roman history", "damnatio memoriae"],
+  "thumbnail": {"text": "Rome Erased Him", "redact": "Him", "kicker": "211 AD"},
+  "segments": [
+    {"chapter": "", "narration": "In a museum in Berlin there is a painted wooden panel of a Roman family. A father, a mother, two sons. One of the faces has been scraped away.",
+     "scene": {"type": "title", "heading": "The face that was scraped away", "body": "", "reveal": "scraped", "date": "211 AD", "place": "Rome", "items": [], "attribution": ""}},
+    {"chapter": "The Brothers", "narration": "The boy without a face is Geta. In December of 211 AD his older brother, the emperor Caracalla, had him killed.",
+     "scene": {"type": "date", "heading": "", "body": "Geta is killed on his brother's orders", "reveal": "Geta", "date": "211 AD", "place": "Rome", "items": [], "attribution": ""}},
+    {"chapter": "", "narration": "What followed was not only a murder. It was an order to forget. Geta's name was cut from inscriptions, including the great arch of their father in the Forum.",
+     "scene": {"type": "document", "heading": "Order of erasure", "body": "Name of Geta to be removed from public inscriptions", "reveal": "Geta", "date": "211 AD", "place": "Forum Romanum", "items": [], "attribution": ""}},
+    {"chapter": "", "narration": "The historian Cassius Dio, who lived through it, reports that about twenty thousand people were killed in the purge that followed.",
+     "scene": {"type": "fact", "heading": "Killed in the purge, per Cassius Dio", "body": "Cassius Dio, Roman History, Book 78", "reveal": "20,000", "date": "", "place": "", "items": [], "attribution": ""}},
+    {"chapter": "", "narration": "Erasing a person in Rome had steps. Remove the name. Destroy the portraits. Recast the coins. Punish anyone who speaks it.",
+     "scene": {"type": "list", "heading": "How Rome erased a person", "body": "", "reveal": "", "date": "", "place": "", "items": ["Chisel the name", "Destroy the portraits", "Recast the coins", "Punish the mourners"], "attribution": ""}},
+    {"chapter": "", "narration": "And yet we know his face, his name and the date he died. The erasure itself became the evidence.",
+     "scene": {"type": "figure", "heading": "Publius Septimius Geta", "body": "Co-emperor, 209 to 211 AD", "reveal": "Geta", "date": "", "place": "", "items": [], "attribution": ""}}
+  ],
+  "sources": []
+}
