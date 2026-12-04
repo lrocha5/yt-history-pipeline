@@ -1,0 +1,349 @@
+{
+  "19": [
+    {
+      "asset": "succession-3",
+      "camera": "drift",
+      "label": ""
+    },
+    {
+      "asset": "funeral-2",
+      "camera": "push_in",
+      "label": ""
+    }
+  ],
+  "20": [
+    {
+      "asset": "funeral-0",
+      "camera": "push_in",
+      "label": ""
+    },
+    {
+      "asset": "funeral-1",
+      "camera": "pull_out",
+      "label": ""
+    }
+  ],
+  "21": [
+    {
+      "asset": "succession-0",
+      "camera": "pull_out",
+      "label": ""
+    },
+    {
+      "asset": "funeral-2",
+      "camera": "still",
+      "label": ""
+    },
+    {
+      "asset": "evidence-0",
+      "camera": "push_in",
+      "label": ""
+    }
+  ],
+  "22": [
+    {
+      "asset": "succession-3",
+      "camera": "pan_right",
+      "label": ""
+    },
+    {
+      "asset": "succession-0",
+      "camera": "pull_out",
+      "label": ""
+    }
+  ],
+  "23": [
+    {
+      "asset": "succession-1",
+      "camera": "push_in",
+      "label": ""
+    },
+    {
+      "asset": "aftermath-3",
+      "camera": "still",
+      "label": ""
+    },
+    {
+      "asset": "rule-1",
+      "camera": "drift",
+      "label": ""
+    }
+  ],
+  "24": [
+    {
+      "asset": "palace-3",
+      "camera": "push_in",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "tondo-detail",
+      "camera": "still",
+      "label": "Illustrative reconstruction"
+    }
+  ],
+  "25": [
+    {
+      "asset": "succession-0",
+      "camera": "pull_out",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "succession-1",
+      "camera": "push_in",
+      "label": ""
+    }
+  ],
+  "26": [
+    {
+      "asset": "funeral-3",
+      "camera": "drift",
+      "label": ""
+    },
+    {
+      "asset": "palace-0",
+      "camera": "push_in",
+      "label": ""
+    }
+  ],
+  "27": [
+    {
+      "asset": "palace-0",
+      "camera": "still",
+      "label": ""
+    },
+    {
+      "asset": "palace-3",
+      "camera": "drift",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "funeral-2",
+      "camera": "push_in",
+      "label": ""
+    }
+  ],
+  "28": [
+    {
+      "asset": "succession-1",
+      "camera": "still",
+      "label": ""
+    },
+    {
+      "asset": "palace-1",
+      "camera": "push_in",
+      "label": ""
+    }
+  ],
+  "29": [
+    {
+      "asset": "palace-0",
+      "camera": "still",
+      "label": ""
+    },
+    {
+      "asset": "aftermath-0",
+      "camera": "pull_out",
+      "label": ""
+    }
+  ],
+  "30": [
+    {
+      "asset": "palace-2",
+      "camera": "still",
+      "label": ""
+    },
+    {
+      "asset": "aftermath-0",
+      "camera": "drift",
+      "label": ""
+    }
+  ],
+  "31": [
+    {
+      "asset": "palace-3",
+      "camera": "still",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "palace-0",
+      "camera": "pull_out",
+      "label": ""
+    }
+  ],
+  "32": [
+    {
+      "asset": "succession-2",
+      "camera": "drift",
+      "label": ""
+    },
+    {
+      "asset": "rule-1",
+      "camera": "push_in",
+      "label": ""
+    }
+  ],
+  "33": [
+    {
+      "asset": "rule-1",
+      "camera": "still",
+      "label": ""
+    },
+    {
+      "asset": "aftermath-2",
+      "camera": "push_in",
+      "label": "Illustrative reconstruction"
+    }
+  ],
+  "34": [
+    {
+      "asset": "rule-2",
+      "camera": "pull_out",
+      "label": ""
+    },
+    {
+      "asset": "aftermath-0",
+      "camera": "drift",
+      "label": ""
+    }
+  ],
+  "35": [
+    {
+      "asset": "rule-3",
+      "camera": "push_in",
+      "label": ""
+    },
+    {
+      "asset": "aftermath-2",
+      "camera": "still",
+      "label": "Illustrative reconstruction"
+    }
+  ],
+  "36": [
+    {
+      "asset": "aftermath-3",
+      "camera": "push_in",
+      "label": ""
+    },
+    {
+      "asset": "erasure-1",
+      "camera": "still",
+      "label": ""
+    }
+  ],
+  "37": [
+    {
+      "asset": "erasure-1",
+      "camera": "drift",
+      "label": ""
+    },
+    {
+      "asset": "remains-0",
+      "camera": "push_in",
+      "label": ""
+    },
+    {
+      "asset": "erasure-0",
+      "camera": "still",
+      "label": "Illustrative reconstruction"
+    }
+  ],
+  "38": [
+    {
+      "asset": "arches-0",
+      "camera": "pull_out",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "erasure-0",
+      "camera": "drift",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "erasure-2",
+      "camera": "push_in",
+      "label": "Illustrative reconstruction"
+    }
+  ],
+  "39": [
+    {
+      "asset": "arches-1",
+      "camera": "pull_out",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "erasure-2",
+      "camera": "still",
+      "label": "Illustrative reconstruction"
+    }
+  ],
+  "40": [
+    {
+      "asset": "arches-2",
+      "camera": "still",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "evidence-3",
+      "camera": "push_in",
+      "label": "Illustrative reconstruction"
+    }
+  ],
+  "41": [
+    {
+      "asset": "remains-2",
+      "camera": "drift",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "evidence-2",
+      "camera": "push_in",
+      "label": "Illustrative reconstruction"
+    }
+  ],
+  "42": [
+    {
+      "asset": "evidence-0",
+      "camera": "still",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "tondo-detail",
+      "camera": "push_in",
+      "label": "Illustrative reconstruction"
+    }
+  ],
+  "43": [
+    {
+      "asset": "arches-3",
+      "camera": "pull_out",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "palace-1",
+      "camera": "still",
+      "label": ""
+    },
+    {
+      "asset": "erasure-2",
+      "camera": "push_in",
+      "label": "Illustrative reconstruction"
+    }
+  ],
+  "44": [
+    {
+      "asset": "remains-3",
+      "camera": "drift",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "evidence-0",
+      "camera": "still",
+      "label": "Illustrative reconstruction"
+    },
+    {
+      "asset": "tondo-detail",
+      "camera": "push_in",
+      "label": "Illustrative reconstruction"
+    }
+  ]
+}

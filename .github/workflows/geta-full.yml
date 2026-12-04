@@ -50,7 +50,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/erased-page
-          key: media-v2-geta-resume-47266527590-1
+          key: media-v2-geta-resume-47270201956-1
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -103,12 +103,16 @@ jobs:
           assert all(images.STYLE_SEPARATOR in p for p in prompts)
           print(f"Recraft prompt preflight: {len(prompts)} shots, longest {max(map(len, prompts))} characters")
           PY
-      - name: Produce the full documentary without publishing
-        env:
-          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+      - name: Produce the full documentary with cached voice and original artwork
         run: |
-          test -n "$AI_GATEWAY_API_KEY" || { echo "::error::Missing AI_GATEWAY_API_KEY"; exit 1; }
-          python -m scripts.geta_release render --proof approved-proof
+          python -m scripts.geta_release render --proof approved-proof --alt channel/assets/geta-final
+      - name: Preserve the rendered media before extended QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: geta-rendered-media
+          path: episodes/geta-full/final.mp4
+          if-no-files-found: error
+          retention-days: 14
       - name: Validate the complete media package
         run: |
           cd episodes/geta-full
@@ -130,12 +134,14 @@ jobs:
           if grep -q silence_start audio-check.log; then cat audio-check.log; exit 1; fi
           ffmpeg -y -v error -i final.mp4 -t 60 -c copy review-opening.mp4
           ffmpeg -y -v error -i final.mp4 -vf "fps=1/20,scale=320:180,tile=6x1" -an -fps_mode vfr review-%02d.jpg
+      - name: Create compact review audio
+        run: |
+          ffmpeg -y -v error -i episodes/geta-full/final.mp4 -vn -t 75 -c:a libmp3lame -b:a 96k episodes/geta-full/review-opening.mp3
       - name: Save completed episode and QA material
         uses: actions/upload-artifact@v4
         with:
           name: geta-full-release-candidate
           path: |
-            episodes/geta-full/final.mp4
             episodes/geta-full/thumbnail*.png
             episodes/geta-full/upload.json
             episodes/geta-full/description.txt

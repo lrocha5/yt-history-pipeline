@@ -1,5 +1,6 @@
 """One-off full Geta build from the approved V3 proof; no publishing side effects."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -7,7 +8,7 @@ from shutil import copy2
 from types import SimpleNamespace
 from copy import deepcopy
 
-from pipeline import images, music, publish, render, script as scr
+from pipeline import images, music, publish, render, render_ffmpeg, script as scr
 from pipeline.run import log, produce
 
 OUT = Path(os.getenv("GETA_OUTPUT", "episodes/geta-full")).resolve()
@@ -52,7 +53,7 @@ def checked_copy_thumbnails(src):
         copy2(p, OUT / name)
 
 
-def render_full(archive):
+def render_full(archive, alt=None):
     proof = json.loads(PROOF.read_text())
     script = json.loads(SCRIPT.read_text())
     src = next(archive.rglob("thumbnail.png")).parent
@@ -66,15 +67,58 @@ def render_full(archive):
             if a["image"] == b["image"] and original.is_file():
                 approved[f"s{i:03d}_{j}.jpg"] = original
 
+    planned = {}
+    if alt:
+        scene_map = json.loads((alt / "scene-map.json").read_text())
+        for ix, specs in scene_map.items():
+            i = int(ix)
+            if not 19 <= i < len(script["segments"]) or not 2 <= len(specs) <= 4:
+                raise ValueError(f"Invalid visual plan for segment {ix}")
+            shots = []
+            for j, spec in enumerate(specs):
+                asset = spec["asset"]
+                if asset.startswith("proof-"):
+                    _, seg, shot = asset.split("-")
+                    p = src / "images" / f"s{seg}_{shot}.jpg"
+                else:
+                    p = alt / f"{asset}.jpg"
+                if not p.is_file() or p.stat().st_size < 4000:
+                    raise RuntimeError(f"Missing approved fallback image {asset}")
+                planned[f"s{i:03d}_{j}.jpg"] = p
+                shots.append({"image": f"Edited documentary illustration: {asset}", "camera": spec["camera"],
+                              "label": spec["label"], "transition": "cut", "fx": "none"})
+            script["segments"][i]["shots"] = shots
+        for name, asset in {"s000_0.jpg": "evidence-0", "s000_1.jpg": "tondo-detail",
+                            "s002_2.jpg": "evidence-3"}.items():
+            fp = alt / f"{asset}.jpg"
+            if not fp.is_file() or fp.stat().st_size < 4000:
+                raise RuntimeError(f"Missing corrected opening illustration {asset}")
+            planned[name] = fp
+        if set(map(int, scene_map)) != set(range(19, len(script["segments"]))):
+            raise RuntimeError("The new art must cover all remaining segments.")
+
     def reuse(prompt, out, provider, size=images.IMAGE_SIZE):
+        if out.name in planned:
+            copy2(planned[out.name], out)
+            return out
         if out.name in approved:
             copy2(approved[out.name], out)
             return out
+        if alt:
+            fitted = images.fit_gateway_prompt(prompt)
+            key = hashlib.sha256(
+                f"{provider}|{images.IMAGE_MODEL}|{images.IMAGE_QUALITY}|{size}|{fitted}".encode()
+            ).hexdigest()[:24]
+            restored = images.CACHE_DIR / "images" / f"{key}.jpg"
+            if not restored.is_file():
+                raise RuntimeError(f"Existing historical illustration missing: {out.name}")
         return orig_generate(prompt, out, provider, size)
 
     images.generate = reuse
     render.render_thumbnails = lambda *a, **kw: [OUT / "thumbnail.png", OUT / "thumbnail_alt1.png", OUT / "thumbnail_alt2.png"]
-    log(f"Reusing {len(approved)} approved shots and three thumbnails")
+    if alt:
+        render.render_video = lambda proj, video: render_ffmpeg.render(script, OUT, video, log=log)
+    log(f"Reusing {len(approved)} approved shots and three thumbnails; {len(planned)} offline edited shots")
     timeline, credits, _ = produce(script, OUT, SimpleNamespace(tts="gateway", images="gateway"), "final.mp4")
     publish.publish(OUT, script, timeline, "none", music=credits)
 
@@ -97,10 +141,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("step", choices=("write", "render", "check-channel"))
     parser.add_argument("--proof", type=Path)
+    parser.add_argument("--alt", type=Path)
     args = parser.parse_args()
     if args.step == "write":
         write()
     elif args.step == "render":
-        render_full(args.proof)
+        render_full(args.proof, args.alt)
     else:
         check_channel()
