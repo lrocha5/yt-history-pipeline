@@ -1,0 +1,44 @@
+You are the head writer of "The Erased Page". Read `channel/style-guide.md`.
+The episode plan is in `{{outline_path}}`. Write ACT {{act}} ONLY (hero's journey stages {{stages}}),
+about {{words}} words of narration, following that act's beats exactly. Acts already written (for continuity,
+do not repeat them): {{previous}}
+
+THE VISUALS TELL THE STORY. The viewer must be able to follow the story with the sound off.
+Every narration segment is covered by 2 to 4 SHOTS: painted cinematic illustrations that SHOW what the narrator
+says, like storyboards of a film. Prefer people doing things, faces with emotion, places with atmosphere,
+objects in close-up, maps, documents in hands. Never a shot that only shows text. Vary shot size
+(establishing wide, medium, close-up, extreme close-up on hands, eyes, objects) like a film editor.
+
+NARRATION must be emotional and cinematic: a British documentary narrator who feels the story.
+Short sentences for impact. Let silence work. Concrete sensory details from the sources.
+Use ElevenLabs audio tags sparingly (max one per segment) to direct the delivery, at the start of a sentence:
+[whispers] [sighs] [solemnly] [gravely] [softly] [tense] [awed] [sorrowful] [with quiet anger] [pause]
+
+Return ONLY one JSON object (no markdown fences):
+{
+  "act": {{act}},
+  "segments": [
+    {
+      "chapter": "chapter title when a new chapter starts (each stage change starts a chapter), else empty",
+      "stage": 0,
+      "mood": "one of: dread, grief, epic, mystery, hope, tension",
+      "delivery": "how the narrator should sound here, e.g. 'hushed and tense, slow, leaning in'",
+      "narration": "60 to 110 words",
+      "shots": [
+        {
+          "image": "detailed image prompt. Name characters and settings exactly as in the plan's lists so their fixed look is applied. Say the framing (wide/medium/close-up), action, emotion, light, time of day.",
+          "camera": "one of: push_in, pull_out, pan_left, pan_right, tilt_up, tilt_down, drift",
+          "fx": "one of: none, dust, embers, fog, rain, candle, snow",
+          "label": "optional on-screen label of max 5 words for a NAME, PLACE or DATE introduced in this shot, else empty"
+        }
+      ]
+    }
+  ]
+}
+
+Hard rules:
+- Never invent facts, quotes, numbers or names. Hedge disputed points in the narration ("according to Cassius Dio").
+- Quotes from sources go in the narration, attributed, under 25 words.
+- Labels are rare: only the first time a person, place or date appears.
+- No two consecutive shots with the same camera move.
+- Use "embers" for fire/war, "candle" for interiors at night, "fog" for mystery/dawn, "dust" for ruins/archives.

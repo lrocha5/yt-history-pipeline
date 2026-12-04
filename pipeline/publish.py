@@ -48,8 +48,17 @@ def description_with_chapters(script: dict, timeline: dict) -> str:
     return script["description"] + ("\n\nChapters\n" + chapters if chapters else "")
 
 
-def publish(out_dir: Path, script: dict, timeline: dict, mode: str = PUBLISH_MODE) -> dict:
-    desc = description_with_chapters(script, timeline)
+def credits_block(music: list[str]) -> str:
+    lines = ["", "Illustrations: original AI-generated artwork for this channel. Narration: AI voice.",
+             "Every fact is checked against the sources listed above."]
+    if music:
+        lines += ["", "Music"] + [f'"{t}" Kevin MacLeod (incompetech.com)' for t in music] + [
+            "Licensed under Creative Commons: By Attribution 4.0 License", "http://creativecommons.org/licenses/by/4.0/"]
+    return "\n".join(lines)
+
+
+def publish(out_dir: Path, script: dict, timeline: dict, mode: str = PUBLISH_MODE, music: list[str] | None = None) -> dict:
+    desc = description_with_chapters(script, timeline) + "\n" + credits_block(music or [])
     (out_dir / "description.txt").write_text(desc)
     meta = {"title": script["title"], "description": desc, "tags": script.get("tags", [])[:15],
             "publish_at": next_slot()}
@@ -70,7 +79,7 @@ def _youtube(out_dir: Path, meta: dict) -> dict:
                     "tags": meta["tags"], "categoryId": YT_CATEGORY_ID, "defaultLanguage": "en",
                     "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": YT_PRIVACY, "publishAt": meta["publish_at"],
-                   "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False},
+                   "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True},
     }
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(out_dir / "final.mp4"), chunksize=16 * 1024 * 1024,
@@ -96,6 +105,7 @@ def _drive(out_dir: Path, meta: dict) -> dict:
                                         "mimeType": "application/vnd.google-apps.folder",
                                         **({"parents": [parent]} if parent else {})}, fields="id,webViewLink").execute()
     for name, mime in (("final.mp4", "video/mp4"), ("thumbnail.png", "image/png"),
+                       ("thumbnail_alt1.png", "image/png"), ("thumbnail_alt2.png", "image/png"),
                        ("upload.json", "application/json"), ("description.txt", "text/plain"),
                        ("factcheck.md", "text/markdown")):
         p = out_dir / name

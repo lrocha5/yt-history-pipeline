@@ -1,23 +1,44 @@
 {
   "id": "render-test",
+  "protagonist": "Geta",
   "title": "The Emperor Rome Was Forbidden to Remember",
-  "title_options": [],
   "description": "Render test fixture.",
   "tags": ["roman history", "damnatio memoriae"],
-  "thumbnail": {"text": "Rome Erased Him", "redact": "Him", "kicker": "211 AD"},
+  "thumbnail": {
+    "text": "ROME ERASED HIM",
+    "accent": "ERASED",
+    "image": "Extreme close-up portrait of Geta, eyes full of fear, half of his face chiseled away like damaged painted stone, dramatic rim light, dark warm background, subject on the right third, empty dark space on the left"
+  },
+  "characters": [
+    {"name": "Geta", "look": "22-year-old Roman co-emperor, slender, short dark curly hair, thin dark beard, pale, anxious eyes, white toga with broad purple border"},
+    {"name": "Caracalla", "look": "23-year-old Roman emperor, stocky, close-cropped curly hair, short beard, scowling furrowed brow, purple cloak over bronze muscle cuirass"},
+    {"name": "Julia Domna", "look": "Syrian-born Roman empress in her 40s, dark hair in an elaborate braided Severan bun, deep blue stola, gold earrings"}
+  ],
+  "settings": [
+    {"name": "the Palatine palace", "look": "vast marble imperial halls on the Palatine Hill, Rome, painted walls, bronze oil lamps, early 3rd century AD"}
+  ],
   "segments": [
-    {"chapter": "", "narration": "In a museum in Berlin there is a painted wooden panel of a Roman family. A father, a mother, two sons. One of the faces has been scraped away.",
-     "scene": {"type": "title", "heading": "The face that was scraped away", "body": "", "reveal": "scraped", "date": "211 AD", "place": "Rome", "items": [], "attribution": ""}},
-    {"chapter": "The Brothers", "narration": "The boy without a face is Geta. In December of 211 AD his older brother, the emperor Caracalla, had him killed.",
-     "scene": {"type": "date", "heading": "", "body": "Geta is killed on his brother's orders", "reveal": "Geta", "date": "211 AD", "place": "Rome", "items": [], "attribution": ""}},
-    {"chapter": "", "narration": "What followed was not only a murder. It was an order to forget. Geta's name was cut from inscriptions, including the great arch of their father in the Forum.",
-     "scene": {"type": "document", "heading": "Order of erasure", "body": "Name of Geta to be removed from public inscriptions", "reveal": "Geta", "date": "211 AD", "place": "Forum Romanum", "items": [], "attribution": ""}},
-    {"chapter": "", "narration": "The historian Cassius Dio, who lived through it, reports that about twenty thousand people were killed in the purge that followed.",
-     "scene": {"type": "fact", "heading": "Killed in the purge, per Cassius Dio", "body": "Cassius Dio, Roman History, Book 78", "reveal": "20,000", "date": "", "place": "", "items": [], "attribution": ""}},
-    {"chapter": "", "narration": "Erasing a person in Rome had steps. Remove the name. Destroy the portraits. Recast the coins. Punish anyone who speaks it.",
-     "scene": {"type": "list", "heading": "How Rome erased a person", "body": "", "reveal": "", "date": "", "place": "", "items": ["Chisel the name", "Destroy the portraits", "Recast the coins", "Punish the mourners"], "attribution": ""}},
-    {"chapter": "", "narration": "And yet we know his face, his name and the date he died. The erasure itself became the evidence.",
-     "scene": {"type": "figure", "heading": "Publius Septimius Geta", "body": "Co-emperor, 209 to 211 AD", "reveal": "Geta", "date": "", "place": "", "items": [], "attribution": ""}}
+    {"chapter": "", "stage": 0, "mood": "dread", "delivery": "hushed, slow, ominous",
+     "narration": "[whispers] December, 211 AD. In the private rooms of the Palatine palace, a young emperor runs to his mother. Behind him, the sound of armour. He has been promised a meeting of reconciliation. Instead, the doors open on drawn swords.",
+     "shots": [
+       {"image": "Wide shot, night, the Palatine palace corridor lit by bronze oil lamps, long shadows of soldiers on the marble walls", "camera": "push_in", "fx": "candle", "label": "Rome, 211 AD"},
+       {"image": "Medium shot, Geta running into the arms of Julia Domna in her chamber, terror on his face, lamplight", "camera": "drift", "fx": "candle", "label": "Geta"},
+       {"image": "Close-up, Roman soldiers' hands drawing swords in a dark doorway, cold steel catching lamplight", "camera": "pull_out", "fx": "none", "label": ""}
+     ]},
+    {"chapter": "The Brothers", "stage": 1, "mood": "mystery", "delivery": "warm, reflective, storytelling",
+     "narration": "[softly] Eleven years earlier, two boys grew up under the same golden roof. Their father, Septimius Severus, had fought his way to the throne. He wanted his sons to rule together. They could not bear to share a room.",
+     "shots": [
+       {"image": "Establishing wide shot, Rome at golden hour seen from the Palatine Hill, temples and the Forum below, early 3rd century AD", "camera": "pan_right", "fx": "dust", "label": ""},
+       {"image": "Medium shot, two Roman boys in tunics, Geta and Caracalla as children, glaring at each other across a marble courtyard", "camera": "push_in", "fx": "none", "label": "Caracalla"},
+       {"image": "Close-up, Septimius Severus, grey curly beard, weary eyes, purple cloak, watching his sons from a colonnade", "camera": "tilt_down", "fx": "dust", "label": "Septimius Severus"}
+     ]},
+    {"chapter": "", "stage": 8, "mood": "grief", "delivery": "grave, slow, heavy with sorrow",
+     "narration": "[gravely] Then came the order. Geta's name was cut from the stone. His portraits were smashed or painted over. Coins with his face were melted. To speak his name became dangerous.",
+     "shots": [
+       {"image": "Close-up, a mason's chisel striking a Latin inscription on a marble arch, chips of stone flying", "camera": "push_in", "fx": "dust", "label": ""},
+       {"image": "Medium shot, soldiers throwing marble portrait busts of Geta into a fire in a Roman street at night", "camera": "drift", "fx": "embers", "label": ""},
+       {"image": "Extreme close-up, a round painted wooden family portrait where one young face has been scraped away, candlelight", "camera": "pull_out", "fx": "candle", "label": "The Severan Tondo"}
+     ]}
   ],
   "sources": []
 }

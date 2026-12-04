@@ -14,3 +14,7 @@ episodes/*/fonts/
 episodes/*/paper.png
 episodes/*/thumbnail.html
 episodes/*/description.txt
+episodes/*/images/
+episodes/*/thumb_art_*
+episodes/*/thumbnail_*.html
+episodes/*/act*.json

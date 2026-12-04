@@ -1,10 +1,11 @@
-"""Builds a HyperFrames project (index.html + assets) from script.json and timeline.json.
+"""Builds the HyperFrames project: a cinematic sequence of painted shots that tell the story visually.
 
-Visual language: archive paper, ink type, redaction bars that slide away to reveal the key word.
-Everything is generated (no third-party images), so there is nothing to license."""
+Per shot: full-bleed illustration, a camera move (push in, pull out, pan, tilt, drift), crossfade from the
+previous shot, optional atmosphere (dust, embers, fog, rain, candle, snow) and a rare lower-third label.
+Per chapter: a title card with the brand's redaction reveal. Global: film grain, vignette, thin letterbox."""
 import html
 import json
-import re
+import random
 import shutil
 import subprocess
 from pathlib import Path
@@ -12,169 +13,140 @@ from pathlib import Path
 from .config import FPS, TEMPLATES_DIR
 
 W, H = 1920, 1080
+XF = 1.2  # crossfade seconds
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"]
 
 CSS = ((TEMPLATES_DIR / "fonts.css").read_text().replace("url(fonts/", "url(assets/fonts/")
        + (TEMPLATES_DIR / "episode.css").read_text())
+
+CAMERA = {  # (from, to) as (scale, x%, y%, rotate)
+    "push_in": ((1.04, 0, 0, 0), (1.22, None, None, 0)),
+    "pull_out": ((1.24, None, None, 0), (1.05, 0, 0, 0)),
+    "pan_left": ((1.18, 5, 0, 0), (1.18, -5, 0, 0)),
+    "pan_right": ((1.18, -5, 0, 0), (1.18, 5, 0, 0)),
+    "tilt_up": ((1.18, 0, 5, 0), (1.18, 0, -5, 0)),
+    "tilt_down": ((1.18, 0, -5, 0), (1.18, 0, 5, 0)),
+    "drift": ((1.10, 2, -1, -0.4), (1.16, -2, 1, 0.4)),
+}
 
 
 def esc(s: str) -> str:
     return html.escape(s or "", quote=True)
 
 
-def redact_inline(text: str, word: str) -> str:
-    """Wrap the first occurrence of `word` in text with the redaction markup."""
-    t = esc(text)
-    if not word:
-        return t
-    pat = re.compile(re.escape(esc(word)), re.I)
-    m = pat.search(t)
-    if not m:
-        return t
-    return t[:m.start()] + f'<span class="rx"><span class="rx-w">{m.group(0)}</span><span class="rx-bar"></span></span>' + t[m.end():]
+def _cam(camera: str, rnd: random.Random):
+    (s0, x0, y0, r0), (s1, x1, y1, r1) = CAMERA.get(camera, CAMERA["drift"])
+    fx, fy = rnd.uniform(-4, 4), rnd.uniform(-3, 3)  # focal point for push/pull
+    x0 = fx if x0 is None else x0
+    y0 = fy if y0 is None else y0
+    x1 = fx if x1 is None else x1
+    y1 = fy if y1 is None else y1
+    return (s0, x0, y0, r0), (s1, x1, y1, r1)
 
 
-def reveal_block(word: str, cls: str = "reveal") -> str:
-    if not word:
-        return ""
-    return f'<div class="{cls}"><span class="rx"><span class="rx-w">{esc(word)}</span><span class="rx-bar"></span></span></div>'
+def _particles(kind: str, sid: str, start: float, dur: float, rnd: random.Random) -> tuple[str, list[str]]:
+    els, js = [], []
+    if kind in ("dust", "embers", "snow"):
+        n = {"dust": 26, "embers": 34, "snow": 46}[kind]
+        for i in range(n):
+            x, y = rnd.uniform(0, 100), rnd.uniform(0, 100)
+            size = rnd.uniform(2, 6) if kind != "snow" else rnd.uniform(3, 8)
+            els.append(f'<i class="p p-{kind}" style="left:{x:.1f}%;top:{y:.1f}%;width:{size:.1f}px;height:{size:.1f}px"></i>')
+            sel = f"{sid} .p:nth-of-type({i + 1})"
+            if kind == "embers":
+                dy, dx = -rnd.uniform(220, 520), rnd.uniform(-90, 90)
+            elif kind == "snow":
+                dy, dx = rnd.uniform(260, 520), rnd.uniform(-60, 60)
+            else:
+                dy, dx = rnd.uniform(-60, 60), rnd.uniform(-120, 120)
+            js.append(f'tl.fromTo(q("{sel}"),{{x:0,y:0,opacity:0}},{{x:{dx:.0f},y:{dy:.0f},opacity:{rnd.uniform(.4, .95):.2f},'
+                      f'duration:{dur:.2f},ease:"none"}},{start:.2f});')
+            js.append(f'tl.to(q("{sel}"),{{opacity:0,duration:{min(1.5, dur / 3):.2f}}},{start + dur * .7:.2f});')
+    elif kind == "fog":
+        for i in range(3):
+            els.append(f'<i class="fog" style="top:{rnd.uniform(10, 60):.0f}%;left:{rnd.uniform(-30, 20):.0f}%"></i>')
+            js.append(f'tl.fromTo(q("{sid} .fog:nth-of-type({i + 1})"),{{x:0}},{{x:{rnd.uniform(180, 420):.0f},duration:{dur:.2f},ease:"none"}},{start:.2f});')
+    elif kind == "rain":
+        els.append('<i class="rain"></i>')
+        js.append(f'tl.fromTo(q("{sid} .rain"),{{backgroundPositionY:"0px"}},{{backgroundPositionY:"{int(dur * 1400)}px",'
+                  f'duration:{dur:.2f},ease:"none"}},{start:.2f});')
+    elif kind == "candle":
+        els.append('<i class="candle"></i>')
+        t = start
+        while t < start + dur:
+            js.append(f'tl.to(q("{sid} .candle"),{{opacity:{rnd.uniform(.35, .75):.2f},duration:.18,ease:"none"}},{t:.2f});')
+            t += rnd.uniform(.18, .5)
+    return "".join(els), js
 
 
-def scene_html(i: int, sc: dict, chapter: str) -> str:
-    t = sc.get("type", "document")
-    heading, body, rev = sc.get("heading", ""), sc.get("body", ""), sc.get("reveal", "")
-    date, place = sc.get("date", ""), sc.get("place", "")
-    kicker = " · ".join(x for x in (date, place) if x)
-
-    if t == "title":
-        inner = f"""
-        <div class="kicker">{esc(kicker or "THE ERASED PAGE")}</div>
-        <h1 class="h-title">{redact_inline(heading, rev) if rev and rev.lower() in heading.lower() else esc(heading)}</h1>
-        {'' if (rev and rev.lower() in heading.lower()) else reveal_block(rev, "reveal big")}
-        <div class="rule"></div>"""
-    elif t == "chapter":
-        inner = f"""
-        <div class="chap-label">{esc(chapter or "Chapter")}</div>
-        <h2 class="h-chapter">{esc(heading)}</h2>
-        <div class="rule red"></div>
-        <p class="sub">{esc(body)}</p>"""
-    elif t == "date":
-        inner = f"""
-        <div class="year">{esc(date or heading)}</div>
-        <div class="tl"><div class="tl-line"></div><div class="tl-tick"></div></div>
-        <div class="place">{esc(place)}</div>
-        <p class="sub">{redact_inline(body or heading, rev)}</p>"""
-    elif t == "quote":
-        inner = f"""
-        <div class="qmark">“</div>
-        <blockquote class="quote">{redact_inline(body, rev)}</blockquote>
-        <div class="attr">{esc(sc.get('attribution', ''))}</div>"""
-    elif t == "fact":
-        inner = f"""
-        <div class="kicker">{esc(kicker or heading)}</div>
-        <div class="fact-big">{redact_inline(rev or heading, rev)}</div>
-        <p class="sub">{esc(body)}</p>"""
-    elif t == "map":
-        inner = f"""
-        <div class="map">
-          <div class="map-grid"></div>
-          <div class="pin"><div class="pin-dot"></div><div class="pin-ring"></div></div>
-          <div class="map-label">{esc(place or heading)}</div>
-          <div class="coords">{esc(date)}</div>
-        </div>
-        <p class="sub left">{redact_inline(body, rev)}</p>"""
-    elif t == "figure":
-        inner = f"""
-        <div class="figure">
-          <svg class="bust" viewBox="0 0 200 240"><circle cx="100" cy="78" r="46"/><path d="M20 240 C20 160 60 140 100 140 C140 140 180 160 180 240 Z"/></svg>
-          <div class="fig-text">
-            <div class="kicker">{esc(heading)}</div>
-            {reveal_block(rev or heading, "reveal big")}
-            <p class="sub left">{esc(body)}</p>
-          </div>
-        </div>"""
-    elif t == "list":
-        items = sc.get("items") or [body]
-        lis = "".join(f'<li class="li"><span class="num">{n + 1:02d}</span>{esc(it)}</li>' for n, it in enumerate(items[:5]))
-        inner = f"""
-        <h2 class="h-list">{esc(heading)}</h2>
-        <ol class="list">{lis}</ol>"""
-    else:  # document
-        inner = f"""
-        <div class="doc">
-          <div class="doc-head"><span>RECORD Nº {1000 + i * 7}</span><span>{esc(kicker)}</span></div>
-          <div class="doc-title">{esc(heading)}</div>
-          <p class="doc-body">{redact_inline(body, rev)}</p>
-          <div class="stamp">ARCHIVED</div>
-        </div>"""
-    return f'<div class="stage t-{t}">{inner}</div>'
-
-
-def scene_anim(i: int, sc: dict, start: float, dur: float) -> str:
-    sid = f"#s{i}"
-    t = sc.get("type", "document")
-    a = [f'tl.fromTo(q("{sid} .stage"), {{scale:1.0}}, {{scale:1.04, duration:{dur:.3f}, ease:"none"}}, {start:.3f});',
-         f'tl.fromTo(q("{sid}"), {{opacity:0}}, {{opacity:1, duration:0.5, ease:"power2.out"}}, {start:.3f});']
-    s = start + 0.2
-    sel_in = {
-        "title": [".kicker", ".h-title", ".reveal", ".rule"],
-        "chapter": [".chap-label", ".h-chapter", ".rule", ".sub"],
-        "date": [".year", ".tl", ".place", ".sub"],
-        "quote": [".qmark", ".quote", ".attr"],
-        "fact": [".kicker", ".fact-big", ".sub"],
-        "map": [".map-grid", ".pin", ".map-label", ".coords", ".sub"],
-        "figure": [".bust", ".kicker", ".reveal", ".sub"],
-        "list": [".h-list"],
-        "document": [".doc", ".doc-title", ".doc-body", ".stamp"],
-    }.get(t, [])
-    for n, el in enumerate(sel_in):
-        a.append(f'tl.fromTo(q("{sid} {el}"), {{opacity:0, y:24}}, {{opacity:1, y:0, duration:0.7, ease:"power3.out"}}, {s + n * 0.25:.3f});')
-    if t == "list":
-        n_items = len(sc.get("items") or [1])
-        step = max(0.6, min(2.2, (dur - 2.0) / max(n_items, 1)))
-        for k in range(n_items):
-            a.append(f'tl.fromTo(q("{sid} .li:nth-child({k + 1})"), {{opacity:0, x:-30}}, {{opacity:1, x:0, duration:0.6, ease:"power3.out"}}, {s + 0.6 + k * step:.3f});')
-    if t in ("date",):
-        a.append(f'tl.fromTo(q("{sid} .tl-line"), {{scaleX:0}}, {{scaleX:1, duration:1.4, ease:"power2.inOut"}}, {s + 0.3:.3f});')
-    if t in ("title", "chapter"):
-        a.append(f'tl.fromTo(q("{sid} .rule"), {{scaleX:0}}, {{scaleX:1, duration:1.0, ease:"power2.inOut"}}, {s + 0.5:.3f});')
-    if t == "map":
-        a.append(f'tl.fromTo(q("{sid} .pin-ring"), {{scale:0.2, opacity:0.9}}, {{scale:2.4, opacity:0, duration:1.6, repeat:{max(1, int(dur // 1.6) - 1)}, ease:"power1.out"}}, {s + 0.8:.3f});')
-    if t == "document":
-        a.append(f'tl.fromTo(q("{sid} .stamp"), {{scale:2.2, rotation:-18}}, {{scale:1, rotation:-12, duration:0.35, ease:"back.out(2)"}}, {start + min(dur * 0.6, 4.0):.3f});')
-    # signature move: redaction bar slides off the key word
-    reveal_at = start + min(max(dur * 0.35, 1.4), 3.2)
-    a.append(f'tl.to(q("{sid} .rx-bar"), {{scaleX:0, duration:0.55, ease:"power4.inOut"}}, {reveal_at:.3f});')
-    return "\n      ".join(a)
-
-
-def build(script: dict, timeline: dict, out_dir: Path) -> Path:
+def build(script: dict, timeline: dict, out_dir: Path, audio_file: Path) -> Path:
     proj = out_dir / "video"
     if proj.exists():
         shutil.rmtree(proj)
-    (proj / "assets").mkdir(parents=True)
+    (proj / "assets" / "images").mkdir(parents=True)
     shutil.copy(TEMPLATES_DIR / "gsap.min.js", proj / "assets" / "gsap.min.js")
     shutil.copytree(TEMPLATES_DIR / "fonts", proj / "assets" / "fonts")
-    shutil.copy(out_dir / timeline["audio"], proj / "assets" / "narration.m4a")
-    _paper(proj / "assets" / "paper.png")
+    shutil.copy(audio_file, proj / "assets" / "mix.m4a")
+    _grain(proj / "assets" / "grain.png")
     (proj / "hyperframes.json").write_text(json.dumps({"paths": {"assets": "assets"}}, indent=2))
     (proj / "meta.json").write_text(json.dumps({"id": script["id"], "name": script["title"]}))
 
     total = timeline["total"]
-    segs = script["segments"]
-    chapter = ""
-    scenes, anims = [], []
-    for item, seg in zip(timeline["segments"], segs):
-        i = item["index"]
-        start, dur = item["start"], item["duration"]
-        if i == len(segs) - 1:
-            dur = round(total - start, 3)
-        chapter = seg.get("chapter") or chapter
-        sc = seg["scene"]
-        scenes.append(
-            f'<section id="s{i}" class="clip scene" data-start="{start:.3f}" data-duration="{dur:.3f}" '
-            f'data-track-index="1">{scene_html(i, sc, chapter)}</section>')
-        anims.append(scene_anim(i, sc, start, dur))
+    rnd = random.Random(script["id"])
+    clips, js = [], []
+    shot_no = 0
+    chapter_no = 0
+    all_shots = [(seg, sh, t) for seg, item in zip(script["segments"], timeline["segments"])
+                 for sh, t in zip(seg["shots"], item["shots"])]
+    for idx, (seg, sh, t) in enumerate(all_shots):
+        start = max(0.0, t["start"] - (XF / 2 if idx else 0))
+        end = total if idx == len(all_shots) - 1 else t["start"] + t["duration"] + XF / 2
+        dur = end - start
+        sid = f"#k{shot_no}"
+        src = Path(out_dir / sh["file"])
+        dst = proj / "assets" / "images" / src.name
+        if src.exists() and not dst.exists():
+            shutil.copy(src, dst)
+        fx_html, fx_js = _particles(sh.get("fx", "none"), sid, start, dur, rnd)
+        label = sh.get("label", "")
+        label_html = (f'<div class="lt"><span class="lt-rule"></span><span class="rx"><span class="rx-w">{esc(label)}</span>'
+                      f'<span class="rx-bar"></span></span></div>') if label else ""
+        clips.append(
+            f'<section id="k{shot_no}" class="clip shot" data-start="{start:.3f}" data-duration="{dur:.3f}" '
+            f'data-track-index="{1 + shot_no % 2}"><div class="cam"><img src="assets/images/{src.name}" alt=""></div>'
+            f'<div class="fx fx-{sh.get("fx", "none")}">{fx_html}</div>{label_html}</section>')
+        (s0, x0, y0, r0), (s1, x1, y1, r1) = _cam(sh["camera"], rnd)
+        js.append(f'tl.fromTo(q("{sid} .cam"),{{scale:{s0},xPercent:{x0:.2f},yPercent:{y0:.2f},rotation:{r0}}},'
+                  f'{{scale:{s1},xPercent:{x1:.2f},yPercent:{y1:.2f},rotation:{r1},duration:{dur:.3f},ease:"sine.inOut"}},{start:.3f});')
+        if idx:
+            js.append(f'tl.fromTo(q("{sid}"),{{opacity:0}},{{opacity:1,duration:{XF},ease:"power1.inOut"}},{start:.3f});')
+        js += fx_js
+        if label:
+            a = start + XF + 0.3
+            js.append(f'tl.fromTo(q("{sid} .lt"),{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.7,ease:"power3.out"}},{a:.3f});')
+            js.append(f'tl.to(q("{sid} .rx-bar"),{{scaleX:0,duration:.5,ease:"power4.inOut"}},{a + .9:.3f});')
+            js.append(f'tl.to(q("{sid} .lt"),{{opacity:0,duration:.6}},{min(end - .8, a + 6):.3f});')
+        shot_no += 1
 
+    # chapter cards
+    for seg, item in zip(script["segments"], timeline["segments"]):
+        if not seg.get("chapter") or item["index"] == 0:
+            continue
+        cid = f"c{chapter_no}"
+        s, d = item["start"], 4.2
+        clips.append(
+            f'<section id="{cid}" class="clip chapter" data-start="{s:.3f}" data-duration="{d}" data-track-index="5">'
+            f'<div class="ch-k">CHAPTER {ROMAN[chapter_no % len(ROMAN)]}</div>'
+            f'<div class="ch-t"><span class="rx"><span class="rx-w">{esc(seg["chapter"])}</span><span class="rx-bar"></span></span></div>'
+            f'<div class="ch-rule"></div></section>')
+        js += [f'tl.fromTo(q("#{cid}"),{{opacity:0}},{{opacity:1,duration:.6}},{s:.3f});',
+               f'tl.fromTo(q("#{cid} .ch-k"),{{opacity:0,y:16}},{{opacity:1,y:0,duration:.8,ease:"power3.out"}},{s + .3:.3f});',
+               f'tl.fromTo(q("#{cid} .ch-rule"),{{scaleX:0}},{{scaleX:1,duration:1,ease:"power2.inOut"}},{s + .5:.3f});',
+               f'tl.to(q("#{cid} .rx-bar"),{{scaleX:0,duration:.6,ease:"power4.inOut"}},{s + 1.1:.3f});',
+               f'tl.to(q("#{cid}"),{{opacity:0,duration:.7}},{s + d - .7:.3f});']
+        chapter_no += 1
+
+    grain_steps = int(total * 12)
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -185,18 +157,19 @@ def build(script: dict, timeline: dict, out_dir: Path) -> Path:
 </head>
 <body>
   <div id="root" data-composition-id="main" data-start="0" data-duration="{total:.3f}" data-width="{W}" data-height="{H}" data-fps="{FPS}">
-    <div class="paper"></div>
-    {''.join(scenes)}
-    <div class="brand">THE ERASED PAGE</div>
+    {''.join(clips)}
+    <div class="grain"></div>
     <div class="vignette"></div>
-    <audio id="vo" class="clip" src="assets/narration.m4a" data-start="0" data-duration="{total:.3f}" data-track-index="0" data-volume="1"></audio>
+    <div class="bars"><i></i><i></i></div>
+    <div class="brand">THE ERASED PAGE</div>
+    <audio id="vo" class="clip" src="assets/mix.m4a" data-start="0" data-duration="{total:.3f}" data-track-index="0" data-volume="1"></audio>
   </div>
   <script>
     window.__timelines = window.__timelines || {{}};
     const q = (s) => Array.from(document.querySelectorAll(s));
     const tl = gsap.timeline({{ paused: true }});
-    tl.fromTo(q(".paper"), {{scale:1.0}}, {{scale:1.06, duration:{total:.3f}, ease:"none"}}, 0);
-      {chr(10).join(anims)}
+    tl.fromTo(q(".grain"),{{backgroundPosition:"0px 0px"}},{{backgroundPosition:"{grain_steps * 37 % 997}px {grain_steps * 53 % 991}px",duration:{total:.3f},ease:"steps({grain_steps})"}},0);
+    {chr(10).join(js)}
     window.__timelines["main"] = tl;
     tl.seek(0);
   </script>
@@ -206,7 +179,6 @@ def build(script: dict, timeline: dict, out_dir: Path) -> Path:
     return proj
 
 
-def _paper(path: Path) -> None:
+def _grain(path: Path) -> None:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
-                    f"color=c=0xEDE4D3:s={W + 120}x{H + 80},noise=alls=10:allf=u,gblur=sigma=0.6",
-                    "-frames:v", "1", str(path)], check=True)
+                    "color=c=gray:s=512x512,noise=alls=60:allf=u,format=gray", "-frames:v", "1", str(path)], check=True)

@@ -1,14 +1,15 @@
-"""Topic selection, script writing and fact-checking."""
+"""Topic selection, two-stage writing (hero's-journey plan, then act by act) and fact-checking."""
 import json
-import random
 from pathlib import Path
 
 import yaml
 
-from .config import CHANNEL_DIR, STRUCTURE_VARIATIONS, TARGET_WORDS
+from .config import CHANNEL_DIR, TARGET_MINUTES, TARGET_WORDS
 from .llm import extract_json, render_prompt, run_claude
 
-SCENE_TYPES = {"title", "date", "document", "quote", "fact", "map", "figure", "list", "chapter"}
+CAMERAS = ["push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "drift"]
+FX = {"none", "dust", "embers", "fog", "rain", "candle", "snow"}
+MOODS = {"dread", "grief", "epic", "mystery", "hope", "tension"}
 
 
 def load_topics() -> dict:
@@ -41,23 +42,40 @@ def set_topic_status(topic_id: str, status: str, **extra) -> None:
     save_topics(data)
 
 
-def write_script(topic: dict, out_dir: Path) -> dict:
-    variation = random.choice(STRUCTURE_VARIATIONS)
-    prompt = render_prompt("script", target_words=TARGET_WORDS, variation=variation, **topic)
-    reply = run_claude(prompt, allowed_tools="WebSearch,WebFetch,Read", max_turns=80)
-    script = extract_json(reply)
-    script["variation"] = variation
+def write_script(topic: dict, out_dir: Path, log=print) -> dict:
+    outline_path = out_dir / "outline.json"
+    if not outline_path.exists():
+        log("research + hero's journey plan")
+        reply = run_claude(render_prompt("outline", target_minutes=TARGET_MINUTES, target_words=TARGET_WORDS, **topic),
+                           allowed_tools="WebSearch,WebFetch,Read", max_turns=120)
+        outline_path.write_text(json.dumps(extract_json(reply), indent=2, ensure_ascii=False))
+    plan = json.loads(outline_path.read_text())
+
+    segments: list = []
+    for act in plan["acts"]:
+        act_path = out_dir / f"act{act['act']}.json"
+        if not act_path.exists():
+            words = int(TARGET_WORDS * act.get("minutes", 6) / max(sum(a.get("minutes", 6) for a in plan["acts"]), 1))
+            previous = ", ".join(f"act {a['act']}" for a in plan["acts"] if a["act"] < act["act"]) or "none"
+            log(f"writing act {act['act']} (~{words} words)")
+            reply = run_claude(render_prompt("act", outline_path=outline_path, act=act["act"],
+                                             stages=act["stages"], words=words, previous=previous),
+                               allowed_tools="WebSearch,WebFetch,Read", max_turns=60)
+            act_path.write_text(json.dumps(extract_json(reply), indent=2, ensure_ascii=False))
+        segments += json.loads(act_path.read_text())["segments"]
+
+    script = {k: v for k, v in plan.items() if k != "acts"}
+    script["segments"] = segments
+    script["description"] = script.get("description") or script.get("logline", "")
     validate(script)
-    path = out_dir / "script.json"
-    path.write_text(json.dumps(script, indent=2, ensure_ascii=False))
+    (out_dir / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
     return script
 
 
 def fact_check(out_dir: Path) -> dict:
     script_path = out_dir / "script.json"
-    report_path = out_dir / "factcheck.md"
-    prompt = render_prompt("factcheck", script_path=script_path, report_path=report_path)
-    reply = run_claude(prompt, allowed_tools="WebSearch,WebFetch,Read,Write,Edit", max_turns=100)
+    reply = run_claude(render_prompt("factcheck", script_path=script_path, report_path=out_dir / "factcheck.md"),
+                       allowed_tools="WebSearch,WebFetch,Read,Write,Edit", max_turns=150)
     if "FACTCHECK_FAILED" in reply:
         raise RuntimeError("Fact-check failed: " + reply.split("FACTCHECK_FAILED", 1)[1][:300])
     script = json.loads(script_path.read_text())
@@ -65,29 +83,35 @@ def fact_check(out_dir: Path) -> dict:
     return script
 
 
+def word_count(script: dict) -> int:
+    return sum(len(s["narration"].split()) for s in script["segments"])
+
+
 def validate(script: dict) -> None:
     segs = script.get("segments") or []
     if len(segs) < 3:
         raise ValueError("script has fewer than 3 segments")
-    run = 0
-    last = None
+    last_cam = None
     for i, s in enumerate(segs):
-        sc = s.setdefault("scene", {})
-        t = sc.get("type", "document")
-        if t not in SCENE_TYPES:
-            sc["type"] = t = "document"
-        run = run + 1 if t == last else 1
-        if run >= 3:  # break monotony instead of failing
-            sc["type"] = t = "fact" if t != "fact" else "document"
-            run = 1
-        last = t
-        for k in ("heading", "body", "reveal", "date", "place", "attribution", "chapter"):
-            sc.setdefault(k, "") if k != "chapter" else s.setdefault("chapter", "")
-        sc.setdefault("items", [])
         if not s.get("narration", "").strip():
             raise ValueError(f"segment {i} has empty narration")
-    for k in ("title", "description"):
-        if not script.get(k):
-            raise ValueError(f"script missing {k}")
+        s.setdefault("chapter", "")
+        s["mood"] = s.get("mood") if s.get("mood") in MOODS else "mystery"
+        s.setdefault("delivery", "")
+        shots = s.get("shots") or [{"image": s["narration"][:300]}]
+        for sh in shots:
+            cam = sh.get("camera")
+            if cam not in CAMERAS or cam == last_cam:
+                cam = next(c for c in CAMERAS[i % len(CAMERAS):] + CAMERAS if c != last_cam)
+            sh["camera"] = last_cam = cam
+            sh["fx"] = sh.get("fx") if sh.get("fx") in FX else "none"
+            sh.setdefault("label", "")
+            sh.setdefault("image", s["narration"][:300])
+        s["shots"] = shots
+    if not script.get("title"):
+        raise ValueError("script missing title")
     script.setdefault("tags", [])
-    script.setdefault("thumbnail", {"text": script["title"][:30], "redact": "", "kicker": ""})
+    script.setdefault("characters", [])
+    script.setdefault("settings", [])
+    script.setdefault("sources", [])
+    script.setdefault("thumbnail", {"text": script["title"].upper()[:24], "accent": "", "image": segs[0]["shots"][0]["image"]})

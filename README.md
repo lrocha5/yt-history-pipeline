@@ -1,71 +1,63 @@
-# The Erased Page: pipeline automático
+# The Erased Page: pipeline automático (v2, cinematográfico)
 
 Canal: **The Erased Page** · [@erasedpagehistory](https://www.youtube.com/@erasedpagehistory)
-Nicho: história apagada de propósito, mistérios com fontes primárias, catástrofes esquecidas (EN-US).
-
-Tudo roda no GitHub Actions. Seu computador pode estar desligado.
+Documentários de 25 a 30 min em inglês, estrutura de jornada do herói, ilustrações pintadas em movimento,
+narrador britânico com emoção e trilha dramática. Tudo roda no GitHub Actions, com o seu computador desligado.
 
 ## O que acontece todo dia (06:17 de São Paulo)
 
 | Etapa | Ferramenta | Arquivo |
 |---|---|---|
-| 1. Pega o próximo tema do backlog | Python | `channel/topics.yaml` |
-| 2. Pesquisa e escreve o roteiro (~12 min) | Claude Code headless (sua assinatura) | `prompts/script.md` |
-| 3. Checagem de fatos, citações e fontes | Claude Code | `prompts/factcheck.md` |
-| 4. Narração | Kokoro-82M (open source, CPU) | `pipeline/tts.py` |
-| 5. Monta as cenas (papel, tarja de censura) | HyperFrames HTML | `pipeline/compose.py`, `templates/` |
-| 6. Renderiza 1080p30 + thumbnail 1280x720 | HyperFrames + Chrome | `pipeline/render.py` |
-| 7. Publica agendado (22:00 UTC) ou entrega no Drive | YouTube Data API / Drive | `pipeline/publish.py` |
-| 8. Salva roteiro, fact-check e backlog no repo | git | `episodes/` |
+| 1. Pega o próximo tema | Python | `channel/topics.yaml` |
+| 2. Pesquisa + plano na jornada do herói (12 estágios, personagens, cenários) | Claude Code (sua assinatura) | `prompts/outline.md` |
+| 3. Escreve 4 atos (~4.000 palavras) com ~150 shots: imagem, câmera, atmosfera, emoção | Claude Code | `prompts/act.md` |
+| 4. Fact-check: fatos, citações, anacronismos nas imagens | Claude Code | `prompts/factcheck.md` |
+| 5. Narração britânica com emoção (tags [whispers], [gravely]...) | ElevenLabs v4 via AI Gateway | `pipeline/tts.py` |
+| 6. Trilha por capítulo, conforme o clima, com ducking sob a voz | Kevin MacLeod CC BY | `pipeline/music.py` |
+| 7. Ilustrações pintadas, com personagens consistentes | FLUX 3.1 via AI Gateway | `pipeline/images.py` |
+| 8. Montagem: câmera, dissolves, partículas, grão, letterbox, legendas, capítulos | HyperFrames | `pipeline/compose.py` |
+| 9. Render 1080p30 + 3 thumbnails (Test & compare) | HyperFrames + Chrome | `pipeline/render.py` |
+| 10. Publica agendado ou entrega no Drive, com créditos da trilha | YouTube API / Drive | `pipeline/publish.py` |
 
-Toda semana (domingo) o Claude pesquisa novos temas e reordena o backlog (`weekly-topics.yml`).
+## Custo estimado por episódio de ~27 min
 
-Benchmark: ~4 min de render por minuto de vídeo num runner de 2 núcleos. Um episódio de 12 min leva ~50 min
-de render, então 1 vídeo por dia cabe nos 2.000 minutos grátis do GitHub Free.
-
-## Configuração (uma vez)
-
-### 1. Token do Claude
-No seu computador, com o Claude Code instalado:
-```bash
-claude setup-token
-```
-Salve o valor em **Settings → Secrets and variables → Actions → New repository secret** como `CLAUDE_CODE_OAUTH_TOKEN`.
-Plano recomendado: Max. O Pro não tem limite suficiente para roteiros longos com pesquisa.
-
-### 2. Google Cloud (upload e Drive)
-1. console.cloud.google.com → novo projeto `erased-page-pipeline`
-2. APIs e serviços → ativar **YouTube Data API v3** e **Google Drive API**
-3. Tela de consentimento OAuth: tipo Externo, adicione seu e-mail como usuário de teste, depois **Publicar app** (senão o token expira em 7 dias)
-4. Credenciais → Criar ID do cliente OAuth → **App para computador** → baixar o JSON
-5. No seu computador: `pip install google-auth-oauthlib && python scripts/google_auth.py client_secret.json`
-   Escolha o canal **The Erased Page** quando o Google perguntar.
-6. Salve os 3 valores impressos como secrets: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`
-
-### 3. Modo de publicação (variável `PUBLISH_MODE`)
-Em **Settings → Secrets and variables → Actions → Variables**:
-
-| Valor | Quando usar |
+| Item | Custo |
 |---|---|
-| `none` | Padrão. O vídeo fica como artifact do workflow por 14 dias |
-| `drive` | Antes da auditoria. Cria uma pasta por episódio no Drive (opcional: `DRIVE_FOLDER_ID`) com vídeo, thumb, título, descrição e horário sugerido. Você agenda no Studio em 2 min |
-| `youtube` | **Só depois de aprovado na auditoria da API.** Antes disso o YouTube trava os uploads como privados, sem recurso |
+| Voz ElevenLabs v4 (~24 mil caracteres a US$0,08/mil) | ~US$1,90 |
+| ~150 ilustrações FLUX 3.1 fast (US$0,0075 cada) + 3 thumbs | ~US$1,15 |
+| Trilha | US$0 |
+| GitHub Actions (~3 h/dia) | US$0 com repo público; ~US$20/mês em repo privado (passa dos 2.000 min grátis) |
+| **Total** | **~US$3 por vídeo, ~US$90/mês** + plano Claude |
 
-Rascunho do formulário de auditoria: `docs/youtube-api-audit.md`.
+Modo econômico (~US$0,50 por vídeo): variáveis `TTS_MODEL=google/gemini-3.8-flash-tts`, `TTS_VOICE=Charon`,
+`IMAGE_PROVIDER=cloudflare` (FLUX schnell, cota grátis diária da Cloudflare). Menos emoção e menos detalhe.
 
-### 4. Canal
-- Verifique o telefone do canal em youtube.com/verify (libera thumbnails personalizadas e vídeos >15 min)
-- Studio → Personalização: banner, foto e descrição (textos em `channel/branding.md`)
+## Secrets (Settings → Secrets and variables → Actions)
 
-## Rodar à mão
-Actions → **Daily episode** → Run workflow (dá para escolher o tema e o modo de publicação).
+| Secret | Para quê | Como conseguir |
+|---|---|---|
+| `CLAUDE_CODE_OAUTH_TOKEN` | Roteiro e fact-check | `claude setup-token` no seu computador (plano Max recomendado) |
+| `AI_GATEWAY_API_KEY` | Voz + ilustrações | vercel.com → AI Gateway → API Keys → Create (adicione créditos) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` | Drive / YouTube | `scripts/google_auth.py` (veja abaixo) |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Só no modo econômico | dash.cloudflare.com → Workers AI |
 
-Teste local de render, sem Claude e sem TTS:
-```bash
-python -m pipeline.run --script-file tests/fixtures/sample_script.json --tts dummy --publish none
-```
+Variável `PUBLISH_MODE`: `none` (artifact por 14 dias), `drive` (pasta pronta no Drive) ou `youtube`
+(só depois da auditoria da API; antes disso o YouTube trava uploads via API como privados).
 
-## Regras que protegem a monetização
-- Fact-check obrigatório antes da narração; se a história central não se sustenta, o episódio falha e vai para `failed` no backlog
-- 5 estruturas narrativas em rodízio e 9 tipos de cena, sem repetir 3 seguidas (contra "inauthentic content")
-- Zero imagem ou trecho de terceiros: todo visual é gerado; fontes OFL; GSAP com licença gratuita; trilha de fundo gerada por ruído
+### Google (Drive / YouTube)
+1. console.cloud.google.com → projeto novo → ativar YouTube Data API v3 e Google Drive API
+2. Tela de consentimento OAuth: Externo, seu e-mail como teste, **Publicar app** (senão o token expira em 7 dias)
+3. Credenciais → ID do cliente OAuth → App para computador → baixar JSON
+4. `pip install google-auth-oauthlib && python scripts/google_auth.py client_secret.json` e escolha o canal The Erased Page
+5. Salve os 3 valores como secrets
+
+## Testes
+- Actions → Daily episode → Run workflow → marque **smoke**: renderiza a cena-amostra do Geta. Com `AI_GATEWAY_API_KEY`
+  presente usa voz e ilustrações reais; sem a chave usa silêncio e silhuetas.
+- Local, sem rede: `python -m pipeline.run --script-file tests/fixtures/sample_script.json --tts dummy --images placeholder --publish none`
+- Prévia sem render: adicione `--no-render` (gera voz, trilha, ilustrações e thumbnails).
+
+## Proteções de monetização
+- Fact-check obrigatório; episódio que não se sustenta vai para `failed` no backlog.
+- Roteiro original por episódio, jornada do herói adaptada à história real, ~150 cenas únicas (contra "inauthentic content").
+- Arte original gerada, fontes OFL, GSAP grátis, trilha CC BY creditada, flag de conteúdo sintético ativada no upload.

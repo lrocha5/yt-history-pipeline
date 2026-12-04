@@ -1,57 +1,52 @@
-# The Erased Page: channel bible
+# The Erased Page: channel bible (v2, cinematic)
 
-Handle: @erasedpagehistory
-Language: English (US audience), narration in a calm documentary register.
+Handle: @erasedpagehistory · Language: English (US audience) · Narrator: British documentary storyteller.
 
 ## Promise
-History that someone tried to delete. Each episode answers one question:
-"What happened, who erased it, and how do we know anyway?"
+History that someone tried to delete. Each episode answers: what happened, who erased it, and how we know anyway.
 
 ## Content pillars
 1. **Erased on purpose**: damnatio memoriae, censored records, retouched photos, chiseled names, burned archives.
 2. **Records that don't add up**: historical mysteries with real primary sources and competing explanations.
 3. **Forgotten catastrophes**: events that were huge at the time and vanished from popular memory.
 
-Never: invented facts, fake quotes, speculation presented as fact, real photos or footage of third parties,
-copyrighted text beyond short attributed primary-source lines, real-person deepfakes, gore.
+Never: invented facts, fake quotes, speculation presented as fact, real photos/footage of third parties,
+real-person deepfakes of living people, gore.
 
-## Episode structure (target 10 to 14 minutes, 1,500 to 2,100 words)
-1. Cold open (20 to 40 s): the erasure itself. A concrete image: a chiseled name, a blank in a list, a painted-over face.
-2. Promise line: what the viewer will know by the end.
-3. Context: the world before the event.
-4. The event, told chronologically, with named people, places and dates.
-5. The erasure: who removed it, how, and why.
-6. The recovery: how historians found it anyway (the evidence trail).
-7. Open questions: what is still disputed. Present each side fairly.
-8. Close: one line that ties back to the cold open. No "like and subscribe" begging; one soft CTA at most.
+## Format: a film, not a slideshow
+- **Length:** 25 to 30 minutes (about 4,000 words of narration).
+- **Structure:** the HERO'S JOURNEY, mapped honestly onto the real history (`prompts/outline.md`):
+  cold open in medias res → Ordinary World → Call → Refusal → Mentor → Threshold → Tests → Inmost Cave →
+  Ordeal → Reward → Road Back → Resurrection (the rediscovery) → Return with the Elixir (meaning today).
+- **Retention:** open loop every 2 to 3 minutes, re-hook at minute 12, each act ends on a question or a turn.
+- **Visual storytelling:** the viewer can follow the story with the sound off. 2 to 4 painted shots per narration
+  beat (~150 per episode), mixing establishing wides, medium action shots, close-ups on faces, hands and objects.
+- **Text on screen:** only short labels for a new name, place or date, and chapter cards. No paragraphs.
 
-Rotate at least two of these structural variations per week so episodes never feel templated:
-- Start at the recovery and flash back.
-- Tell it as a list of five surviving documents.
-- Tell it through one minor witness.
-- Countdown of the erasure steps.
-
-## Writing rules
-- Every factual claim must be traceable to a source listed in the episode's `sources`.
-- Use dates, numbers and names. Prefer "In 211 AD" over "long ago".
-- Short sentences for narration. Read-aloud test: no sentence over 30 words.
-- Mark uncertainty in words: "according to Cassius Dio", "historians disagree".
+## Narration
+- Emotional and cinematic: hushed in danger, slow in grief, building in the climax. Short sentences for impact.
+- ElevenLabs audio tags direct the delivery, max one per segment: [whispers] [sighs] [gravely] [softly] [tense] [awed] [sorrowful]
+- Concrete sensory detail from the sources. Attribute disputed claims ("according to Cassius Dio").
 - No AI clichés: no "delve", "tapestry", "testament to", "in the annals", "little did they know".
 
-## Visual system (rendered with HyperFrames, 1920x1080, 30 fps)
-- Palette: paper #EDE4D3, ink #1C1A17, redaction black #0B0B0B, archive red #9E2A2B, faded blue #3D5A80.
-- Type: serif for headlines (EB Garamond / Georgia fallback), monospace for document text (IBM Plex Mono / Courier fallback).
-- Signature motion: black redaction bars that slide away to reveal the key word of each scene.
-- Scene types: `title`, `date`, `document`, `quote`, `fact`, `map`, `figure`, `list`, `chapter`.
-- Every scene has slow drift (scale 1.00 to 1.04) so nothing is fully static.
-- No stock photos, no AI images of real people. Figures are anonymous silhouettes with name labels.
+## Sound
+- Score by chapter mood (dread, grief, epic, mystery, hope, tension) from Kevin MacLeod's CC BY catalog,
+  crossfaded at chapter changes and ducked under the voice. Credits added to the description automatically.
 
-## Thumbnail rules (1280x720)
-- One idea, max 4 words, huge type.
-- A redaction bar covering part of a word or a name is the brand signature.
-- High contrast: paper background + black + one red accent.
-- Never repeat the title verbatim.
+## Visual system
+- Art: cinematic historical oil painting, chiaroscuro, muted earth tones with crimson and gold accents,
+  historically accurate costume and architecture (`ART_STYLE` in `pipeline/config.py`).
+- Character bible per episode: each character has a fixed look description reused in every prompt.
+- Motion: every shot moves (push in, pull out, pan, tilt, drift), 1.2 s dissolves, atmosphere particles
+  (embers, dust, fog, rain, candlelight, snow), film grain, vignette, thin letterbox.
+- Brand signature: labels and chapter titles are revealed from under a redaction bar.
 
-## Title rules
-- Under 60 characters, curiosity + specificity: "The Emperor Rome Was Forbidden to Remember".
-- No clickbait the video doesn't pay off.
+## Thumbnails (from `docs/thumbnail-research.md`)
+- One dominant painted face, extreme close-up, strong emotion, on the right third; part of the face chiseled
+  or scratched away (the "erased" signature).
+- 2 to 4 words, ALL CAPS, Anton, white with black stroke, ONE word in red. Never repeat the title.
+- Dark left side for type, warm fire/gold light on the subject, high contrast.
+- Three variants per episode for YouTube Studio's Test & compare.
+
+## Titles
+Under 60 characters, curiosity + specificity ("The Emperor Rome Was Forbidden to Remember"). No clickbait the video doesn't pay off.

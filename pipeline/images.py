@@ -1,0 +1,141 @@
+"""Illustrations for every shot, plus the thumbnail art.
+
+Providers:
+- gateway:    Vercel AI Gateway, OpenAI-compatible /v1/images/generations (FLUX 3.1 by default)
+- cloudflare: Workers AI flux-1-schnell (free daily allocation), needs CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN
+- placeholder: generated gradients, for offline render tests
+
+Every image is cached by prompt hash, so re-runs never pay twice."""
+import base64
+import hashlib
+import json
+import os
+import re
+import subprocess
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from .config import (ART_STYLE, CACHE_DIR, GATEWAY_URL, IMAGE_MODEL, IMAGE_PROVIDER, IMAGE_QUALITY,
+                     IMAGE_SIZE, IMAGE_WORKERS)
+
+W, H = 1920, 1080
+
+
+def expand(prompt: str, script: dict) -> str:
+    """Replace character and setting names with their fixed look, so faces and places stay consistent."""
+    out = prompt
+    for group in ("characters", "settings"):
+        for c in sorted(script.get(group, []), key=lambda c: -len(c.get("name", ""))):
+            name = c.get("name", "")
+            if name and name in out and c.get("look"):
+                out = out.replace(name, f"{name} ({c['look']})", 1)
+    return f"{out}\n\nStyle: {ART_STYLE}"
+
+
+def _post(url: str, body: dict, headers: dict, timeout: int = 180) -> bytes:
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **headers})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def _gateway(prompt: str, size: str) -> bytes:
+    body = {"model": IMAGE_MODEL, "prompt": prompt, "n": 1, "size": size, "response_format": "b64_json"}
+    if IMAGE_QUALITY:
+        body["quality"] = IMAGE_QUALITY
+    data = json.loads(_post(f"{GATEWAY_URL}/v1/images/generations", body,
+                            {"Authorization": f"Bearer {os.environ['AI_GATEWAY_API_KEY']}"}))
+    item = data["data"][0]
+    if item.get("b64_json"):
+        return base64.b64decode(item["b64_json"])
+    with urllib.request.urlopen(item["url"], timeout=120) as r:
+        return r.read()
+
+
+def _cloudflare(prompt: str, size: str) -> bytes:
+    acc, tok = os.environ["CLOUDFLARE_ACCOUNT_ID"], os.environ["CLOUDFLARE_API_TOKEN"]
+    data = json.loads(_post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell",
+                            {"prompt": prompt[:2048], "steps": 8}, {"Authorization": f"Bearer {tok}"}))
+    return base64.b64decode(data["result"]["image"])
+
+
+def _placeholder(prompt: str, out: Path) -> None:
+    """Deterministic painterly-looking gradient with noise; only for offline tests."""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+    rng = np.random.default_rng(int(hashlib.md5(prompt.encode()).hexdigest()[:8], 16))
+    yy, xx = np.mgrid[0:H, 0:W] / np.array([H, W])[:, None, None]
+    lx, ly = rng.uniform(.2, .8), rng.uniform(.25, .6)
+    light = np.clip(1 - np.hypot(xx - lx, (yy - ly) * .8) * 1.6, 0, 1) ** 1.6
+    warm = np.array([rng.uniform(150, 220), rng.uniform(80, 130), rng.uniform(30, 60)])
+    base = np.array([18, 12, 10])
+    arr = base + light[..., None] * (warm - base)
+    img = Image.fromarray(np.clip(arr + rng.normal(0, 6, arr.shape), 0, 255).astype("uint8"))
+    d = ImageDraw.Draw(img)
+    for _ in range(5):  # silhouettes: columns and figures
+        x = rng.uniform(0, W)
+        w = rng.uniform(60, 220)
+        d.rectangle([x, rng.uniform(.25, .5) * H, x + w, H], fill=(10, 8, 7))
+    cx = lx * W
+    d.ellipse([cx - 70, H * .38, cx + 70, H * .52], fill=(14, 10, 9))
+    d.polygon([(cx - 170, H), (cx - 120, H * .55), (cx + 120, H * .55), (cx + 170, H)], fill=(14, 10, 9))
+    img.filter(ImageFilter.GaussianBlur(2.2)).save(out, quality=88)
+
+
+def _normalize(raw: bytes, out: Path) -> None:
+    """Cover-crop any returned size to 1920x1080 JPEG."""
+    tmp = out.with_suffix(".src")
+    tmp.write_bytes(raw)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-vf",
+                    f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},unsharp=5:5:0.4",
+                    "-q:v", "3", str(out)], check=True)
+    tmp.unlink(missing_ok=True)
+
+
+def generate(prompt: str, out: Path, provider: str = IMAGE_PROVIDER, size: str = IMAGE_SIZE) -> Path:
+    key = hashlib.sha256(f"{provider}|{IMAGE_MODEL}|{size}|{prompt}".encode()).hexdigest()[:24]
+    cached = CACHE_DIR / "images" / f"{key}.jpg"
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    if not cached.exists():
+        if provider == "placeholder":
+            _placeholder(prompt, cached)
+        else:
+            fn = _gateway if provider == "gateway" else _cloudflare
+            last = None
+            for attempt in range(4):
+                try:
+                    _normalize(fn(prompt, size), cached)
+                    break
+                except Exception as e:  # rate limits, transient 5xx, unsupported size
+                    last = e
+                    if "size" in str(e).lower() and size != "1024x1024":
+                        size = "1024x1024"
+                    time.sleep(3 * (attempt + 1))
+            else:
+                print(f"image failed after retries ({last}); using placeholder")
+                _placeholder(prompt, cached)
+    out.write_bytes(cached.read_bytes())
+    return out
+
+
+def safe_prompt(p: str) -> str:
+    # Image models can refuse graphic violence: keep the drama, drop the gore.
+    return re.sub(r"\b(blood(y)?|gore|stab(bed|bing)?|corpse|decapitat\w*|severed)\b", "dramatic", p, flags=re.I)
+
+
+def illustrate(script: dict, out_dir: Path, provider: str = IMAGE_PROVIDER, log=print) -> list[Path]:
+    img_dir = out_dir / "images"
+    img_dir.mkdir(parents=True, exist_ok=True)
+    jobs = []
+    for si, seg in enumerate(script["segments"]):
+        for ki, shot in enumerate(seg["shots"]):
+            path = img_dir / f"s{si:03d}_{ki}.jpg"
+            shot["file"] = f"images/{path.name}"
+            jobs.append((safe_prompt(expand(shot["image"], script)), path))
+    log(f"illustrations: {len(jobs)} shots via {provider}")
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=IMAGE_WORKERS if provider != "placeholder" else 4) as ex:
+        list(ex.map(lambda j: generate(j[0], j[1], provider), jobs))
+    log(f"illustrations done in {time.time() - t0:.0f}s")
+    return [p for _, p in jobs]
