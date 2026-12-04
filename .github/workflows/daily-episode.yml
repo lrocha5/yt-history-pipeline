@@ -2,14 +2,11 @@ name: Daily episode
 
 on:
   schedule:
-    - cron: "17 9 * * *" # 06:17 Sao Paulo; renders finish well before the 22:00 UTC publish slot
+    - cron: "17 9 * * *" # 06:17 Sao Paulo
   workflow_dispatch:
     inputs:
       topic:
         description: "Topic id from channel/topics.yaml (empty = next todo)"
-        required: false
-      publish:
-        description: "youtube | drive | none (empty = repo variable PUBLISH_MODE)"
         required: false
       smoke:
         description: "Smoke test: real voice + render of the sample script, no Claude, no publish"
@@ -18,68 +15,41 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-episode
   cancel-in-progress: false
 
+env:
+  PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'none' }}
+  REQUIRE_APPROVAL: ${{ vars.REQUIRE_APPROVAL || 'true' }}
+  PREVIEW_SECONDS: ${{ vars.PREVIEW_SECONDS || '45' }}
+  CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+  GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+  GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+  GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+  DRIVE_FOLDER_ID: ${{ vars.DRIVE_FOLDER_ID }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  TTS_MODEL: ${{ vars.TTS_MODEL || 'elevenlabs/eleven-v4' }}
+  TTS_VOICE: ${{ vars.TTS_VOICE || 'JBFqnCBsd6RMkjVDRZzb' }}
+  IMAGE_PROVIDER: ${{ vars.IMAGE_PROVIDER || 'gateway' }}
+  IMAGE_MODEL: ${{ vars.IMAGE_MODEL || 'bfl/flux-3.1-image' }}
+  TARGET_MINUTES: ${{ vars.TARGET_MINUTES || '27' }}
+  HYPERFRAMES_SKIP_SKILLS: "1"
+  DO_NOT_TRACK: "1"
+
 jobs:
   episode:
     runs-on: ubuntu-latest
     timeout-minutes: 345
-    env:
-      PUBLISH_MODE: ${{ inputs.publish || vars.PUBLISH_MODE || 'none' }}
-      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-      DRIVE_FOLDER_ID: ${{ vars.DRIVE_FOLDER_ID }}
-      AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      TTS_MODEL: ${{ vars.TTS_MODEL || 'elevenlabs/eleven-v4' }}
-      TTS_VOICE: ${{ vars.TTS_VOICE || 'JBFqnCBsd6RMkjVDRZzb' }}
-      IMAGE_PROVIDER: ${{ vars.IMAGE_PROVIDER || 'gateway' }}
-      IMAGE_MODEL: ${{ vars.IMAGE_MODEL || 'bfl/flux-3.1-image' }}
-      TARGET_MINUTES: ${{ vars.TARGET_MINUTES || '27' }}
-      HYPERFRAMES_SKIP_SKILLS: "1"
-      DO_NOT_TRACK: "1"
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-
-      - name: FFmpeg
-        timeout-minutes: 8
-        run: |
-          if ! command -v ffmpeg >/dev/null; then
-            timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg \
-            || { curl -sL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar xJ -C /tmp \
-                 && sudo cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/; }
-          fi
-          ffmpeg -version | head -1
-
-      - name: Python packages
-        run: pip install -r requirements.txt
-
-      - name: Cache music, voice and illustrations (never pay twice on a re-run)
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/erased-page
-          key: media-${{ github.run_id }}
-          restore-keys: media-
-
-      - name: Claude Code CLI
-        run: npm install -g @anthropic-ai/claude-code
-
-      - name: Smoke test (sample script, real TTS, no publish)
+      - name: Smoke test (sample script, real voice and art, no publish)
         if: ${{ inputs.smoke }}
         run: |
           if [ -n "$AI_GATEWAY_API_KEY" ]; then M="--tts gateway --images gateway"; else M="--tts dummy --images placeholder"; fi
@@ -89,33 +59,54 @@ jobs:
         if: ${{ !inputs.smoke }}
         run: |
           test -n "$CLAUDE_CODE_OAUTH_TOKEN" || { echo "::error::Missing secret CLAUDE_CODE_OAUTH_TOKEN (run 'claude setup-token')"; exit 1; }
-          test -n "$AI_GATEWAY_API_KEY" || { echo "::error::Missing secret AI_GATEWAY_API_KEY (Vercel AI Gateway: voice + illustrations)"; exit 1; }
+          test -n "$AI_GATEWAY_API_KEY" || { echo "::error::Missing secret AI_GATEWAY_API_KEY"; exit 1; }
 
-      - name: Make the episode
+      - name: Make the episode (preview for approval, or full)
+        id: make
         if: ${{ !inputs.smoke }}
-        run: python -m pipeline.run ${{ inputs.topic && format('--topic {0}', inputs.topic) || '' }}
+        env:
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          if grep -q "status: awaiting_approval" channel/topics.yaml; then
+            echo "::notice::An episode preview is still waiting for approval; not starting a new one."
+            echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          T=""; [ -n "$TOPIC" ] && T="--topic $TOPIC"
+          if [ "$REQUIRE_APPROVAL" = "true" ]; then
+            python -m pipeline.run --preview "$PREVIEW_SECONDS" $T && echo "mode=preview" >> "$GITHUB_OUTPUT"
+          else
+            python -m pipeline.run $T && echo "mode=full" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Keep the files (video, thumbnail, metadata)
+      - name: Save backlog and episode metadata
+        if: ${{ always() && !inputs.smoke && steps.make.outputs.mode != 'skip' }}
+        run: |
+          git config user.name "erased-page-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add channel/topics.yaml episodes/*/script.json episodes/*/outline.json episodes/*/factcheck.md episodes/*/preview.json episodes/*/result.json episodes/*/upload.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "episode: $(date -u +%F)"
+          git pull --rebase -q && git push -q || echo "nothing to push"
+
+      - name: Open the approval issue (preview video + thumbnails)
+        if: ${{ steps.make.outputs.mode == 'preview' || inputs.smoke }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SMOKE: ${{ inputs.smoke }}
+        run: python scripts/approval.py open
+
+      - name: Keep the files
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: episode-${{ github.run_id }}
           path: |
             episodes/*/final.mp4
+            episodes/*/preview.mp4
             episodes/*/thumbnail*.png
             episodes/*/script.json
             episodes/*/factcheck.md
             episodes/*/upload.json
             episodes/*/description.txt
-            episodes/*/result.json
           retention-days: 14
           if-no-files-found: ignore
-
-      - name: Save backlog and episode metadata
-        if: ${{ always() && !inputs.smoke }}
-        run: |
-          git config user.name "erased-page-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add channel/topics.yaml episodes/*/script.json episodes/*/outline.json episodes/*/factcheck.md episodes/*/result.json episodes/*/upload.json 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "episode: $(date -u +%F)"
-          git pull --rebase -q && git push -q || echo "nothing to push"

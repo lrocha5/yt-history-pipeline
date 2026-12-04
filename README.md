@@ -19,6 +19,16 @@ narrador britânico com emoção e trilha dramática. Tudo roda no GitHub Action
 | 9. Render 1080p30 + 3 thumbnails (Test & compare) | HyperFrames + Chrome | `pipeline/render.py` |
 | 10. Publica agendado ou entrega no Drive, com créditos da trilha | YouTube API / Drive | `pipeline/publish.py` |
 
+## Aprovação antes de cada vídeo (ligada por padrão)
+1. Às 06:17 o pipeline escreve o roteiro completo e renderiza só os primeiros ~45 s (voz, trilha, arte e thumbs reais).
+2. Abre uma issue **"Aprovar prévia: <título>"** com o link do vídeo da prévia e as 3 thumbnails.
+3. Você comenta:
+   - `/approve` → renderiza o episódio completo (~3 h) e publica; o link do vídeo aparece na própria issue.
+   - `/reject o que mudar` → a nota vai para `channel/feedback.md`, vira regra para todos os roteiros, e uma nova prévia é gerada.
+4. Enquanto houver prévia pendente, nenhum episódio novo é iniciado.
+
+Para desligar a aprovação: variável `REQUIRE_APPROVAL=false`. Duração da prévia: `PREVIEW_SECONDS` (padrão 45).
+
 ## Custo estimado por episódio de ~27 min
 
 | Item | Custo |

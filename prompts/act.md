@@ -1,4 +1,4 @@
-You are the head writer of "The Erased Page". Read `channel/style-guide.md`.
+You are the head writer of "The Erased Page". Read `channel/style-guide.md` and `channel/feedback.md` (the owner's notes are hard rules).
 The episode plan is in `{{outline_path}}`. Write ACT {{act}} ONLY (hero's journey stages {{stages}}),
 about {{words}} words of narration, following that act's beats exactly. Acts already written (for continuity,
 do not repeat them): {{previous}}

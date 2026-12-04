@@ -1,0 +1,33 @@
+name: Setup pipeline
+description: Node, Python, ffmpeg, Claude Code CLI and the media cache
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+        cache: pip
+    - name: FFmpeg
+      shell: bash
+      run: |
+        if ! command -v ffmpeg >/dev/null; then
+          timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg \
+          || { curl -sL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar xJ -C /tmp \
+               && sudo cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/; }
+        fi
+        ffmpeg -version | head -1
+    - name: Python packages
+      shell: bash
+      run: pip install -q -r requirements.txt
+    - name: Cache music, voice and illustrations (never pay twice)
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/erased-page
+        key: media-${{ github.run_id }}
+        restore-keys: media-
+    - name: Claude Code CLI
+      shell: bash
+      run: npm install -g @anthropic-ai/claude-code
