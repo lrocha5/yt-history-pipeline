@@ -25,15 +25,59 @@ from .config import (ART_STYLE, CACHE_DIR, GATEWAY_URL, IMAGE_MODEL, IMAGE_PROVI
 W, H = 1920, 1080
 
 
+RECRAFT_PROMPT_MAX = 1000
+STYLE_SEPARATOR = "\n\nStyle: "
+
+
+def _fit(text: str, limit: int) -> str:
+    if limit <= 0:
+        return ""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    if not text[limit].isspace() and not cut[-1].isspace() and " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:")
+
+
+def fit_gateway_prompt(prompt: str) -> str:
+    if IMAGE_MODEL != "recraft/recraft-v3" or len(prompt) <= RECRAFT_PROMPT_MAX:
+        return prompt
+    scene, marker, style = prompt.rpartition(STYLE_SEPARATOR)
+    if not marker:
+        return _fit(prompt, RECRAFT_PROMPT_MAX)
+    style = _fit(style, 650)
+    return _fit(scene, RECRAFT_PROMPT_MAX - len(marker) - len(style)) + marker + style
+
+
 def expand(prompt: str, script: dict) -> str:
-    """Replace character and setting names with their fixed look, so faces and places stay consistent."""
+    """Apply continuity without letting long character notes displace the shot."""
     out = prompt
+    references = []
     for group in ("characters", "settings"):
         for c in sorted(script.get(group, []), key=lambda c: -len(c.get("name", ""))):
             name = c.get("name", "")
-            if name and name in out and c.get("look"):
-                out = out.replace(name, f"{name} ({c['look']})", 1)
-    return f"{out}\n\nStyle: {ART_STYLE}"
+            look = c.get("look", "")
+            if name and name in out and look:
+                out = out.replace(name, f"{name} ({look})", 1)
+            if name and name in prompt and look:
+                references.append((name, look))
+    full = out + STYLE_SEPARATOR + ART_STYLE
+    if IMAGE_MODEL != "recraft/recraft-v3" or len(full) <= RECRAFT_PROMPT_MAX:
+        return full
+    style = _fit(ART_STYLE, 650)
+    suffix = STYLE_SEPARATOR + style
+    budget = RECRAFT_PROMPT_MAX - len(suffix)
+    scene = _fit(prompt, budget)
+    if len(scene) < len(prompt):
+        return scene + suffix
+    remaining = budget - len(scene)
+    if references and remaining > 40:
+        per_note = (remaining - len(" Continuity: ") - len("; ") * (len(references) - 1)) // len(references)
+        notes = [_fit(f"{name}: {look}", per_note) for name, look in references if per_note > len(name) + 10]
+        if notes:
+            scene += " Continuity: " + "; ".join(notes)
+    return scene + suffix
 
 
 # Serialize Gateway request starts, including rejected request shapes and retries.
@@ -94,7 +138,7 @@ def _gateway(prompt: str, size: str) -> bytes:
             last = RuntimeError(f"HTTP {e.code}: {detail}")
             if e.code == 429:
                 retry = e.headers.get("Retry-After", "") if e.headers else ""
-                match = re.search(r"Retry after (\\d+)s", detail, re.I)
+                match = re.search(r"Retry after (\d+)s", detail, re.I)
                 delay = int(retry) if retry.isdigit() else int(match.group(1)) if match else 60
                 last.retry_after = max(60, delay) + 2
                 raise last
@@ -151,6 +195,8 @@ def _normalize(raw: bytes, out: Path) -> None:
 
 
 def generate(prompt: str, out: Path, provider: str = IMAGE_PROVIDER, size: str = IMAGE_SIZE) -> Path:
+    if provider == "gateway":
+        prompt = fit_gateway_prompt(prompt)
     key = hashlib.sha256(f"{provider}|{IMAGE_MODEL}|{IMAGE_QUALITY}|{size}|{prompt}".encode()).hexdigest()[:24]
     cached = CACHE_DIR / "images" / f"{key}.jpg"
     cached.parent.mkdir(parents=True, exist_ok=True)

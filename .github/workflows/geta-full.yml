@@ -46,6 +46,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
+      - name: Restore completed narration and generated artwork
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/erased-page
+          key: media-v2-geta-resume-47266527590-1
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -84,6 +89,19 @@ jobs:
           assert s["id"] == "geta-damnatio"
           assert 3350 <= word_count(s) <= 4600
           print(f"Reusing {word_count(s)} fact-checked words from the first build")
+          PY
+      - name: Time and validate all image requests before production
+        run: |
+          time python - <<'PY'
+          import json
+          from pipeline import images
+          s = json.load(open("episodes/geta-full/script.json"))
+          raw = [shot["image"] for seg in s["segments"] for shot in seg["shots"]]
+          prompts = [images.fit_gateway_prompt(images.safe_prompt(images.expand(x, s))) for x in raw]
+          assert len(raw) == 144
+          assert all(0 < len(p) <= images.RECRAFT_PROMPT_MAX for p in prompts)
+          assert all(images.STYLE_SEPARATOR in p for p in prompts)
+          print(f"Recraft prompt preflight: {len(prompts)} shots, longest {max(map(len, prompts))} characters")
           PY
       - name: Produce the full documentary without publishing
         env:
