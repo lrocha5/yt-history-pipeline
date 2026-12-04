@@ -57,6 +57,8 @@ def main() -> None:
     ap.add_argument("--max-segments", type=int, default=0)
     ap.add_argument("--publish", default=PUBLISH_MODE, choices=["youtube", "drive", "none"])
     a = ap.parse_args()
+    if (a.images == "placeholder" or a.tts == "dummy") and (a.publish != "none" or not a.script_file):
+        ap.error("Placeholder images and dummy narration are only allowed for explicit offline script tests with --publish none.")
 
     if a.episode_dir:
         out = (ROOT / a.episode_dir) if not Path(a.episode_dir).is_absolute() else Path(a.episode_dir)
