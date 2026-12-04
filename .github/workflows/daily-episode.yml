@@ -8,6 +8,9 @@ on:
       topic:
         description: "Topic id from channel/topics.yaml (empty = next todo)"
         required: false
+      episode_dir:
+        description: "Re-render the preview of an existing episode (reuses its script, e.g. episodes/2026-12-04-geta-damnatio)"
+        required: false
       smoke:
         description: "Smoke test: real voice + render of the sample script, no Claude, no publish"
         type: boolean
@@ -66,7 +69,12 @@ jobs:
         if: ${{ !inputs.smoke }}
         env:
           TOPIC: ${{ inputs.topic }}
+          EPISODE_DIR: ${{ inputs.episode_dir }}
         run: |
+          if [ -n "$EPISODE_DIR" ]; then
+            python -m pipeline.run --episode-dir "$EPISODE_DIR" --preview "$PREVIEW_SECONDS" && echo "mode=preview" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if grep -q "status: awaiting_approval" channel/topics.yaml; then
             echo "::notice::An episode preview is still waiting for approval; not starting a new one."
             echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0

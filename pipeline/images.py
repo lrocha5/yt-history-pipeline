@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -40,12 +41,44 @@ def _post(url: str, body: dict, headers: dict, timeout: int = 180) -> bytes:
         return r.read()
 
 
+_WORKING_VARIANT: list = []  # remembers which request shape the gateway accepted
+
+
+def _variants(prompt: str, size: str) -> list[dict]:
+    base = {"model": IMAGE_MODEL, "prompt": prompt, "n": 1, "response_format": "b64_json"}
+    bfl = {"providerOptions": {"blackForestLabs": {"outputFormat": "jpeg"}}}
+    w, h = (int(x) for x in size.split("x"))
+    return [
+        {**base, "size": size, **({"quality": IMAGE_QUALITY} if IMAGE_QUALITY else {})},
+        {**base, "size": size},
+        {**base, "providerOptions": {"blackForestLabs": {"outputFormat": "jpeg", "width": w, "height": h}}},
+        {**base, "aspect_ratio": "16:9", **bfl},
+        {**base, **bfl},
+        base,
+    ]
+
+
 def _gateway(prompt: str, size: str) -> bytes:
-    body = {"model": IMAGE_MODEL, "prompt": prompt, "n": 1, "size": size, "response_format": "b64_json"}
-    if IMAGE_QUALITY:
-        body["quality"] = IMAGE_QUALITY
-    data = json.loads(_post(f"{GATEWAY_URL}/v1/images/generations", body,
-                            {"Authorization": f"Bearer {os.environ['AI_GATEWAY_API_KEY']}"}))
+    url = f"{GATEWAY_URL}/v1/images/generations"
+    auth = {"Authorization": f"Bearer {os.environ['AI_GATEWAY_API_KEY']}"}
+    variants = _variants(prompt, size)
+    order = _WORKING_VARIANT[:1] + [i for i in range(len(variants)) if i not in _WORKING_VARIANT[:1]]
+    last = None
+    for i in order:
+        try:
+            data = json.loads(_post(url, variants[i], auth))
+            if not _WORKING_VARIANT:
+                _WORKING_VARIANT.append(i)
+                print(f"image request shape #{i} accepted: {sorted(k for k in variants[i] if k != 'prompt')}")
+            break
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:400]
+            last = RuntimeError(f"HTTP {e.code}: {detail}")
+            if e.code != 400:
+                raise last
+            print(f"image request shape #{i} rejected: {detail}")
+    else:
+        raise last
     item = data["data"][0]
     if item.get("b64_json"):
         return base64.b64decode(item["b64_json"])
@@ -103,18 +136,20 @@ def generate(prompt: str, out: Path, provider: str = IMAGE_PROVIDER, size: str =
         else:
             fn = _gateway if provider == "gateway" else _cloudflare
             last = None
-            for attempt in range(4):
+            for attempt in range(4):  # noqa: B007
                 try:
                     _normalize(fn(prompt, size), cached)
                     break
-                except Exception as e:  # rate limits, transient 5xx, unsupported size
+                except Exception as e:  # rate limits, transient 5xx
                     last = e
-                    if "size" in str(e).lower() and size != "1024x1024":
-                        size = "1024x1024"
+                    print(f"image attempt {attempt + 1} failed: {str(e)[:300]}")
+                    if "HTTP 400" in str(e):
+                        break
                     time.sleep(3 * (attempt + 1))
-            else:
-                print(f"image failed after retries ({last}); using placeholder")
-                _placeholder(prompt, cached)
+            if not cached.exists():  # never cache a fallback: the next run must try the real art again
+                print(f"image failed ({str(last)[:200]}); using placeholder")
+                _placeholder(prompt, out)
+                return out
     out.write_bytes(cached.read_bytes())
     return out
 

@@ -49,8 +49,8 @@ def _gateway_tts(text: str, delivery: str, out: Path) -> None:
     if not eleven:
         body["instructions"] = f"{TTS_BASE_INSTRUCTIONS} {delivery}".strip()
     else:
-        body["providerOptions"] = {"elevenlabs": {"voiceSettings": {"stability": 0.35, "similarityBoost": 0.8,
-                                                                    "style": 0.45, "useSpeakerBoost": True}}}
+        # v3/v4 run in "dialogue" mode: only stability and similarity are honoured; emotion comes from [audio tags]
+        body["providerOptions"] = {"elevenlabs": {"voiceSettings": {"stability": 0.35, "similarityBoost": 0.8}}}
     req = urllib.request.Request(
         f"{GATEWAY_URL}/v4/ai/speech-model", data=json.dumps(body).encode(),
         headers={"Authorization": f"Bearer {os.environ['AI_GATEWAY_API_KEY']}", "ai-gateway-protocol-version": "0.0.1",
