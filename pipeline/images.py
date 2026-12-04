@@ -147,9 +147,7 @@ def generate(prompt: str, out: Path, provider: str = IMAGE_PROVIDER, size: str =
                         break
                     time.sleep(3 * (attempt + 1))
             if not cached.exists():  # never cache a fallback: the next run must try the real art again
-                print(f"image failed ({str(last)[:200]}); using placeholder")
-                _placeholder(prompt, out)
-                return out
+                raise RuntimeError(f"Production image generation failed for {out.name}; refusing placeholder") from last
     out.write_bytes(cached.read_bytes())
     return out
 
