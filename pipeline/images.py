@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import time
+import threading
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -35,7 +36,21 @@ def expand(prompt: str, script: dict) -> str:
     return f"{out}\n\nStyle: {ART_STYLE}"
 
 
+# Serialize Gateway request starts, including rejected request shapes and retries.
+_GATEWAY_LOCK = threading.Lock()
+_NEXT_GATEWAY_REQUEST = 0.0
+
+def _pace_gateway():
+    global _NEXT_GATEWAY_REQUEST
+    if not IMAGE_MODEL.startswith("recraft/"):
+        return
+    with _GATEWAY_LOCK:
+        time.sleep(max(0.0, _NEXT_GATEWAY_REQUEST - time.monotonic()))
+        _NEXT_GATEWAY_REQUEST = time.monotonic() + 16.0
+
 def _post(url: str, body: dict, headers: dict, timeout: int = 180) -> bytes:
+    if url.startswith(GATEWAY_URL):
+        _pace_gateway()
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **headers})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
@@ -48,6 +63,9 @@ def _variants(prompt: str, size: str) -> list[dict]:
     base = {"model": IMAGE_MODEL, "prompt": prompt, "n": 1, "response_format": "b64_json"}
     bfl = {"providerOptions": {"blackForestLabs": {"outputFormat": "jpeg"}}}
     w, h = (int(x) for x in size.split("x"))
+    if IMAGE_MODEL == "recraft/recraft-v3":
+        # This exact shape succeeded in run 47260170481. Avoid the unsupported 1536x864 size.
+        return [{**base, "providerOptions": {"blackForestLabs": {"outputFormat": "jpeg", "width": w, "height": h}}}]
     return [
         {**base, "size": size, **({"quality": IMAGE_QUALITY} if IMAGE_QUALITY in {"auto", "high", "medium", "low", "hd", "standard"} else {})},
         {**base, "size": size},
@@ -74,6 +92,12 @@ def _gateway(prompt: str, size: str) -> bytes:
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:400]
             last = RuntimeError(f"HTTP {e.code}: {detail}")
+            if e.code == 429:
+                retry = e.headers.get("Retry-After", "") if e.headers else ""
+                match = re.search(r"Retry after (\\d+)s", detail, re.I)
+                delay = int(retry) if retry.isdigit() else int(match.group(1)) if match else 60
+                last.retry_after = max(60, delay) + 2
+                raise last
             if e.code != 400:
                 raise last
             print(f"image request shape #{i} rejected: {detail}")
@@ -145,7 +169,8 @@ def generate(prompt: str, out: Path, provider: str = IMAGE_PROVIDER, size: str =
                     print(f"image attempt {attempt + 1} failed: {str(e)[:300]}")
                     if any(f"HTTP {code}" in str(e) for code in (400, 401, 403, 404)) or isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404):
                         break
-                    time.sleep(3 * (attempt + 1))
+                    if attempt < 3:
+                        time.sleep(getattr(e, "retry_after", 62 if "HTTP 429" in str(e) else 3 * (attempt + 1)))
             if not cached.exists():  # never cache a fallback: the next run must try the real art again
                 raise RuntimeError(f"Production image generation failed for {out.name}; refusing placeholder") from last
     out.write_bytes(cached.read_bytes())
@@ -174,7 +199,7 @@ def illustrate(script: dict, out_dir: Path, provider: str = IMAGE_PROVIDER, log=
     else:
         jobs_remaining = jobs
     t0 = time.time()
-    with ThreadPoolExecutor(max_workers=IMAGE_WORKERS if provider != "placeholder" else 4) as ex:
+    with ThreadPoolExecutor(max_workers=1 if provider == "gateway" and IMAGE_MODEL.startswith("recraft/") else IMAGE_WORKERS if provider != "placeholder" else 4) as ex:
         list(ex.map(lambda j: generate(j[0], j[1], provider), jobs_remaining))
     log(f"illustrations done in {time.time() - t0:.0f}s")
     return [p for _, p in jobs]
