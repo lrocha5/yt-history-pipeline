@@ -25,6 +25,7 @@ narrador britânico com emoção e trilha dramática. Tudo roda no GitHub Action
 3. Você comenta:
    - `/approve` → renderiza o episódio completo (~3 h) e publica; o link do vídeo aparece na própria issue.
    - `/reject o que mudar` → a nota vai para `channel/feedback.md`, vira regra para todos os roteiros, e uma nova prévia é gerada.
+   - `/rerender` → refaz só a prévia, reaproveitando o mesmo roteiro.
 4. Enquanto houver prévia pendente, nenhum episódio novo é iniciado.
 
 Para desligar a aprovação: variável `REQUIRE_APPROVAL=false`. Duração da prévia: `PREVIEW_SECONDS` (padrão 45).

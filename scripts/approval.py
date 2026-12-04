@@ -58,6 +58,7 @@ def open_issue() -> None:
 {"**Responda com um comentário:**" if not smoke else ""}
 {"- `/approve` → renderiza o vídeo completo e publica" if not smoke else ""}
 {"- `/reject o que mudar` → seu comentário vira regra para os próximos roteiros e uma nova prévia é gerada" if not smoke else ""}
+{"- `/rerender` → refaz só a prévia com o mesmo roteiro (útil depois de ajustes visuais)" if not smoke else ""}
 
 Run: {os.environ.get('RUN_URL', '')}
 <!-- episode_dir: {info['episode_dir']} -->
@@ -80,6 +81,12 @@ def decide() -> None:
     sys.path.insert(0, str(ROOT))
     from pipeline import script as scr
     script = json.loads((ROOT / ep / "script.json").read_text())
+    if comment.startswith("/rerender"):
+        gh("workflow", "run", "daily-episode.yml", "-f", f"episode_dir={ep}")
+        gh("issue", "comment", num, "--body", "Refazendo a prévia com o mesmo roteiro. Uma nova issue chega quando ficar pronta.")
+        gh("issue", "close", num)
+        output(action="rerender", episode_dir=ep)
+        return
     if comment.startswith("/approve"):
         gh("issue", "comment", num, "--body", f"Aprovado. Renderizando o episódio completo (~3 h). Acompanhe: {os.environ.get('RUN_URL', '')}")
         output(action="approve", episode_dir=ep)
