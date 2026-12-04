@@ -1,0 +1,122 @@
+name: Geta V3 full episode
+on:
+  push:
+    branches: [creative-direction-v3]
+    paths: ['.github/workflows/geta-full.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: geta-v3-full
+  cancel-in-progress: false
+jobs:
+  verify-channel:
+    if: github.ref == 'refs/heads/creative-direction-v3'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r requirements.txt
+      - name: Verify YouTube credentials without uploading
+        shell: bash
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python -m scripts.geta_release check-channel | tee -a "$GITHUB_STEP_SUMMARY"
+  render:
+    if: github.ref == 'refs/heads/creative-direction-v3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      TARGET_MINUTES: "27"
+      IMAGE_MODEL: recraft/recraft-v3
+      IMAGE_WORKERS: "1"
+      IMAGE_QUALITY: standard
+      TTS_MODEL: ${{ vars.TTS_MODEL || 'elevenlabs/eleven-v4' }}
+      TTS_VOICE: ${{ vars.TTS_VOICE || 'JBFqnCBsd6RMkjVDRZzb' }}
+      MUSIC_PROFILE: geta-rome
+      MUSIC_VOLUME_DB: "-19"
+      PUBLISH_MODE: none
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: "47261088481"
+          name: geta-v3-creative-proof
+          path: approved-proof
+      - name: Validate preview and score sources before generating
+        run: |
+          python -m compileall -q pipeline scripts
+          test -n "$(find approved-proof -name thumbnail.png -print -quit)"
+          test "$(find approved-proof -name 's0*.jpg' | wc -l)" -eq 7
+          python - <<'PY'
+          import json
+          from pipeline.music import _download
+          p = json.load(open("music/catalog.json"))["profiles"]["geta-rome"]
+          for cue in {c["file"] for group in [p["opening"], *p["moods"].values()] for c in group}:
+              if not _download(cue):
+                  raise SystemExit(f"Soundtrack source unavailable: {cue}")
+          PY
+      - name: Research and fact-check the complete episode
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          test -n "$CLAUDE_CODE_OAUTH_TOKEN" || { echo "::error::Missing CLAUDE_CODE_OAUTH_TOKEN"; exit 1; }
+          python -m scripts.geta_release write
+      - name: Save fact-checked script
+        uses: actions/upload-artifact@v4
+        with:
+          name: geta-full-script
+          path: |
+            episodes/geta-full/script.json
+            episodes/geta-full/factcheck.md
+          if-no-files-found: error
+          retention-days: 14
+      - name: Produce the full documentary without publishing
+        env:
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+        run: |
+          test -n "$AI_GATEWAY_API_KEY" || { echo "::error::Missing AI_GATEWAY_API_KEY"; exit 1; }
+          python -m scripts.geta_release render --proof approved-proof
+      - name: Validate the complete media package
+        run: |
+          cd episodes/geta-full
+          ffprobe -v error -show_streams -show_format -of json final.mp4 > media-check.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m = json.loads(Path("media-check.json").read_text())
+          a = next(s for s in m["streams"] if s["codec_type"] == "audio")
+          v = next(s for s in m["streams"] if s["codec_type"] == "video")
+          duration = float(m["format"]["duration"])
+          expected = json.loads(Path("timeline.json").read_text())["total"]
+          assert (v["width"], v["height"]) == (1920, 1080)
+          assert int(a["sample_rate"]) >= 44100
+          assert 22 * 60 <= duration <= 34 * 60 and abs(duration - expected) < 2, (duration, expected)
+          print(f"Validated {duration / 60:.1f} minutes of 1080p video and audio")
+          PY
+          ffmpeg -hide_banner -nostats -i final.mp4 -vn -af silencedetect=n=-55dB:d=8 -f null - 2>audio-check.log
+          if grep -q silence_start audio-check.log; then cat audio-check.log; exit 1; fi
+          ffmpeg -y -v error -i final.mp4 -t 60 -c copy review-opening.mp4
+          ffmpeg -y -v error -i final.mp4 -vf "fps=1/20,scale=320:180,tile=6x1" -an -fps_mode vfr review-%02d.jpg
+      - name: Save completed episode and QA material
+        uses: actions/upload-artifact@v4
+        with:
+          name: geta-full-release-candidate
+          path: |
+            episodes/geta-full/final.mp4
+            episodes/geta-full/thumbnail*.png
+            episodes/geta-full/upload.json
+            episodes/geta-full/description.txt
+            episodes/geta-full/timeline.json
+            episodes/geta-full/media-check.json
+            episodes/geta-full/review-*
+          if-no-files-found: error
+          retention-days: 14

@@ -2,6 +2,7 @@
 
 Tracks: Kevin MacLeod (incompetech.com), CC BY 4.0. Credits are returned for the video description."""
 import json
+import os
 import random
 import subprocess
 import urllib.parse
@@ -60,24 +61,35 @@ def _blocks(timeline: dict) -> list[dict]:
 
 
 def score(timeline: dict, out_dir: Path, seed: int = 7, log=print) -> list[str]:
-    cat = json.loads((MUSIC_DIR / "catalog.json").read_text())["moods"]
+    config = json.loads((MUSIC_DIR / "catalog.json").read_text())
+    profile_name = os.getenv("MUSIC_PROFILE")
+    profile = config["profiles"][profile_name] if profile_name else None
+    cat = profile["moods"] if profile else config["moods"]
     rng = random.Random(seed)
     total = int(timeline["total"] * SR)
     bed = np.zeros((total, 2), dtype=np.float32)
     used, credits = set(), []
     for bi, b in enumerate(_blocks(timeline)):
         options = [t for t in cat.get(b["mood"], cat["mystery"]) if t["title"] not in used] or cat.get(b["mood"], cat["mystery"])
-        rng.shuffle(options)
+        if profile:
+            options = profile["opening"] if bi == 0 else options
+        else:
+            rng.shuffle(options)
         clip = None
         for t in options:
             p = _download(t["file"])
             if p:
                 clip, title = _decode(p), t["title"]
-                break
+                if len(clip):
+                    log(f"music cue @ {b['start']:.1f}s ({b['mood']}): {title}")
+                    break
+                clip = None
+        if clip is None and profile:
+            raise RuntimeError(f"No licensed cue available for {profile_name}: {b['mood']}")
         if clip is None:
             clip, title = _drone(b["end"] - b["start"] + XFADE, seed + bi), None
         need = int((b["end"] - b["start"] + XFADE) * SR)
-        offset = rng.randint(0, max(0, len(clip) - need)) if len(clip) > need else 0
+        offset = rng.randint(0, len(clip) - need) if not profile and len(clip) > need else 0
         piece = np.concatenate([clip] * (need // max(len(clip), 1) + 2))[offset:offset + need]
         f = int(XFADE * SR)
         ramp = np.linspace(0, 1, f, dtype=np.float32)[:, None]
@@ -91,8 +103,9 @@ def score(timeline: dict, out_dir: Path, seed: int = 7, log=print) -> list[str]:
             if title not in credits:
                 credits.append(title)
     # tail fade
-    tail = int(4 * SR)
-    bed[-tail:] *= np.linspace(1, 0, tail, dtype=np.float32)[:, None]
+    tail = min(total, int(4 * SR))
+    if tail:
+        bed[-tail:] *= np.linspace(1, 0, tail, dtype=np.float32)[:, None]
     bed_path = out_dir / "audio" / "music_bed.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", "-",
                     str(bed_path)], input=bed.tobytes(), check=True)

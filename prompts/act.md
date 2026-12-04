@@ -2,6 +2,7 @@ You are the head writer of "The Erased Page". Read `channel/visual-bible.md`, `c
 The episode plan is in `{{outline_path}}`. Write ACT {{act}} ONLY (hero's journey stages {{stages}}),
 about {{words}} words of narration, following that act's beats exactly. Acts already written (for continuity,
 do not repeat them): {{previous}}
+Follow any episode-specific start and continuity directions in the outline's beats; omit a duplicate cold open if one is already supplied.
 
 THE VISUALS TELL THE STORY. The viewer must be able to follow the story with the sound off.
 Every narration segment is covered by 2 to 4 SHOTS: painted cinematic illustrations that SHOW what the narrator

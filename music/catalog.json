@@ -1,7 +1,230 @@
-{"source":"https://incompetech.com/music/royalty-free/mp3-royaltyfree/","license":"CC BY 4.0, credit: \"<title>\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/",
-"moods":{"dread":[{"title":"Long Note Four","file":"Long Note Four.mp3"},{"title":"Cryptic Sorrow","file":"Cryptic Sorrow.mp3"},{"title":"Long Note Two","file":"Long Note Two.mp3"},{"title":"Long note One","file":"Long Note One.mp3"},{"title":"Lightless Dawn","file":"Lightless Dawn.mp3"},{"title":"Controlled Chaos","file":"Controlled Chaos.mp3"}],
-"grief":[{"title":"Cryptic Sorrow","file":"Cryptic Sorrow.mp3"},{"title":"Dreams Become Real","file":"Dreams Become Real.mp3"},{"title":"Lightless Dawn","file":"Lightless Dawn.mp3"},{"title":"Eternal Hope","file":"Eternal Hope.mp3"},{"title":"Long Note Four","file":"Long Note Four.mp3"}],
-"epic":[{"title":"Stormfront","file":"Stormfront.mp3"},{"title":"Curse of the Scarab","file":"Curse of the Scarab.mp3"},{"title":"Noble Race","file":"Noble Race.mp3"},{"title":"Halls of the Undead","file":"Halls of the Undead.mp3"},{"title":"Final Battle of the Dark Wizards","file":"Final Battle of the Dark Wizards.mp3"},{"title":"Colossus","file":"Colossus.mp3"},{"title":"Clash Defiant","file":"Clash Defiant.mp3"}],
-"mystery":[{"title":"Long Note Two","file":"Long Note Two.mp3"},{"title":"Tenebrous Brothers Carnival - Prelude","file":"Tenebrous Brothers Carnival - Prelude.mp3"},{"title":"Lightless Dawn","file":"Lightless Dawn.mp3"},{"title":"Cryptic Sorrow","file":"Cryptic Sorrow.mp3"},{"title":"Long note One","file":"Long Note One.mp3"}],
-"hope":[{"title":"Perspectives","file":"Perspectives.mp3"},{"title":"Promises to Keep","file":"Promises to Keep.mp3"},{"title":"Eternal Hope","file":"Eternal Hope.mp3"},{"title":"Frozen Star","file":"Frozen Star.mp3"},{"title":"Dreams Become Real","file":"Dreams Become Real.mp3"}],
-"tension":[{"title":"The Lift","file":"The Lift.mp3"},{"title":"Clash Defiant","file":"Clash Defiant.mp3"},{"title":"Controlled Chaos","file":"Controlled Chaos.mp3"},{"title":"Stormfront","file":"Stormfront.mp3"},{"title":"Interloper","file":"Interloper.mp3"},{"title":"Redletter","file":"Redletter.mp3"},{"title":"Industrial Cinematic","file":"Industrial Cinematic.mp3"}]}}
+{
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/",
+  "license": "CC BY 4.0, credit: \"<title>\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/",
+  "moods": {
+    "dread": [
+      {
+        "title": "Long Note Four",
+        "file": "Long Note Four.mp3"
+      },
+      {
+        "title": "Cryptic Sorrow",
+        "file": "Cryptic Sorrow.mp3"
+      },
+      {
+        "title": "Long Note Two",
+        "file": "Long Note Two.mp3"
+      },
+      {
+        "title": "Long note One",
+        "file": "Long Note One.mp3"
+      },
+      {
+        "title": "Lightless Dawn",
+        "file": "Lightless Dawn.mp3"
+      },
+      {
+        "title": "Controlled Chaos",
+        "file": "Controlled Chaos.mp3"
+      }
+    ],
+    "grief": [
+      {
+        "title": "Cryptic Sorrow",
+        "file": "Cryptic Sorrow.mp3"
+      },
+      {
+        "title": "Dreams Become Real",
+        "file": "Dreams Become Real.mp3"
+      },
+      {
+        "title": "Lightless Dawn",
+        "file": "Lightless Dawn.mp3"
+      },
+      {
+        "title": "Eternal Hope",
+        "file": "Eternal Hope.mp3"
+      },
+      {
+        "title": "Long Note Four",
+        "file": "Long Note Four.mp3"
+      }
+    ],
+    "epic": [
+      {
+        "title": "Stormfront",
+        "file": "Stormfront.mp3"
+      },
+      {
+        "title": "Curse of the Scarab",
+        "file": "Curse of the Scarab.mp3"
+      },
+      {
+        "title": "Noble Race",
+        "file": "Noble Race.mp3"
+      },
+      {
+        "title": "Halls of the Undead",
+        "file": "Halls of the Undead.mp3"
+      },
+      {
+        "title": "Final Battle of the Dark Wizards",
+        "file": "Final Battle of the Dark Wizards.mp3"
+      },
+      {
+        "title": "Colossus",
+        "file": "Colossus.mp3"
+      },
+      {
+        "title": "Clash Defiant",
+        "file": "Clash Defiant.mp3"
+      }
+    ],
+    "mystery": [
+      {
+        "title": "Long Note Two",
+        "file": "Long Note Two.mp3"
+      },
+      {
+        "title": "Tenebrous Brothers Carnival - Prelude",
+        "file": "Tenebrous Brothers Carnival - Prelude.mp3"
+      },
+      {
+        "title": "Lightless Dawn",
+        "file": "Lightless Dawn.mp3"
+      },
+      {
+        "title": "Cryptic Sorrow",
+        "file": "Cryptic Sorrow.mp3"
+      },
+      {
+        "title": "Long note One",
+        "file": "Long Note One.mp3"
+      }
+    ],
+    "hope": [
+      {
+        "title": "Perspectives",
+        "file": "Perspectives.mp3"
+      },
+      {
+        "title": "Promises to Keep",
+        "file": "Promises to Keep.mp3"
+      },
+      {
+        "title": "Eternal Hope",
+        "file": "Eternal Hope.mp3"
+      },
+      {
+        "title": "Frozen Star",
+        "file": "Frozen Star.mp3"
+      },
+      {
+        "title": "Dreams Become Real",
+        "file": "Dreams Become Real.mp3"
+      }
+    ],
+    "tension": [
+      {
+        "title": "The Lift",
+        "file": "The Lift.mp3"
+      },
+      {
+        "title": "Clash Defiant",
+        "file": "Clash Defiant.mp3"
+      },
+      {
+        "title": "Controlled Chaos",
+        "file": "Controlled Chaos.mp3"
+      },
+      {
+        "title": "Stormfront",
+        "file": "Stormfront.mp3"
+      },
+      {
+        "title": "Interloper",
+        "file": "Interloper.mp3"
+      },
+      {
+        "title": "Redletter",
+        "file": "Redletter.mp3"
+      },
+      {
+        "title": "Industrial Cinematic",
+        "file": "Industrial Cinematic.mp3"
+      }
+    ]
+  },
+  "profiles": {
+    "geta-rome": {
+      "opening": [
+        {
+          "title": "Ancient Rite",
+          "file": "Ancient Rite.mp3"
+        }
+      ],
+      "moods": {
+        "mystery": [
+          {
+            "title": "Ancient Rite",
+            "file": "Ancient Rite.mp3"
+          },
+          {
+            "title": "Long note One",
+            "file": "Long Note One.mp3"
+          }
+        ],
+        "epic": [
+          {
+            "title": "Rites",
+            "file": "Rites.mp3"
+          },
+          {
+            "title": "Ancient Rite",
+            "file": "Ancient Rite.mp3"
+          }
+        ],
+        "tension": [
+          {
+            "title": "Long note One",
+            "file": "Long Note One.mp3"
+          },
+          {
+            "title": "Rites",
+            "file": "Rites.mp3"
+          }
+        ],
+        "dread": [
+          {
+            "title": "Dark Times",
+            "file": "Dark Times.mp3"
+          },
+          {
+            "title": "Long note One",
+            "file": "Long Note One.mp3"
+          }
+        ],
+        "grief": [
+          {
+            "title": "Lost Time",
+            "file": "Lost Time.mp3"
+          },
+          {
+            "title": "Dark Times",
+            "file": "Dark Times.mp3"
+          }
+        ],
+        "hope": [
+          {
+            "title": "Perspectives",
+            "file": "Perspectives.mp3"
+          },
+          {
+            "title": "Lost Time",
+            "file": "Lost Time.mp3"
+          }
+        ]
+      }
+    }
+  }
+}
