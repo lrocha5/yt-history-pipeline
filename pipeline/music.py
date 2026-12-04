@@ -109,7 +109,7 @@ def mix(out_dir: Path, timeline: dict) -> Path:
         "-i", str(a / "narration.wav"), "-i", str(a / "music_bed.wav"),
         "-filter_complex",
         "[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,"
-        "aecho=0.8:0.6:45:0.08,apad,asplit=2[v][key];"
+        "apad,asplit=2[v][key];"
         f"[1:a]volume={MUSIC_VOLUME_DB}dB[m];"
         "[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=900:makeup=1[duck];"
         f"[v][duck]amix=inputs=2:duration=longest:normalize=0,atrim=0:{timeline['total']:.2f},"
