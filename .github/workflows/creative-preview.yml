@@ -21,6 +21,9 @@ jobs:
       TTS_VOICE: ${{ vars.TTS_VOICE || 'JBFqnCBsd6RMkjVDRZzb' }}
       IMAGE_MODEL: ${{ vars.IMAGE_MODEL || 'bfl/flux-3.1-image' }}
       PUBLISH_MODE: none
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      IMAGE_QUALITY: standard
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -30,7 +33,14 @@ jobs:
         run: |
           test -n "$AI_GATEWAY_API_KEY" || { echo "::error::Missing AI_GATEWAY_API_KEY"; exit 1; }
           python -m compileall -q pipeline
-          python -m pipeline.run --script-file tests/fixtures/geta_v3_preview.json --tts gateway --images gateway --publish none
+          if [ -n "$CLOUDFLARE_ACCOUNT_ID" ] && [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "Using Cloudflare FLUX.1 schnell for preview art"
+            PROVIDER=cloudflare
+          else
+            echo "::notice::Cloudflare credentials unavailable; using configured Vercel image model (requires model access)."
+            PROVIDER=gateway
+          fi
+          python -m pipeline.run --script-file tests/fixtures/geta_v3_preview.json --tts gateway --images "$PROVIDER" --publish none
       - uses: actions/upload-artifact@v4
         if: always()
         with:
