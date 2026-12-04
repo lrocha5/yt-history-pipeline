@@ -109,7 +109,7 @@ def synthesize(script: dict, out_dir: Path, engine: str = TTS_PROVIDER, log=prin
         clips = list(ex.map(lambda p: _segment_audio(p[0], p[1], engine, audio_dir, kokoro), enumerate(segs)))
     log(f"voice: {len(clips)} segments in {time.time() - t0:.0f}s ({engine})")
 
-    lead = 1.2  # room for the opening music swell
+    lead = 0.15  # immediate documentary hook
     t = lead
     chunks = [np.zeros(int(SR * lead), dtype=np.float32)]
     timeline = []
