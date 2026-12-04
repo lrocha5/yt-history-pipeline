@@ -32,7 +32,7 @@ SEGMENT_GAP_S = float(os.getenv("SEGMENT_GAP_S", "0.6"))
 # Images. FLUX 3.1 "fast" via the gateway is about US$0.0075 per image.
 IMAGE_PROVIDER = os.getenv("IMAGE_PROVIDER", "gateway")  # gateway | cloudflare | placeholder
 IMAGE_MODEL = os.getenv("IMAGE_MODEL", "bfl/flux-3.1-image")
-IMAGE_QUALITY = os.getenv("IMAGE_QUALITY", "fast")
+IMAGE_QUALITY = os.getenv("IMAGE_QUALITY", "standard")
 IMAGE_SIZE = os.getenv("IMAGE_SIZE", "1536x864")
 IMAGE_WORKERS = int(os.getenv("IMAGE_WORKERS", "6"))
 ART_STYLE = os.getenv(
