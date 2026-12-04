@@ -1,0 +1,39 @@
+name: Creative preview V3
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tests/fixtures/geta_v3_preview.json'
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+      TTS_MODEL: ${{ vars.TTS_MODEL || 'elevenlabs/eleven-v4' }}
+      TTS_VOICE: ${{ vars.TTS_VOICE || 'JBFqnCBsd6RMkjVDRZzb' }}
+      IMAGE_MODEL: ${{ vars.IMAGE_MODEL || 'bfl/flux-3.1-image' }}
+      PUBLISH_MODE: none
+      CACHE_DIR: ${{ runner.temp }}/erased-page-v3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Validate and render real assets
+        run: |
+          test -n "$AI_GATEWAY_API_KEY" || { echo "::error::Missing AI_GATEWAY_API_KEY"; exit 1; }
+          python -m compileall -q pipeline
+          python -m pipeline.run --script-file tests/fixtures/geta_v3_preview.json --tts gateway --images gateway --publish none
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geta-v3-creative-proof
+          path: |
+            episodes/*-geta-v3-proof/final.mp4
+            episodes/*-geta-v3-proof/thumbnail*.png
+            episodes/*-geta-v3-proof/script.json
+          if-no-files-found: error
+          retention-days: 14
