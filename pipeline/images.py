@@ -49,7 +49,7 @@ def _variants(prompt: str, size: str) -> list[dict]:
     bfl = {"providerOptions": {"blackForestLabs": {"outputFormat": "jpeg"}}}
     w, h = (int(x) for x in size.split("x"))
     return [
-        {**base, "size": size, **({"quality": IMAGE_QUALITY} if IMAGE_QUALITY else {})},
+        {**base, "size": size, **({"quality": IMAGE_QUALITY} if IMAGE_QUALITY in {"auto", "high", "medium", "low", "hd", "standard"} else {})},
         {**base, "size": size},
         {**base, "providerOptions": {"blackForestLabs": {"outputFormat": "jpeg", "width": w, "height": h}}},
         {**base, "aspect_ratio": "16:9", **bfl},
@@ -127,7 +127,7 @@ def _normalize(raw: bytes, out: Path) -> None:
 
 
 def generate(prompt: str, out: Path, provider: str = IMAGE_PROVIDER, size: str = IMAGE_SIZE) -> Path:
-    key = hashlib.sha256(f"{provider}|{IMAGE_MODEL}|{size}|{prompt}".encode()).hexdigest()[:24]
+    key = hashlib.sha256(f"{provider}|{IMAGE_MODEL}|{IMAGE_QUALITY}|{size}|{prompt}".encode()).hexdigest()[:24]
     cached = CACHE_DIR / "images" / f"{key}.jpg"
     cached.parent.mkdir(parents=True, exist_ok=True)
     if not cached.exists():
@@ -143,12 +143,11 @@ def generate(prompt: str, out: Path, provider: str = IMAGE_PROVIDER, size: str =
                 except Exception as e:  # rate limits, transient 5xx
                     last = e
                     print(f"image attempt {attempt + 1} failed: {str(e)[:300]}")
-                    if "HTTP 400" in str(e) or "HTTP 401" in str(e) or "HTTP 403" in str(e):
-                        break  # not transient: retrying only burns time
+                    if any(f"HTTP {code}" in str(e) for code in (400, 401, 403, 404)) or isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404):
+                        break
                     time.sleep(3 * (attempt + 1))
-            if not cached.exists():
-                # No silent fallback: a video with stand-in shapes must never reach review or YouTube.
-                raise RuntimeError(f"Illustration failed, stopping the run. Provider said: {str(last)[:500]}")
+            if not cached.exists():  # never cache a fallback: the next run must try the real art again
+                raise RuntimeError(f"Production image generation failed for {out.name}; refusing placeholder") from last
     out.write_bytes(cached.read_bytes())
     return out
 
@@ -168,8 +167,14 @@ def illustrate(script: dict, out_dir: Path, provider: str = IMAGE_PROVIDER, log=
             shot["file"] = f"images/{path.name}"
             jobs.append((safe_prompt(expand(shot["image"], script)), path))
     log(f"illustrations: {len(jobs)} shots via {provider}")
+    # Prove the provider works before starting parallel requests; cache the real first image.
+    if jobs and provider != "placeholder":
+        generate(jobs[0][0], jobs[0][1], provider)
+        jobs_remaining = jobs[1:]
+    else:
+        jobs_remaining = jobs
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=IMAGE_WORKERS if provider != "placeholder" else 4) as ex:
-        list(ex.map(lambda j: generate(j[0], j[1], provider), jobs))
+        list(ex.map(lambda j: generate(j[0], j[1], provider), jobs_remaining))
     log(f"illustrations done in {time.time() - t0:.0f}s")
     return [p for _, p in jobs]

@@ -73,16 +73,22 @@ def _gateway_tts(text: str, delivery: str, out: Path) -> None:
 
 def _segment_audio(i: int, seg: dict, engine: str, audio_dir: Path, kokoro=None) -> np.ndarray:
     text = seg["narration"].strip()
+    delivery = seg.get("delivery", "")
+    if i == 0:
+        text = TAG.sub("", text)
+        delivery = "Confident, natural documentary speech at normal volume; never whisper or use breathy delivery."
+    else:
+        text = re.sub(r"\[(?:whispers?|whispering|sighs?|softly|hushed)\]\s*", "", text, flags=re.I)
     if engine == "dummy":
         return np.zeros(int(SR * max(2.0, len(TAG.sub("", text).split()) / 2.4)), dtype=np.float32)
     if engine == "kokoro":
         parts = [a for _, _, a in kokoro(TAG.sub("", text), voice=KOKORO_VOICE, speed=0.92) if a is not None]
         return np.concatenate([p.numpy() if hasattr(p, "numpy") else np.asarray(p) for p in parts]).astype(np.float32)
-    key = hashlib.sha256(f"{TTS_MODEL}|{TTS_VOICE}|{seg.get('delivery', '')}|{text}".encode()).hexdigest()[:24]
+    key = hashlib.sha256(f"{TTS_MODEL}|{TTS_VOICE}|{delivery}|{text}".encode()).hexdigest()[:24]
     cached = CACHE_DIR / "tts" / f"{key}.bin"
     cached.parent.mkdir(parents=True, exist_ok=True)
     if not cached.exists():
-        _gateway_tts(text, seg.get("delivery", ""), cached)
+        _gateway_tts(text, delivery, cached)
     audio = _read_any(cached)
     # trim leading/trailing silence so the edit stays tight
     nz = np.where(np.abs(audio) > 0.01)[0]
@@ -103,7 +109,7 @@ def synthesize(script: dict, out_dir: Path, engine: str = TTS_PROVIDER, log=prin
         clips = list(ex.map(lambda p: _segment_audio(p[0], p[1], engine, audio_dir, kokoro), enumerate(segs)))
     log(f"voice: {len(clips)} segments in {time.time() - t0:.0f}s ({engine})")
 
-    lead = 1.2  # room for the opening music swell
+    lead = 0.15  # immediate documentary hook
     t = lead
     chunks = [np.zeros(int(SR * lead), dtype=np.float32)]
     timeline = []

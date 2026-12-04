@@ -1,0 +1,56 @@
+name: Creative preview V3
+on:
+  workflow_dispatch:
+  push:
+    branches: [creative-direction-v3]
+    paths:
+      - '.github/workflows/creative-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/creative-direction-v3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+      TTS_MODEL: ${{ vars.TTS_MODEL || 'elevenlabs/eleven-v4' }}
+      TTS_VOICE: ${{ vars.TTS_VOICE || 'JBFqnCBsd6RMkjVDRZzb' }}
+      IMAGE_MODEL: ${{ vars.IMAGE_MODEL || 'bfl/flux-3.1-image' }}
+      PUBLISH_MODE: none
+      IMAGE_QUALITY: standard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Validate and render real assets
+        env:
+          CACHE_DIR: ${{ runner.temp }}/erased-page-v3
+        run: |
+          test -n "$AI_GATEWAY_API_KEY" || { echo "::error::Missing AI_GATEWAY_API_KEY"; exit 1; }
+          python -m compileall -q pipeline
+          python - <<'PY'
+          import os, json, subprocess, sys
+          from pathlib import Path
+          candidates = list(dict.fromkeys(["recraft/recraft-v3", "bfl/flux-2-klein-4b", "recraft/recraft-v4.1-flash", "bytedance/seedream-4.0", os.environ["IMAGE_MODEL"]]))
+          script = json.loads(Path("tests/fixtures/geta_v3_preview.json").read_text())
+          probe = "from pipeline import images; import json; from pathlib import Path; s=json.loads(Path('tests/fixtures/geta_v3_preview.json').read_text()); images.generate(images.safe_prompt(images.expand(s['segments'][0]['shots'][0]['image'],s)),Path('provider-proof.jpg'),'gateway')"
+          for model in candidates:
+              env = dict(os.environ, IMAGE_MODEL=model, IMAGE_WORKERS="2")
+              print("Testing image model:", model, flush=True)
+              result = subprocess.run([sys.executable, "-c", probe], env=env)
+              if result.returncode == 0:
+                  print("Verified real image generation:", model, flush=True)
+                  sys.exit(subprocess.call([sys.executable,"-m","pipeline.run","--script-file","tests/fixtures/geta_v3_preview.json","--tts","gateway","--images","gateway","--publish","none"],env=env))
+          sys.exit("No tested image model accepted the existing Gateway key; no video render attempted.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geta-v3-creative-proof
+          path: |
+            provider-proof.jpg
+            episodes/*-geta-v3-proof/final.mp4
+            episodes/*-geta-v3-proof/thumbnail*.png
+            episodes/*-geta-v3-proof/script.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,4 +1,6 @@
-# The Erased Page: channel bible (v2, cinematic)
+# The Erased Page: channel bible (v3, hybrid)
+
+Mandatory: `channel/visual-bible.md` supersedes all conflicting creative rules below.
 
 Handle: @erasedpagehistory · Language: English (US audience) · Narrator: British documentary storyteller.
 
@@ -24,8 +26,8 @@ real-person deepfakes of living people, gore.
 - **Text on screen:** only short labels for a new name, place or date, and chapter cards. No paragraphs.
 
 ## Narration
-- Emotional and cinematic: hushed in danger, slow in grief, building in the climax. Short sentences for impact.
-- ElevenLabs audio tags direct the delivery, max one per segment: [whispers] [sighs] [gravely] [softly] [tense] [awed] [sorrowful]
+- Emotional and cinematic: authoritative and conversational, restrained in grief, building naturally in the climax. Short sentences for impact.
+- ElevenLabs audio tags direct the delivery, max one per segment: [gravely] [tense] [awed] [sorrowful] (no whispers or sighs; opening untagged)
 - Concrete sensory detail from the sources. Attribute disputed claims ("according to Cassius Dio").
 - No AI clichés: no "delve", "tapestry", "testament to", "in the annals", "little did they know".
 
@@ -37,7 +39,7 @@ real-person deepfakes of living people, gore.
 - Art: cinematic historical oil painting, chiaroscuro, muted earth tones with crimson and gold accents,
   historically accurate costume and architecture (`ART_STYLE` in `pipeline/config.py`).
 - Character bible per episode: each character has a fixed look description reused in every prompt.
-- Motion: every shot moves (push in, pull out, pan, tilt, drift), 1.2 s dissolves, atmosphere particles
+- Motion: motivated camera moves or still holds, selective dissolves and hard cuts, occasional atmosphere particles
   (embers, dust, fog, rain, candlelight, snow), film grain, vignette, thin letterbox.
 - Brand signature: labels and chapter titles are revealed from under a redaction bar.
 

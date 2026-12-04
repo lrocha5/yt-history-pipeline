@@ -7,7 +7,7 @@ import yaml
 from .config import CHANNEL_DIR, TARGET_MINUTES, TARGET_WORDS
 from .llm import extract_json, render_prompt, run_claude
 
-CAMERAS = ["push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "drift"]
+CAMERAS = ["still", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "drift"]
 FX = {"none", "dust", "embers", "fog", "rain", "candle", "snow"}
 MOODS = {"dread", "grief", "epic", "mystery", "hope", "tension"}
 
@@ -101,7 +101,7 @@ def validate(script: dict) -> None:
         shots = s.get("shots") or [{"image": s["narration"][:300]}]
         for sh in shots:
             cam = sh.get("camera")
-            if cam not in CAMERAS or cam == last_cam:
+            if cam not in CAMERAS:
                 cam = next(c for c in CAMERAS[i % len(CAMERAS):] + CAMERAS if c != last_cam)
             sh["camera"] = last_cam = cam
             sh["fx"] = sh.get("fx") if sh.get("fx") in FX else "none"

@@ -12,9 +12,9 @@ from . import images
 HF_VERSION = "0.10.10"
 
 THUMB_VARIANTS = [
-    "",
-    " Alternative framing: low angle, the subject looks straight into the camera, fire glow behind.",
-    " Alternative framing: profile view in shadow, a single beam of light across the damaged face.",
+    ("", "Full-bleed visual narrative, two contrasting subjects or an unmistakable visual contradiction; no empty text area, no lettering.", "image-only"),
+    ("ERASED", "One large recognizable subject on right, luminous face and period context, quiet negative space on left for editorial headline.", "left"),
+    ("WHY HIM?", "Extreme close-up of a meaningful object or damaged portrait, focal point left, clean negative space on right.", "right"),
 ]
 
 
@@ -38,23 +38,23 @@ def chrome_bin() -> str:
 def render_thumbnails(script: dict, out_dir: Path, provider: str = IMAGE_PROVIDER) -> list[Path]:
     """Main thumbnail + 2 alternates for YouTube Studio's 'Test & compare'."""
     th = script.get("thumbnail", {})
-    text = (th.get("text") or script["title"]).upper()
-    acc = (th.get("accent") or "").upper()
-    words = esc(text)
-    if acc and esc(acc) in words:
-        words = words.replace(esc(acc), f'<span class="acc">{esc(acc)}</span>', 1)
-    long_cls = " long" if len(text) > 16 else ""
     css = (TEMPLATES_DIR / "fonts.css").read_text() + (TEMPLATES_DIR / "thumbnail.css").read_text()
     shutil.copytree(TEMPLATES_DIR / "fonts", out_dir / "fonts", dirs_exist_ok=True)
     base_prompt = th.get("image") or script["segments"][0]["shots"][0]["image"]
     outs = []
-    for v, extra in enumerate(THUMB_VARIANTS):
+    for v, (default_text, extra, layout) in enumerate(THUMB_VARIANTS):
+        variants = th.get("variants", [])
+        spec = variants[v] if v < len(variants) else {}
+        text = str(spec.get("text", (th.get("text") or default_text) if v == 1 else default_text)).upper()
+        words = esc(" ".join(text.split()[:4]))
+        long_cls = " long" if len(words) > 16 else ""
+        prompt = spec.get("image") or (base_prompt + ". " + extra)
         art = out_dir / f"thumb_art_{v}.jpg"
-        images.generate(images.safe_prompt(images.expand(base_prompt + extra, script)), art, provider)
+        images.generate(images.safe_prompt(images.expand(prompt, script)), art, provider)
         page = out_dir / f"thumbnail_{v}.html"
         page.write_text(f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>
-<div class="t"><div class="art" style="background-image:url({art.name})"></div><div class="shade"></div>
-<div class="txt"><div class="w{long_cls}">{words}</div></div><div class="slash"></div><div class="b">THE ERASED PAGE</div></div>
+<div class="t {layout}"><div class="art" style="background-image:url({art.name})"></div><div class="shade"></div>
+<div class="txt"><div class="w{long_cls}">{words}</div></div></div>
 </body></html>""")
         png = out_dir / ("thumbnail.png" if v == 0 else f"thumbnail_alt{v}.png")
         subprocess.run([chrome_bin(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",

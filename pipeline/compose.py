@@ -13,13 +13,14 @@ from pathlib import Path
 from .config import FPS, TEMPLATES_DIR
 
 W, H = 1920, 1080
-XF = 1.2  # crossfade seconds
+XF = 0.45  # crossfade seconds
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"]
 
 CSS = ((TEMPLATES_DIR / "fonts.css").read_text().replace("url(fonts/", "url(assets/fonts/")
        + (TEMPLATES_DIR / "episode.css").read_text())
 
-CAMERA = {  # (from, to) as (scale, x%, y%, rotate)
+CAMERA = {
+    "still": ((1.0, 0, 0, 0), (1.0, 0, 0, 0)),  # (from, to) as (scale, x%, y%, rotate)
     "push_in": ((1.04, 0, 0, 0), (1.22, None, None, 0)),
     "pull_out": ((1.24, None, None, 0), (1.05, 0, 0, 0)),
     "pan_left": ((1.18, 5, 0, 0), (1.18, -5, 0, 0)),
@@ -36,7 +37,7 @@ def esc(s: str) -> str:
 
 def _cam(camera: str, rnd: random.Random):
     (s0, x0, y0, r0), (s1, x1, y1, r1) = CAMERA.get(camera, CAMERA["drift"])
-    fx, fy = rnd.uniform(-4, 4), rnd.uniform(-3, 3)  # focal point for push/pull
+    fx, fy = 0, 0  # focal point for push/pull
     x0 = fx if x0 is None else x0
     y0 = fy if y0 is None else y0
     x1 = fx if x1 is None else x1
@@ -99,8 +100,10 @@ def build(script: dict, timeline: dict, out_dir: Path, audio_file: Path) -> Path
     all_shots = [(seg, sh, t) for seg, item in zip(script["segments"], timeline["segments"])
                  for sh, t in zip(seg["shots"], item["shots"])]
     for idx, (seg, sh, t) in enumerate(all_shots):
-        start = max(0.0, t["start"] - (XF / 2 if idx else 0))
-        end = total if idx == len(all_shots) - 1 else t["start"] + t["duration"] + XF / 2
+        fade = XF if idx and sh.get("transition") == "dissolve" else 0.0
+        next_fade = XF if idx + 1 < len(all_shots) and all_shots[idx + 1][1].get("transition") == "dissolve" else 0.0
+        start = max(0.0, t["start"] - fade / 2)
+        end = total if idx == len(all_shots) - 1 else t["start"] + t["duration"] + next_fade / 2
         dur = end - start
         sid = f"#k{shot_no}"
         src = Path(out_dir / sh["file"])
@@ -113,13 +116,16 @@ def build(script: dict, timeline: dict, out_dir: Path, audio_file: Path) -> Path
                       f'<span class="rx-bar"></span></span></div>') if label else ""
         clips.append(
             f'<section id="k{shot_no}" class="clip shot" data-start="{start:.3f}" data-duration="{dur:.3f}" '
-            f'data-track-index="{1 + shot_no % 2}"><div class="cam"><img src="assets/images/{src.name}" alt=""></div>'
+            f'data-track-index="{1 + shot_no % 2}" style="z-index:{1 + shot_no % 2}"><div class="cam"><img src="assets/images/{src.name}" alt=""></div>'
             f'<div class="fx fx-{sh.get("fx", "none")}">{fx_html}</div>{label_html}</section>')
         (s0, x0, y0, r0), (s1, x1, y1, r1) = _cam(sh["camera"], rnd)
         js.append(f'tl.fromTo(q("{sid} .cam"),{{scale:{s0},xPercent:{x0:.2f},yPercent:{y0:.2f},rotation:{r0}}},'
                   f'{{scale:{s1},xPercent:{x1:.2f},yPercent:{y1:.2f},rotation:{r1},duration:{dur:.3f},ease:"sine.inOut"}},{start:.3f});')
-        if idx:
-            js.append(f'tl.fromTo(q("{sid}"),{{opacity:0}},{{opacity:1,duration:{XF},ease:"power1.inOut"}},{start:.3f});')
+        if fade:
+            # Fade the incoming clip above the outgoing clip regardless of track parity.
+            js.append(f'tl.set(q("{sid}"),{{zIndex:3}},{start:.3f});')
+            js.append(f'tl.fromTo(q("{sid}"),{{opacity:0}},{{opacity:1,duration:{fade},ease:"power1.inOut"}},{start:.3f});')
+            js.append(f'tl.set(q("{sid}"),{{zIndex:1 + {shot_no} % 2}},{start + fade:.3f});')
         js += fx_js
         if label:
             a = start + XF + 0.3

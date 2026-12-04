@@ -1,0 +1,121 @@
+{
+  "id": "geta-v3-proof",
+  "protagonist": "Geta",
+  "title": "The Roman Emperor His Brother Tried to Erase",
+  "description": "Creative proof of concept, not a full episode. All images are illustrative reconstructions.",
+  "tags": [
+    "Roman history",
+    "Geta",
+    "Caracalla"
+  ],
+  "characters": [
+    {
+      "name": "Geta",
+      "look": "young adult Roman emperor, short dark curls, short beard, youthful features, white toga with purple border"
+    },
+    {
+      "name": "Caracalla",
+      "look": "young adult Roman emperor, short curly hair, short beard, stern expression, purple-bordered toga"
+    }
+  ],
+  "settings": [],
+  "thumbnail": {
+    "variants": [
+      {
+        "text": "",
+        "image": "Two contrasting Roman imperial portraits, Geta on left and Caracalla on right, one portrait visibly abraded as painted artwork, bold distinct faces, bright ivory marble and muted red, readable composition without lettering"
+      },
+      {
+        "text": "ERASED BY ROME",
+        "image": "Geta on right in striking luminous close-up, rich red fabric and ivory Roman architecture, quiet darker negative space left for title, museum-quality oil painting"
+      },
+      {
+        "text": "WHY HIM?",
+        "image": "Left-focused close-up of an illustrative circular Severan family portrait with one deliberately erased face, textured wood and warm ivory highlights, clean dark negative space on right, no lettering"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "chapter": "",
+      "stage": 0,
+      "mood": "mystery",
+      "delivery": "Confident, clear, conversational British documentary speech, normal speaking volume.",
+      "narration": "This is a Roman imperial family portrait. One face is missing. Not because the painting simply aged, but because someone deliberately erased it.",
+      "shots": [
+        {
+          "image": "Illustrative reconstruction of a circular tempera-on-wood Severan imperial family portrait, four figures, one face deliberately abraded, luminous museum lighting, object centered against charcoal",
+          "camera": "pull_out",
+          "label": "Illustrative reconstruction",
+          "transition": "cut",
+          "fx": "none"
+        },
+        {
+          "image": "Macro detail of abraded painted wood where a face once appeared, subtle material texture, sharply lit, no invented lettering",
+          "camera": "still",
+          "label": "Illustrative reconstruction",
+          "transition": "cut",
+          "fx": "none"
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 0,
+      "mood": "mystery",
+      "delivery": "Confident, clear, conversational British documentary speech, normal speaking volume.",
+      "narration": "His name was Geta. In the year 211, he became joint ruler of the Roman Empire alongside his brother, Caracalla.",
+      "shots": [
+        {
+          "image": "Geta in dignified three-quarter portrait, luminous warm daylight, ivory stone and restrained purple fabric, expressive human eyes, refined oil painting",
+          "camera": "push_in",
+          "label": "Geta · AD 211",
+          "transition": "cut",
+          "fx": "none"
+        },
+        {
+          "image": "Geta and Caracalla standing apart in an airy imperial Roman marble hall, tense but restrained body language, clearly differentiated faces, monumental architecture",
+          "camera": "still",
+          "label": "",
+          "transition": "dissolve",
+          "fx": "none"
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 0,
+      "mood": "mystery",
+      "delivery": "Confident, clear, conversational British documentary speech, normal speaking volume.",
+      "narration": "By December, Geta was dead. His brother sought to remove his memory. Yet damaged inscriptions and surviving coins tell a different story. How do you erase an emperor from history?",
+      "shots": [
+        {
+          "image": "Empty early third-century Roman imperial hall, pale marble and sunlight, abandoned purple-bordered fabric on a bench, reflective mood, no violence",
+          "camera": "pan_right",
+          "label": "",
+          "transition": "cut",
+          "fx": "none"
+        },
+        {
+          "image": "Illustrative reconstruction of an ancient Roman stone inscription with a visibly chiseled-out section, sidelight, no legible invented inscription",
+          "camera": "still",
+          "label": "Illustrative reconstruction",
+          "transition": "cut",
+          "fx": "none"
+        },
+        {
+          "image": "Illustrative reconstruction of a silver Roman coin bearing the youthful profile of Geta, macro museum lighting, dark neutral background, no invented readable text",
+          "camera": "push_in",
+          "label": "Illustrative reconstruction",
+          "transition": "cut",
+          "fx": "none"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://artsandculture.google.com/asset/damnatio-memoriae-the-severan-tondo/1AHKxoD4l7ZtVw",
+    "https://artsandculture.google.com/asset/marble-inscription-with-damnatio-memoriae-of-geta-son-of-septimius-severus/_AGke0pRAlPuvw?hl=en",
+    "https://library.willamette.edu/hfma/omeka/items/show/94"
+  ]
+}
