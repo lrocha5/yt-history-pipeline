@@ -7,12 +7,16 @@
 
 Output: one WAV per segment, a joined narration track and timeline.json with segment and shot timings."""
 import base64
+import datetime as dt
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import os
 import re
 import subprocess
 import time
+import threading
+import urllib.error
 import urllib.request
 import wave
 from concurrent.futures import ThreadPoolExecutor
@@ -25,6 +29,35 @@ from .config import (CACHE_DIR, GATEWAY_URL, KOKORO_VOICE, SEGMENT_GAP_S, TTS_BA
 
 SR = 24000
 TAG = re.compile(r"\[[a-z ]{2,24}\]\s*", re.I)
+
+
+_REQUEST_LOCK = threading.Lock()
+_NEXT_REQUEST = 0.0
+
+
+def _pace_gateway() -> None:
+    global _NEXT_REQUEST
+    interval = float(os.getenv("TTS_REQUEST_INTERVAL_SECONDS", "0"))
+    if interval <= 0:
+        return
+    with _REQUEST_LOCK:
+        time.sleep(max(0.0, _NEXT_REQUEST - time.monotonic()))
+        _NEXT_REQUEST = time.monotonic() + interval
+
+
+def _rate_limit_wait(error, attempt: int) -> float:
+    header = error.headers.get("Retry-After", "") if error.headers else ""
+    try:
+        wait = float(header)
+    except ValueError:
+        try:
+            stamp = parsedate_to_datetime(header)
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=dt.timezone.utc)
+            wait = (stamp - dt.datetime.now(dt.timezone.utc)).total_seconds()
+        except (TypeError, ValueError, OverflowError):
+            wait = 0.0
+    return max(60.0 * (2 ** min(attempt, 2)), wait) + 2.0
 
 
 def _read_any(path: Path) -> np.ndarray:
@@ -57,17 +90,29 @@ def _gateway_tts(text: str, delivery: str, out: Path) -> None:
                  "ai-speech-model-specification-version": "4", "ai-model-id": TTS_MODEL,
                  "Content-Type": "application/json"})
     for attempt in range(5):
+        _pace_gateway()
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 data = json.load(r)
             for w in data.get("warnings") or []:
                 print("tts warning:", w)
-            out.write_bytes(base64.b64decode(data["audio"]))
+            clip = base64.b64decode(data["audio"], validate=True)
+            if not clip:
+                raise RuntimeError("Speech endpoint returned empty audio.")
+            temp = out.with_name(f"{out.name}.{threading.get_ident()}.tmp")
+            temp.write_bytes(clip)
+            temp.replace(out)
             return
-        except Exception as e:
+        except urllib.error.HTTPError as e:
+            if attempt == 4 or (e.code != 429 and e.code not in (408, 500, 502, 503, 504)):
+                raise
+            delay = _rate_limit_wait(e, attempt) if e.code == 429 else 4 * (attempt + 1)
+            print(f"tts retry {attempt + 1}: HTTP {e.code}; waiting {delay:.0f}s", flush=True)
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError) as e:
             if attempt == 4:
                 raise
-            print(f"tts retry {attempt + 1}: {e}")
+            print(f"tts retry {attempt + 1}: {e}", flush=True)
             time.sleep(4 * (attempt + 1))
 
 
@@ -103,7 +148,7 @@ def synthesize(script: dict, out_dir: Path, engine: str = TTS_PROVIDER, log=prin
         from kokoro import KPipeline
         kokoro = KPipeline(lang_code="b")
     segs = script["segments"]
-    workers = 4 if engine == "gateway" else 1
+    workers = 1 if engine != "gateway" or float(os.getenv("TTS_REQUEST_INTERVAL_SECONDS", "0")) > 0 else 4
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=workers) as ex:
         clips = list(ex.map(lambda p: _segment_audio(p[0], p[1], engine, audio_dir, kokoro), enumerate(segs)))
