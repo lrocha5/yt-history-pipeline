@@ -32,11 +32,11 @@ SEGMENT_GAP_S = float(os.getenv("SEGMENT_GAP_S", "0.6"))
 # Images. FLUX 3.1 "fast" via the gateway is about US$0.0075 per image.
 IMAGE_PROVIDER = os.getenv("IMAGE_PROVIDER", "gateway")  # gateway | cloudflare | placeholder
 IMAGE_MODEL = os.getenv("IMAGE_MODEL", "bfl/flux-3.1-image")
-IMAGE_QUALITY = os.getenv("IMAGE_QUALITY", "fast")
+IMAGE_QUALITY = os.getenv("IMAGE_QUALITY", "")  # gateway accepts auto|high|medium|low|hd|standard
 IMAGE_SIZE = os.getenv("IMAGE_SIZE", "1536x864")
 IMAGE_WORKERS = int(os.getenv("IMAGE_WORKERS", "6"))
-ART_STYLE = os.getenv(
-    "ART_STYLE",
+# Art direction lives here (or in the repo variable ART_STYLE): one sentence block appended to every image prompt.
+ART_STYLE = os.getenv("ART_STYLE") or (
     "Cinematic historical oil painting, film still, dramatic chiaroscuro lighting, rich painterly brushwork, "
     "muted earth tones with deep crimson and gold accents, volumetric light, atmospheric depth, "
     "historically accurate costume and architecture, emotional faces, 16:9 widescreen composition. "

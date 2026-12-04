@@ -40,6 +40,7 @@ env:
   TTS_VOICE: ${{ vars.TTS_VOICE || 'JBFqnCBsd6RMkjVDRZzb' }}
   IMAGE_PROVIDER: ${{ vars.IMAGE_PROVIDER || 'gateway' }}
   IMAGE_MODEL: ${{ vars.IMAGE_MODEL || 'bfl/flux-3.1-image' }}
+  ART_STYLE: ${{ vars.ART_STYLE }}
   TARGET_MINUTES: ${{ vars.TARGET_MINUTES || '27' }}
   HYPERFRAMES_SKIP_SKILLS: "1"
   DO_NOT_TRACK: "1"

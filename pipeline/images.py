@@ -143,13 +143,12 @@ def generate(prompt: str, out: Path, provider: str = IMAGE_PROVIDER, size: str =
                 except Exception as e:  # rate limits, transient 5xx
                     last = e
                     print(f"image attempt {attempt + 1} failed: {str(e)[:300]}")
-                    if "HTTP 400" in str(e):
-                        break
+                    if "HTTP 400" in str(e) or "HTTP 401" in str(e) or "HTTP 403" in str(e):
+                        break  # not transient: retrying only burns time
                     time.sleep(3 * (attempt + 1))
-            if not cached.exists():  # never cache a fallback: the next run must try the real art again
-                print(f"image failed ({str(last)[:200]}); using placeholder")
-                _placeholder(prompt, out)
-                return out
+            if not cached.exists():
+                # No silent fallback: a video with stand-in shapes must never reach review or YouTube.
+                raise RuntimeError(f"Illustration failed, stopping the run. Provider said: {str(last)[:500]}")
     out.write_bytes(cached.read_bytes())
     return out
 
