@@ -25,7 +25,7 @@ TTS_VOICE = os.getenv("TTS_VOICE", "JBFqnCBsd6RMkjVDRZzb")  # ElevenLabs premade
 TTS_BASE_INSTRUCTIONS = os.getenv(
     "TTS_BASE_INSTRUCTIONS",
     "Narrate as a seasoned British documentary storyteller with a refined English accent. "
-    "Cinematic, emotionally invested, measured pace, natural pauses, never flat.")
+    "Confident, clearly projected normal speaking voice, conversational authority, natural pauses, never whisper.")
 KOKORO_VOICE = os.getenv("KOKORO_VOICE", "bm_george")
 SEGMENT_GAP_S = float(os.getenv("SEGMENT_GAP_S", "0.6"))
 
@@ -37,10 +37,10 @@ IMAGE_SIZE = os.getenv("IMAGE_SIZE", "1536x864")
 IMAGE_WORKERS = int(os.getenv("IMAGE_WORKERS", "6"))
 ART_STYLE = os.getenv(
     "ART_STYLE",
-    "Cinematic historical oil painting, film still, dramatic chiaroscuro lighting, rich painterly brushwork, "
-    "muted earth tones with deep crimson and gold accents, volumetric light, atmospheric depth, "
+    "Museum-quality historical oil painting and investigative archive editorial aesthetic, luminous readable midtones, selective directional chiaroscuro, rich painterly brushwork, "
+    "natural stone and ivory, charcoal, restrained oxide red and antique gold, atmospheric depth, "
     "historically accurate costume and architecture, emotional faces, 16:9 widescreen composition. "
-    "No text, no letters, no captions, no watermark, no modern objects.")
+    "No text, no letters, no captions, no watermark, no modern objects, no generic silhouettes, no muddy sepia, no excessive vignette.")
 
 # Music bed (Kevin MacLeod, CC BY 4.0, credited automatically in the description).
 MUSIC_VOLUME_DB = float(os.getenv("MUSIC_VOLUME_DB", "-17"))
