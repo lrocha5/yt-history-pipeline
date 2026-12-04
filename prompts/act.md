@@ -28,7 +28,8 @@ Return ONLY one JSON object (no markdown fences):
       "shots": [
         {
           "image": "detailed image prompt. Name characters and settings exactly as in the plan's lists so their fixed look is applied. Say the framing (wide/medium/close-up), action, emotion, light, time of day.",
-          "camera": "one of: push_in, pull_out, pan_left, pan_right, tilt_up, tilt_down, drift",
+          "camera": "one of: still, push_in, pull_out, pan_left, pan_right, tilt_up, tilt_down, drift",
+          "transition": "cut or dissolve; default cut, use dissolve only for a change of time or reflective moment",
           "fx": "one of: none, dust, embers, fog, rain, candle, snow",
           "label": "optional on-screen label of max 5 words for a NAME, PLACE or DATE introduced in this shot, else empty"
         }
@@ -41,5 +42,5 @@ Hard rules:
 - Never invent facts, quotes, numbers or names. Hedge disputed points in the narration ("according to Cassius Dio").
 - Quotes from sources go in the narration, attributed, under 25 words.
 - Labels are rare: only the first time a person, place or date appears.
-- No two consecutive shots with the same camera move.
+- Choose camera moves based on the subject; still frames are encouraged when the composition is strong.
 - Use "embers" for fire/war, "candle" for interiors at night, "fog" for mystery/dawn, "dust" for ruins/archives.
