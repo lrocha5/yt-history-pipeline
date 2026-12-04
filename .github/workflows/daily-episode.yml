@@ -92,9 +92,18 @@ jobs:
         run: |
           git config user.name "erased-page-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add channel/topics.yaml episodes/*/script.json episodes/*/outline.json episodes/*/factcheck.md episodes/*/preview.json episodes/*/result.json episodes/*/upload.json 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "episode: $(date -u +%F)"
-          git pull --rebase -q && git push -q || echo "nothing to push"
+          git add -- channel/topics.yaml
+          git ls-files -z --cached --others --exclude-standard -- \
+            'episodes/*/script.json' 'episodes/*/outline.json' 'episodes/*/factcheck.md' \
+            'episodes/*/preview.json' 'episodes/*/result.json' 'episodes/*/upload.json' \
+            | xargs -0 -r git add -A --
+          if git diff --cached --quiet; then
+            echo "No metadata changes to save."
+            exit 0
+          fi
+          git commit -m "episode: $(date -u +%F)"
+          git pull --rebase --autostash -q
+          git push -q
 
       - name: Open the approval issue (preview video + thumbnails)
         if: ${{ steps.make.outputs.mode == 'preview' || inputs.smoke }}
