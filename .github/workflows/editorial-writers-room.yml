@@ -1,0 +1,71 @@
+name: Editorial writers’ room
+on:
+  push:
+    branches: [editorial-writers-room]
+    paths: ['editorial/inbox/*/review.json', '.github/workflows/editorial-writers-room.yml']
+permissions:
+  contents: read
+concurrency:
+  group: erased-page-editorial
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test that guarded narration edits preserve the rest of the script
+        run: |
+          python - <<'PY'
+          from scripts.editorial_rewrite import apply
+          import json
+          d = json.load(open("tests/fixtures/sample_script.json"))
+          n = {"notes": [{"segment": 0, "priority": "must"}]}
+          e = {"edits": [{"segment": 0, "narration": "Begin with the missing face.", "rationale": "Tighter opening."}]}
+          r = apply(d, n, e)
+          assert r["segments"][0]["narration"] != d["segments"][0]["narration"]
+          assert d["segments"][0]["shots"] == r["segments"][0]["shots"]
+          assert d["segments"][1:] == r["segments"][1:]
+          try:
+              apply(d, n, {"edits": [{"segment": 1, "narration": "Out of scope.", "rationale": "Invalid."}]})
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("Accepted an unreviewed segment")
+          PY
+      - name: Find the review handoff in this commit
+        id: handoff
+        env:
+          BASE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          mapfile -t reviews < <(git diff --diff-filter=AM --name-only "$BASE" "$GITHUB_SHA" | grep -E '^editorial/inbox/[a-z0-9]+(-[a-z0-9]+)*/review\.json$' || true)
+          if [ "${#reviews[@]}" -gt 1 ]; then echo 'Submit only one review per handoff'; exit 1; fi
+          if [ "${#reviews[@]}" -eq 1 ]; then echo "inbox=${reviews[0]%/review.json}" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.handoff.outputs.inbox != ''
+        with:
+          node-version: "22"
+      - name: Run Claude’s bounded revision pass
+        if: steps.handoff.outputs.inbox != ''
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          INBOX: ${{ steps.handoff.outputs.inbox }}
+        shell: bash
+        run: |
+          test -n "$CLAUDE_CODE_OAUTH_TOKEN"
+          npm install -g @anthropic-ai/claude-code
+          python -m scripts.editorial_rewrite "$INBOX" editorial-output
+      - uses: actions/upload-artifact@v4
+        if: steps.handoff.outputs.inbox != ''
+        with:
+          name: claude-editorial-revision
+          path: editorial-output/*.json
+          if-no-files-found: error
+          retention-days: 14
