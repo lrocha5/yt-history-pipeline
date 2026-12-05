@@ -1,0 +1,209 @@
+{
+  "id": "herostratus",
+  "protagonist": "The Ephesians, the city of Ephesus, with Herostratus as its shadow",
+  "logline": "When a man burns one of the Seven Wonders to be remembered, a city that has lost its sacred centre tries to win back the story by banning his name, and the ban is what keeps the name alive.",
+  "title": "The Man Ephesus Banned You From Naming",
+  "title_options": [
+    "He Burned a Wonder of the World for Fame",
+    "The Name Ephesus Made Illegal to Say",
+    "Why Ephesus Outlawed One Man's Name",
+    "The Arsonist Who Beat a City's Ban"
+  ],
+  "description": "One night in 356 BC, a man set fire to the Temple of Artemis, one of the Seven Wonders of the ancient world. The city's answer was to make his name a thing no one was allowed to say.\n\nThis film follows Ephesus through the fire, the rebuilding and the ban. It asks what we can actually prove about the arsonist, and how a name that was meant to be erased survived in the books of other cities. The evidence is thin in places, and we say so where it is.\n\nSources:\n- Strabo, Geography 14.1.22-23 (Perseus/Thayer): https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/14A*.html\n- Herostratus, overview of the ancient testimonia: https://en.wikipedia.org/wiki/Herostratos\n- Herostratus, Brill's New Pauly: https://referenceworks.brillonline.com/entries/brill-s-new-pauly/herostratus-e511630\n- Temple of Artemis: https://en.wikipedia.org/wiki/Temple_of_Artemis\n- John Turtle Wood: https://en.wikipedia.org/wiki/John_Turtle_Wood\n- Big Think, Herostratus: https://bigthink.com/the-past/temple-artemis-herostratus-destroyed-ancient-world-wonder/\n- Executed Today, 356 BCE: https://www.executedtoday.com/2013/07/21/356-bce-herostratus-burns-the-temple-of-artemis/\n- Deadly Curious, Herostratus: https://deadlycurious.com/articles/herostratus-ephesus-356-bce/\n- Ephesus.net, Temple of Artemis: https://www.ephesus.net/temple-of-artemis/\n- Warwick Greek Religion database, Artemision: https://warwick.ac.uk/fac/arts/classics/intranets/students/modules/greekreligion/database2/clumak\n#history #ancientgreece #ephesus",
+  "tags": [
+    "Herostratus",
+    "Temple of Artemis",
+    "Ephesus",
+    "Seven Wonders of the Ancient World",
+    "damnatio memoriae",
+    "ancient Greece history",
+    "Herostratic fame",
+    "Alexander the Great birth",
+    "Theopompus",
+    "erased from history",
+    "forbidden names",
+    "John Turtle Wood",
+    "ancient history documentary",
+    "Artemision",
+    "Valerius Maximus"
+  ],
+  "thumbnail": {
+    "text": "NEVER SAY IT",
+    "accent": "IT",
+    "image": "Extreme close-up of a weathered Greek man's face in his thirties, labeled as an imagined reconstruction, intense wide-eyed stare of fierce resolve, warm golden rim light from a burning temple off-frame, bright readable midtones, the left side of his face partly chiseled away like damaged marble with visible chisel gouges and exposed pale stone beneath, natural skin, oil painting, dark warm obsidian background, subject on the right third, empty dark space on the left for text"
+  },
+  "characters": [
+    {
+      "name": "Herostratus",
+      "look": "Imagined reconstruction, no ancient portrait or description survives. A Greek man in his thirties, lean, dark curly short hair, short beard, sun-weathered skin, plain undyed wool chiton, bare sandals, ordinary and unremarkable. Label every appearance as AI reconstruction."
+    },
+    {
+      "name": "Ephesian Magistrate",
+      "look": "Generic civic official, not a named person. Man of fifty, grey beard, ivory himation over a plain chiton edged in a dark red border, bronze fillet, a wax tablet in hand. Represents the city's decision."
+    },
+    {
+      "name": "Theopompus of Chios",
+      "look": "Imagined reconstruction of the historian, a man in his fifties, grey-streaked hair and beard, ink-stained fingers, ochre himation, papyrus roll in hand, working by lamplight."
+    },
+    {
+      "name": "Artemis of Ephesus",
+      "look": "The cult statue type, shown as in later copies: a standing figure in a tall cylindrical headdress, stiff straight body in a tight sheath covered in rows of rounded forms, animal figures carved on the skirt, gilded and dark wood, arms outstretched with palms forward."
+    },
+    {
+      "name": "John Turtle Wood",
+      "look": "English architect-archaeologist in 1869, aged 48, thick side whiskers, receding hair, dusty dark wool frock coat, waistcoat, wide-brimmed hat, notebook and measuring rod, squinting in the sun."
+    }
+  ],
+  "settings": [
+    {
+      "name": "Temple of Artemis, Ephesus (before 356 BC)",
+      "look": "Vast marble temple on a raised platform, about 115 m by 46 m by Pliny's figures as quoted in modern sources, a forest of tall Ionic columns, some with carved relief at the base, gilded details, bright light on white marble, priests and pilgrims at the steps, a cult image inside."
+    },
+    {
+      "name": "Ephesus city and harbour (4th century BC)",
+      "look": "Greek-Anatolian port city under Persian rule on the Aegean coast, whitewashed stone houses, terracotta roofs, a harbour with merchant ships, hillsides behind, markets, women in saffron and blue wraps, bright Mediterranean light."
+    },
+    {
+      "name": "The burning night",
+      "look": "The temple at night with roofing timbers aflame, orange firelight on marble columns, smoke, crowds in the street below, bucket chains of citizens. Dramatic but without gore."
+    },
+    {
+      "name": "Ephesian Assembly",
+      "look": "Open-air civic gathering with stone seating, men in himatia standing and sitting, a speaker on a platform, a wax tablet being read, daylight."
+    },
+    {
+      "name": "Ephesus ruins, 1869",
+      "look": "Dry Anatolian valley, a deep excavation trench in pale sand and mud, Victorian-era workmen with picks and baskets, Wood's tent, scattered marble fragments, a single field."
+    },
+    {
+      "name": "British Museum Ephesus Room",
+      "look": "Museum gallery of pale marble drums and sculpted fragments from the Artemision, soft overhead light, small labels, visitors seen from behind."
+    }
+  ],
+  "acts": [
+    {
+      "act": 1,
+      "stages": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "minutes": 7,
+      "beats": [
+        "Cold open (60-90s): the night of the fire, told from the street. Shouting, a roof beam falling, citizens forming bucket lines, Ephesus watching its sacred centre burn. Then a hard cut: a magistrate with a wax tablet, and a sentence the city made into law: do not say his name. Open question: why would a city fear a name?",
+        "How we know what we know: the fire is firmly attested, but the details come from writers decades or centuries later. Tradition puts it in 356 BC. The account that the ban was a formal decree comes through Valerius Maximus (Memorable Deeds and Sayings 8.14 ext. 5), who is writing in the first century AD, with Theopompus named as the one writer who would not obey. State plainly: the earliest source is lost; we have it second-hand.",
+        "Ordinary World: Ephesus in the fourth century BC, an Ionian Greek city under Persian rule on the Aegean coast. The Artemision is the reason people come. Strabo (14.1.22-23) describes later features: eunuch priests called Megabyzi, maidens serving alongside them, and a temple that served as a place of refuge. Nature of the cult: Artemis of Ephesus is not the huntress of mainland myth, a distinct local goddess.",
+        "The temple itself: second temple begun around 550 BC with funding from Croesus of Lydia according to ancient tradition; Strabo names Chersiphron as first architect; modern summaries add his son Metagenes. Pliny's figures as quoted by modern sources: about 115 m by 46 m, columns about 13 m high, 36 with relief carving. Pliny's marshy-ground story, with foundations of fleeces and charcoal: attribute, do not assert.",
+        "The Call: not to the city but to a man. Be honest: nothing reliable survives about Herostratus' life, age, trade, family or appearance. Say so on screen. Ancient writers disagree on motive, and that disagreement is the story: Valerius Maximus lumps him with Pausanias, assassin of Philip II, as someone chasing glory by crime; Valerius and Aelian also point to sacrilege; Lucian, in the second century AD, gives the jealousy angle and links him to Peregrinus.",
+        "Refusal of the Call (the city's blind spot): the temple was a treasury and a refuge, and the sources show no warnings about arson. Fill the stage with what is known: the sacred precinct was open, a place where people claimed protection, and later sources (Strabo) say rulers like Alexander, Mithridates and Antony extended that refuge, with Antony's extension putting the city in the power of criminals until Augustus cancelled it. Mark this as later evidence and not a claim about 356 BC.",
+        "Act-end turn: the sources agree on one thing. He was caught, and he told them why. What did he say, and do we believe how it was obtained?"
+      ]
+    },
+    {
+      "act": 2,
+      "stages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "minutes": 8,
+      "beats": [
+        "Mentor stage, handled honestly: there is no mentor in the record. Instead, the voice of the older Greek moral tradition that the city reaches for: the idea that fame belongs to the worthy. Valerius Maximus' chapter title, on the appetite for glory, is the moral frame the Romans give him. Say the lesson was drawn by later writers, not recorded at the time.",
+        "The fire: summarise what the ancient tradition says, the temple burning in one night, with Plutarch's famous line, via Hegesias of Magnesia, that Artemis was away helping with the birth of Alexander. Flag: verify the exact Plutarch (Alexander 3) and Cicero (On the Nature of the Gods 2.69) wording against a translation before recording; the Timaeus quip is confirmed second-hand. Alexander's birth date is itself disputed in modern summaries (20, 21 or 26 July).",
+        "Crossing the Threshold: the moment the city realises the temple is lost and the culprit is a man who wanted to be known. Strabo says only that it was set on fire by a certain Herostratus. Note how little that sentence gives: a man, a fire, a name.",
+        "Tests, Allies, Enemies: interrogation. Later tradition says he was arrested and tortured, and confessed he did it to be remembered. Present with distance: Borowitz and others note that confessions under torture are weak evidence, and modern scholars (Knibbe) doubt Herostratus' role in the arson at all. Offer the alternatives: lightning, an accident, or even an inside job with the arsonist used as scapegoat, as reported in modern summaries. State clearly: these are theories, not findings.",
+        "The city debates: an assembly, the shock, who gets blamed, the fear of ominous signs. Stay with what we can reasonably say about Greek civic practice: decrees were voted and inscribed. We have no surviving inscription of this one.",
+        "Approach to the Inmost Cave: the noose tightens on the memory. The decree: no one may speak or write his name. Valerius Maximus' report. The idea that a name is a kind of power: this is the Greek view that to be spoken of is to survive. Open loop: the ban worked in Ephesus. It did not work in Chios.",
+        "Mid-video re-hook around minute 12: 'The city has just made one decision. It is going to look, in hindsight, like the worst decision it ever made.' Set up the next act's strange twist: the person who broke the ban and what he did it for."
+      ]
+    },
+    {
+      "act": 3,
+      "stages": [
+        8,
+        9
+      ],
+      "minutes": 6,
+      "beats": [
+        "The Ordeal: the execution of Herostratus, as tradition says. Do not dramatize cruelty. Then the real ordeal for the city: the thing it was trying to stop, a famous name, begins to form the moment the name is forbidden.",
+        "Theopompus of Chios, a contemporary historian, writes the name into his Philippica. He is not an Ephesian, so the decree does not bind him, and Valerius Maximus says he is the one who would not obey. The honest limit: we do not have Theopompus' text. We have the name because later writers, including Strabo, Plutarch, Valerius Maximus and Gellius, worked from him or from the tradition.",
+        "The paradox spelled out: the decree reaches only the people who live under it. Greek cities had no common court of memory. A ban is local; a book travels. Matthew Fraser's argument that the law may have guaranteed him posthumous fame, as reported by the sources above.",
+        "The Reward: Ephesus begins to rebuild. Strabo: the citizens built another and better one, funded by women's ornaments and personal belongings, and by selling the old columns. Quote his statement that they sold the pillars of the former temple. He also reports Timaeus' claim about Persian deposits, and Artemidorus' reply that there were none at the time. Show the dispute, not a verdict.",
+        "Alexander's offer: Strabo says Alexander offered to pay for all expenses, past and future, if he could have credit on the inscription. The Ephesians declined, with the line praised by Artemidorus that it was not fitting for a god to dedicate offerings to gods. Note the irony: the child born the night of the fire is the king whose name the city refuses to put on the temple. Mark that the date comes from later tradition. Third temple works begin around 323 BC per modern summaries.",
+        "Act-end question: the city got its temple back. Did it get its story back?"
+      ]
+    },
+    {
+      "act": 4,
+      "stages": [
+        10,
+        11,
+        12
+      ],
+      "minutes": 6,
+      "beats": [
+        "The Road Back: centuries of the rebuilt Artemision, one of the Seven Wonders in Philo of Byzantium's praise ('the only house of the gods') and in Pliny. The temple declines. Jordanes reports a Gothic raid that burned it around 268 AD, which the modern record treats cautiously. The cult closes by the fifth century. The marble is carried off for new buildings.",
+        "The name outlives the temple: Roman writers repeat it as a warning about vainglory. Valerius Maximus, then later authors. The Romans themselves have a word for what Ephesus attempted, damnatio memoriae, and the contrast is a good link for the channel's wider theme. Do not claim Ephesus invented the practice.",
+        "The Resurrection, part one: the temple itself disappears under river silt and sand. By the nineteenth century no one is sure where it stood.",
+        "The Resurrection, part two: John Turtle Wood, English architect hired in 1858 for the Smyrna and Aidin Railway, leaves his commission in 1863 to hunt for it with a British Museum permit. A theatre inscription leads him to a paved processional road near the Magnesian Gate. On 31 December 1869 he reaches the temple platform under roughly 20 feet of sand. He sends fragments to London. David Hogarth returns in 1904 to 1906. Part of a seventh-century-BC deposit of coins and treasures from the foundations is in the British Museum. Use the museum's own page to confirm the exact object descriptions before narrating.",
+        "What survives today: the site near Selçuk with one reconstructed column. The Ephesus Room in the British Museum. Mention honestly that no inscription of the ban has been found.",
+        "Return with the Elixir: what the story teaches. The attempt to erase a name is itself a way of marking it. Modern echoes: the term 'Herostratic fame' in modern use (do not overclaim specific examples), debates about whether to name attackers in news coverage. Present these as a question the viewer can weigh, not a verdict.",
+        "Final image echoing the cold open: the night street again, the fire reduced to dark, a single column in morning light, and a voice that says the name once, plainly. Close on what the city lost, what it rebuilt, and what no decree could control."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Geography 14.1.22-23 (Artemision of Ephesus)",
+      "author": "Strabo",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/14A*.html"
+    },
+    {
+      "title": "Herostratus",
+      "author": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Herostratos"
+    },
+    {
+      "title": "Herostratus (Brill's New Pauly)",
+      "author": "Brill",
+      "url": "https://referenceworks.brillonline.com/entries/brill-s-new-pauly/herostratus-e511630"
+    },
+    {
+      "title": "Temple of Artemis",
+      "author": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Temple_of_Artemis"
+    },
+    {
+      "title": "John Turtle Wood",
+      "author": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/John_Turtle_Wood"
+    },
+    {
+      "title": "Herostratus: the man who destroyed an ancient world wonder",
+      "author": "Big Think",
+      "url": "https://bigthink.com/the-past/temple-artemis-herostratus-destroyed-ancient-world-wonder/"
+    },
+    {
+      "title": "356 BCE: Herostratus burns the Temple of Artemis",
+      "author": "Executed Today",
+      "url": "https://www.executedtoday.com/2013/07/21/356-bce-herostratus-burns-the-temple-of-artemis/"
+    },
+    {
+      "title": "Herostratus: Arson for Immortality, 356 BC",
+      "author": "Deadly Curious",
+      "url": "https://deadlycurious.com/articles/herostratus-ephesus-356-bce/"
+    },
+    {
+      "title": "Temple of Artemis at Ephesus: History, Columns and Ruins",
+      "author": "Ephesus.net",
+      "url": "https://www.ephesus.net/temple-of-artemis/"
+    },
+    {
+      "title": "Artemision, Greek Religion database",
+      "author": "University of Warwick",
+      "url": "https://warwick.ac.uk/fac/arts/classics/intranets/students/modules/greekreligion/database2/clumak"
+    }
+  ]
+}

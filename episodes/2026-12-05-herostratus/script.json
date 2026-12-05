@@ -1,0 +1,1460 @@
+{
+  "id": "herostratus",
+  "protagonist": "The Ephesians, the city of Ephesus, with Herostratus as its shadow",
+  "logline": "When a man burns one of the Seven Wonders to be remembered, a city that has lost its sacred centre tries to win back the story by banning his name, and the ban is what keeps the name alive.",
+  "title": "The Man Ephesus Banned You From Naming",
+  "title_options": [
+    "He Burned a Wonder of the World for Fame",
+    "The Name Ephesus Made Illegal to Say",
+    "Why Ephesus Outlawed One Man's Name",
+    "The Arsonist Who Beat a City's Ban"
+  ],
+  "description": "One night in 356 BC, a man set fire to the Temple of Artemis, one of the Seven Wonders of the ancient world. The city's answer was to make his name a thing no one was allowed to say.\n\nThis film follows Ephesus through the fire, the rebuilding and the ban. It asks what we can actually prove about the arsonist, and how a name that was meant to be erased survived in the books of other cities. The evidence is thin in places, and we say so where it is.\n\nSources:\n- Strabo, Geography 14.1.22-23 (Perseus/Thayer): https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/14A*.html\n- Herostratus, overview of the ancient testimonia: https://en.wikipedia.org/wiki/Herostratos\n- Herostratus, Brill's New Pauly: https://referenceworks.brillonline.com/entries/brill-s-new-pauly/herostratus-e511630\n- Temple of Artemis: https://en.wikipedia.org/wiki/Temple_of_Artemis\n- John Turtle Wood: https://en.wikipedia.org/wiki/John_Turtle_Wood\n- Big Think, Herostratus: https://bigthink.com/the-past/temple-artemis-herostratus-destroyed-ancient-world-wonder/\n- Executed Today, 356 BCE: https://www.executedtoday.com/2013/07/21/356-bce-herostratus-burns-the-temple-of-artemis/\n- Deadly Curious, Herostratus: https://deadlycurious.com/articles/herostratus-ephesus-356-bce/\n- Ephesus.net, Temple of Artemis: https://www.ephesus.net/temple-of-artemis/\n- Warwick Greek Religion database, Artemision: https://warwick.ac.uk/fac/arts/classics/intranets/students/modules/greekreligion/database2/clumak\n#history #ancientgreece #ephesus",
+  "tags": [
+    "Herostratus",
+    "Temple of Artemis",
+    "Ephesus",
+    "Seven Wonders of the Ancient World",
+    "damnatio memoriae",
+    "ancient Greece history",
+    "Herostratic fame",
+    "Alexander the Great birth",
+    "Theopompus",
+    "erased from history",
+    "forbidden names",
+    "John Turtle Wood",
+    "ancient history documentary",
+    "Artemision",
+    "Valerius Maximus"
+  ],
+  "thumbnail": {
+    "text": "NEVER SAY IT",
+    "accent": "IT",
+    "image": "Extreme close-up of a weathered Greek man's face in his thirties, labeled as an imagined reconstruction, intense wide-eyed stare of fierce resolve, warm golden rim light from a burning temple off-frame, bright readable midtones, the left side of his face partly chiseled away like damaged marble with visible chisel gouges and exposed pale stone beneath, natural skin, oil painting, dark warm obsidian background, subject on the right third, empty dark space on the left for text"
+  },
+  "characters": [
+    {
+      "name": "Herostratus",
+      "look": "Imagined reconstruction, no ancient portrait or description survives. A Greek man in his thirties, lean, dark curly short hair, short beard, sun-weathered skin, plain undyed wool chiton, bare sandals, ordinary and unremarkable. Label every appearance as AI reconstruction."
+    },
+    {
+      "name": "Ephesian Magistrate",
+      "look": "Generic civic official, not a named person. Man of fifty, grey beard, ivory himation over a plain chiton edged in a dark red border, bronze fillet, a wax tablet in hand. Represents the city's decision."
+    },
+    {
+      "name": "Theopompus of Chios",
+      "look": "Imagined reconstruction of the historian, a man in his fifties, grey-streaked hair and beard, ink-stained fingers, ochre himation, papyrus roll in hand, working by lamplight."
+    },
+    {
+      "name": "Artemis of Ephesus",
+      "look": "The cult statue type, shown as in later copies: a standing figure in a tall cylindrical headdress, stiff straight body in a tight sheath covered in rows of rounded forms, animal figures carved on the skirt, gilded and dark wood, arms outstretched with palms forward."
+    },
+    {
+      "name": "John Turtle Wood",
+      "look": "English architect-archaeologist in 1869, aged 48, thick side whiskers, receding hair, dusty dark wool frock coat, waistcoat, wide-brimmed hat, notebook and measuring rod, squinting in the sun."
+    }
+  ],
+  "settings": [
+    {
+      "name": "Temple of Artemis, Ephesus (before 356 BC)",
+      "look": "Vast marble temple on a raised platform, roughly 115 m by 46 m by the figures modern reference works give for the archaic temple, a forest of tall Ionic columns, some with carved relief at the base, gilded details, bright light on white marble, priests and pilgrims at the steps, a cult image inside."
+    },
+    {
+      "name": "Ephesus city and harbour (4th century BC)",
+      "look": "Greek-Anatolian port city under Persian rule on the Aegean coast, pale plastered stone and mudbrick houses, terracotta tile roofs, a harbour with merchant ships, hillsides behind, markets, women in saffron and blue wraps, bright Mediterranean light."
+    },
+    {
+      "name": "The burning night",
+      "look": "The temple at night with roofing timbers aflame, orange firelight on marble columns, smoke, crowds in the street below, bucket chains of citizens. Dramatic but without gore."
+    },
+    {
+      "name": "Ephesian Assembly",
+      "look": "Open-air civic gathering with stone seating, men in himatia standing and sitting, a speaker on a platform, a wax tablet being read, daylight."
+    },
+    {
+      "name": "Ephesus ruins, 1869",
+      "look": "Dry Anatolian valley, a deep excavation trench in pale sand and mud, Victorian-era workmen with picks and baskets, Wood's tent, scattered marble fragments, a single field."
+    },
+    {
+      "name": "British Museum Ephesus Room",
+      "look": "Museum gallery of pale marble drums and sculpted fragments from the Artemision, soft overhead light, small labels, visitors seen from behind."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Geography 14.1.22-23 (Artemision of Ephesus)",
+      "author": "Strabo",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/14A*.html"
+    },
+    {
+      "title": "Herostratus",
+      "author": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Herostratos"
+    },
+    {
+      "title": "Herostratus (Brill's New Pauly)",
+      "author": "Brill",
+      "url": "https://referenceworks.brillonline.com/entries/brill-s-new-pauly/herostratus-e511630"
+    },
+    {
+      "title": "Temple of Artemis",
+      "author": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Temple_of_Artemis"
+    },
+    {
+      "title": "John Turtle Wood",
+      "author": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/John_Turtle_Wood"
+    },
+    {
+      "title": "Herostratus: the man who destroyed an ancient world wonder",
+      "author": "Big Think",
+      "url": "https://bigthink.com/the-past/temple-artemis-herostratus-destroyed-ancient-world-wonder/"
+    },
+    {
+      "title": "356 BCE: Herostratus burns the Temple of Artemis",
+      "author": "Executed Today",
+      "url": "https://www.executedtoday.com/2013/07/21/356-bce-herostratus-burns-the-temple-of-artemis/"
+    },
+    {
+      "title": "Herostratus: Arson for Immortality, 356 BC",
+      "author": "Deadly Curious",
+      "url": "https://deadlycurious.com/articles/herostratus-ephesus-356-bce/"
+    },
+    {
+      "title": "Temple of Artemis at Ephesus: History, Columns and Ruins",
+      "author": "Ephesus.net",
+      "url": "https://www.ephesus.net/temple-of-artemis/"
+    },
+    {
+      "title": "Artemision, Greek Religion database",
+      "author": "University of Warwick",
+      "url": "https://warwick.ac.uk/fac/arts/classics/intranets/students/modules/greekreligion/database2/clumak"
+    }
+  ],
+  "segments": [
+    {
+      "chapter": "The Night Ephesus Burned",
+      "stage": 0,
+      "mood": "dread",
+      "delivery": "confident and clear, naturally projected documentary voice, urgent but controlled",
+      "narration": "A shout in the dark. Then another. Picture the street below the temple, one night in 356 BC, according to tradition. Roof timbers are burning. Orange light runs along the marble columns. A beam gives way and crashes inside. People pour out of their houses and form lines, passing water hand to hand. They are watching the heart of their city burn.",
+      "shots": [
+        {
+          "image": "Wide establishing shot of The burning night: the Ephesian street at night, citizens running toward the temple on the hill, orange firelight reflecting on pale plastered walls, smoke rising against a deep blue sky, bright readable midtones, oil painting, labeled as AI reconstruction",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "embers",
+          "label": "Ephesus, 356 BC"
+        },
+        {
+          "image": "Medium shot of The burning night: a startled Ephesian man in a plain chiton shouting up toward the hill, mouth open, face lit orange by distant fire, neighbors rushing past behind him",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "embers",
+          "label": ""
+        },
+        {
+          "image": "Close-up of Temple of Artemis, Ephesus (before 356 BC) during The burning night: a heavy roof beam wrapped in flame breaking and falling between tall Ionic columns, sparks bursting, marble glowing gold",
+          "camera": "tilt_down",
+          "transition": "cut",
+          "fx": "embers",
+          "label": ""
+        },
+        {
+          "image": "Medium wide shot of The burning night: a bucket chain of Ephesian citizens, men and women passing clay jars hand to hand up the street, faces tense and soot-streaked, firelight on their arms",
+          "camera": "pan_right",
+          "transition": "cut",
+          "fx": "embers",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 0,
+      "mood": "tension",
+      "delivery": "gravely, steady and clear, slowing slightly on the question",
+      "narration": "[gravely] Hard cut. A different room, a different day. A city magistrate, imagined here, stands with a wax tablet in his hand. He reads out a sentence. According to a later Roman writer, the city did not only want the arsonist punished. It wanted him forgotten. His name was not to be spoken. Not in the street. Not in writing. Why would a whole city be afraid of a name?",
+      "shots": [
+        {
+          "image": "Close-up of the Ephesian Magistrate's hands holding a wax tablet, stylus marks visible in the wax, soft daylight from a window, ivory himation fold with dark red border at the wrist",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of the Ephesian Magistrate reading aloud, grey beard, bronze fillet, solemn stern expression, standing in Ephesian Assembly stone seating, clear daylight",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Medium wide shot of Ephesian Assembly: men in himatia listening in silence on stone seats, some looking at one another, tension in their faces, bright daylight",
+          "camera": "pan_left",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of a wax tablet with a name scratched out, the smoothed wax showing faint ghost marks, a stylus lying beside it, no readable letters, warm light",
+          "camera": "push_in",
+          "transition": "dissolve",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 0,
+      "mood": "mystery",
+      "delivery": "measured and conversational, honest and careful, like a historian setting terms",
+      "narration": "Before we go further, a warning about the evidence. The fire itself is firmly attested. But the details come to us from writers who lived decades, even centuries, afterwards. The date, 356 BC, is tradition. The ban comes from Valerius Maximus, a Roman writing in the first century AD, in a book of memorable deeds and sayings. Modern writers name one historian as the first to mention Herostratus: Theopompus of Chios, a contemporary. But his text is lost, and we have the story second-hand. So we will tell you, each time, who is speaking.",
+      "shots": [
+        {
+          "image": "Medium shot of a Roman scholar's desk in the first century AD, papyrus rolls and a lit oil lamp, a hand unrolling a scroll, warm bright midtones, oil painting",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "dust",
+          "label": "Valerius Maximus, 1st century AD"
+        },
+        {
+          "image": "Close-up of Theopompus of Chios writing by lamplight, ink-stained fingers on a papyrus roll, ochre himation, thoughtful focused face, imagined reconstruction",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "candle",
+          "label": "Theopompus of Chios"
+        },
+        {
+          "image": "Extreme close-up of a torn, fragmentary papyrus with the end of the text missing, empty frayed edge, artifact study, soft light, no readable writing",
+          "camera": "drift",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "The City and Its Goddess",
+      "stage": 1,
+      "mood": "hope",
+      "delivery": "warm, bright, immersive, unhurried and clearly projected",
+      "narration": "Ephesus, in the fourth century BC. An Ionian Greek city on the Aegean coast, living under Persian rule. Ships crowd the harbour. Pale stone houses climb the hills behind. Markets are loud with trade. But merchants are not the reason most visitors come. They come for the goddess. Her house stands just outside the city, and it draws pilgrims from far away. Without her, Ephesus would be one more busy port.",
+      "shots": [
+        {
+          "image": "Wide establishing shot of Ephesus city and harbour (4th century BC) in bright morning light, merchant ships at the quay, terracotta roofs, hillsides behind, blue Aegean",
+          "camera": "pan_right",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": "Ephesus, 4th century BC"
+        },
+        {
+          "image": "Medium shot of a busy market in Ephesus city and harbour (4th century BC), women in saffron and blue wraps buying fruit and cloth, merchants calling, sunlight and awnings",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Wide shot of pilgrims on a dusty road walking toward a distant white marble temple glowing in the sun, tired and hopeful faces, Temple of Artemis, Ephesus (before 356 BC) on the horizon",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 1,
+      "mood": "mystery",
+      "delivery": "clear and fascinated, concrete and descriptive",
+      "narration": "This is not the Artemis you may know, the huntress of the mainland myths. The Ephesian goddess is something else, a local power with her own look. Later copies show a rigid figure in a tall headdress, the body covered in rows of rounded shapes, arms held out, palms forward. Strabo, writing centuries afterwards, describes her servants. Eunuch priests, whom he says were called Megabyzi. And maidens serving alongside them. Remember, this is the temple of his day, not necessarily of 356 BC.",
+      "shots": [
+        {
+          "image": "Medium shot of Artemis of Ephesus cult statue type in a dim sanctuary, tall cylindrical headdress, rows of rounded forms, arms outstretched with palms forward, gilded and dark wood, shafts of golden light",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "candle",
+          "label": "Artemis of Ephesus"
+        },
+        {
+          "image": "Close-up of the carved animal figures on the skirt of Artemis of Ephesus, gilded relief, rich texture, artifact study",
+          "camera": "tilt_down",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of Temple of Artemis, Ephesus (before 356 BC) steps: eunuch priests in long white robes and young maidens in pale chitons carrying offerings, pilgrims watching, bright daylight",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 1,
+      "mood": "epic",
+      "delivery": "awed, expansive, measured pace",
+      "narration": "[awed] The temple itself was staggering. According to ancient tradition, work on this second temple began around 550 BC, with Croesus, king of Lydia, said to have helped pay for it. Strabo names Chersiphron as the first architect. Modern reference works give the archaic temple as about 115 metres long and 46 wide, with columns some 13 metres high. Pliny says thirty-six of the columns were carved in relief. A forest of white marble and gold, catching the morning sun.",
+      "shots": [
+        {
+          "image": "Wide establishing shot of Temple of Artemis, Ephesus (before 356 BC) on its raised platform, forest of tall Ionic columns, bright light on white marble, gilded details, priests and pilgrims at the steps",
+          "camera": "tilt_up",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of a Greek architect in an ochre himation with a measuring rod and scroll of plans, pointing along a line of marked ground, workers and stone blocks behind, bright day, imagined reconstruction",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a column base carved with relief figures in white marble, gilded edges, sunlight raking across the stone",
+          "camera": "pan_right",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Low-angle shot looking up between the Ionic columns of Temple of Artemis, Ephesus (before 356 BC) to a bright sky, volutes of capitals, sense of vast scale",
+          "camera": "tilt_up",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 1,
+      "mood": "mystery",
+      "delivery": "conversational, measured, with a touch of wry distance",
+      "narration": "Pliny tells a strange story about the ground. The builders, he says, chose marshy land to protect the temple from earthquakes. So they laid its foundations on charcoal, and on fleeces. We cannot check that. We can only say who told it. What we can say is simpler. For the people of Ephesus, this building was not only beautiful. It was a place of worship. A place of safekeeping. A place of refuge. The centre of their world.",
+      "shots": [
+        {
+          "image": "Medium shot of Greek workmen laying layers of black charcoal and wool fleeces into a deep trench on marshy ground, baskets and mud, damp morning light, oil painting",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of hands pressing a fleece onto a bed of charcoal inside a foundation trench",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Wide shot from the hillside showing the whole Temple of Artemis, Ephesus (before 356 BC) glowing at sunset above Ephesus city and harbour (4th century BC), warm gold light, a city gathered around it",
+          "camera": "pull_out",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "A Name Without a Man",
+      "stage": 2,
+      "mood": "mystery",
+      "delivery": "clear and honest, grave, letting each admission land",
+      "narration": "And now the call comes. Not to the city, but to one man. Herostratus. Here we must be honest. Nothing reliable survives about his life. Not his age. Not his trade. Not his family. Not his face. Every image of him you see is an imagined reconstruction. Ancient writers do not even agree on why he did it. And that disagreement, as we are about to see, is the real story.",
+      "shots": [
+        {
+          "image": "Medium shot of Herostratus, AI reconstruction, a lean Greek man in his thirties in a plain undyed wool chiton standing alone in a crowd of pilgrims, ordinary and unremarkable, bright daylight, quiet intense eyes",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": "Herostratus (imagined)"
+        },
+        {
+          "image": "Close-up of Herostratus, AI reconstruction, dark curly hair, short beard, sun-weathered skin, looking up toward the temple, expression unreadable, soft midtones",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of a blank, smooth stone tablet, empty surface with no text, cool light, artifact study, symbolizing missing evidence",
+          "camera": "drift",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 2,
+      "mood": "tension",
+      "delivery": "measured, reflective, clear, building curiosity",
+      "narration": "Valerius Maximus lumps him together with Pausanias, the assassin of Philip of Macedon, as men who chased glory through crime. Valerius, and the writer Aelian, also point to sacrilege. Lucian, in the second century AD, offers jealousy, and ties him to a man named Peregrinus. Ambition. Impiety. Envy. Each writer fills the empty figure with his own fear. And the man himself, the one who actually walked those streets, goes silent.",
+      "shots": [
+        {
+          "image": "Medium shot of a Roman writer at a desk with several open scrolls, pen in hand, frowning in thought, warm lamp and daylight, oil painting",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a Greek hand holding a flaming torch low against a dark stone wall, face out of frame, firelight on the knuckles",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "candle",
+          "label": ""
+        },
+        {
+          "image": "Wide shot of Herostratus, AI reconstruction, small and alone on a hillside path at dusk looking down at Ephesus city and harbour (4th century BC) with lamps coming on",
+          "camera": "pull_out",
+          "transition": "dissolve",
+          "fx": "fog",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "The Open Door",
+      "stage": 3,
+      "mood": "dread",
+      "delivery": "measured and thoughtful, careful about evidence, with quiet unease",
+      "narration": "The city had a blind spot. The temple was a treasury, and a refuge. The sacred ground was open to anyone seeking protection, and the sources show no warnings about arson. It is easy to imagine why. Who guards a house the goddess herself protects? Strabo, much later, says the area of refuge was extended by Alexander, then by Mithridates. Keep that in mind: this is later evidence, not a claim about 356 BC.",
+      "shots": [
+        {
+          "image": "Medium shot of a frightened man in a plain chiton clutching the base of a column on the steps of Temple of Artemis, Ephesus (before 356 BC), a priest looking on with calm authority, bright daylight",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Wide shot of the open sacred precinct, treasure chests and offerings visible between columns, people walking in and out freely, no guards, bright light",
+          "camera": "pan_left",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a bronze votive offering and gold jewelry laid on a marble altar in the Temple of Artemis, Ephesus (before 356 BC), soft light, artifact study",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 3,
+      "mood": "tension",
+      "delivery": "clear, precise, slightly wry, restrained",
+      "narration": "Strabo adds a darker detail. Mark Antony extended the refuge again. And that, Strabo says, put the city in the power of criminals. Augustus cancelled it. Again, this is evidence from centuries later. But it shows how a place of sanctuary could draw trouble to its doors. Whatever happened in 356 BC, the goddess's house, as far as we can tell, was open to everyone. The good. The desperate. And, perhaps, one man with a torch.",
+      "shots": [
+        {
+          "image": "Medium shot of a Roman general in a red cloak speaking with a Greek priest on the steps of the Temple of Artemis, Ephesus, bright afternoon, oil painting",
+          "camera": "still",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": "Mark Antony, 1st century BC"
+        },
+        {
+          "image": "Medium shot of a crowd of wary men in worn cloaks crowding inside the temple precinct, merchants and citizens watching them with unease",
+          "camera": "pan_right",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of Herostratus, AI reconstruction, standing among the columns at dusk, torch unlit in his hand, eyes fixed on the temple's inner doorway",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "candle",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 3,
+      "mood": "tension",
+      "delivery": "tense, controlled, ending on an open question",
+      "narration": "[tense] The fire is out. The columns are blackened. A city stands in the cold light of morning, looking at what remains of its sacred centre. Somewhere, a man is in custody. The sources agree on one thing. He was caught, and he told them why. What did he say? And do we believe how those words were obtained?",
+      "shots": [
+        {
+          "image": "Wide shot of the smoking, blackened Temple of Artemis, Ephesus at dawn, charred beams, pale smoke rising, citizens standing in silence in the street below",
+          "camera": "pull_out",
+          "transition": "dissolve",
+          "fx": "fog",
+          "label": ""
+        },
+        {
+          "image": "Close-up of Ephesians' stunned faces at dawn, a woman covering her mouth, an old man staring, soot on their skin, soft cold light",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "fog",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of Herostratus, AI reconstruction, seated on a stone floor in a dim cell, hands bound, soot on his chiton, eyes lifted toward a narrow shaft of morning light, expression unreadable",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "candle",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "The Elders' Lesson",
+      "stage": 4,
+      "mood": "mystery",
+      "delivery": "confident and clear, measured, reflective, projected documentary voice",
+      "narration": "Every hero in the old stories has a mentor. A wise voice at the shoulder, telling him what the road is for. Ephesus has none. The record gives us no elder, no priest, no sage who stood up that morning and told the city what to do. What it gives us instead is an old Greek habit of mind. The idea that fame is earned. That glory belongs to the worthy, and to no one else. But hold on to this. That lesson was drawn by later writers. Nobody recorded it at the time. We are hearing the moral after the fact.",
+      "shots": [
+        {
+          "image": "Wide establishing shot of Ephesus city and harbour (4th century BC) at first light, merchant ships at the quay, hillsides behind, bright Mediterranean light, a thin column of smoke rising far off above the rooftops, luminous oil painting",
+          "camera": "pull_out",
+          "transition": "cut",
+          "fx": "fog",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of an Ephesian Magistrate alone on stone steps above the harbour, hands empty, looking about for guidance and finding none, tired face, soft morning light, readable midtones, oil painting",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a weathered stone wall in a Greek colonnade carved with faint rows of worn letters, warm side light, an ivory-and-gold palette, artifact study, no readable text",
+          "camera": "drift",
+          "transition": "dissolve",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 4,
+      "mood": "mystery",
+      "delivery": "measured, thoughtful, a note of quiet irony",
+      "narration": "Take Valerius Maximus, writing in the first century AD. He files Herostratus in a chapter about the appetite for glory. Beside him he sets Pausanias, the assassin of Philip of Macedon. Two men who reached for fame through crime. That is a Roman frame, laid over a Greek event some four centuries earlier. It is tidy. It is a judgment. And it quietly tells us what the city was about to do. If glory is the prize, then you starve the thief of it. You take away the one thing he came for.",
+      "shots": [
+        {
+          "image": "Close-up of a Roman scholar's hands unrolling a papyrus scroll on a wooden desk, first century AD, warm oil lamp glow, ivory papyrus with unreadable ink lines, bright readable midtones, oil painting",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "candle",
+          "label": "Valerius Maximus, 1st c. AD"
+        },
+        {
+          "image": "Medium shot of a Roman writer in a plain toga at a desk, frowning in thought as he writes, shelves of scroll cases behind him, warm lamplight, oil painting",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "candle",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of an ivory scroll end and a bronze stylus lying beside two small wax tablets, golden light, artifact study, shallow depth of field",
+          "camera": "drift",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 4,
+      "mood": "dread",
+      "delivery": "grave but conversational, building quiet gravity, a touch of bitterness on the quip",
+      "narration": "Now the fire itself. Tradition says the temple burned in a single night. One of the Seven Wonders, gone by morning. And the ancient world could not leave it there. It needed a reason. Plutarch passes on a quip from Hegesias of Magnesia: the temple burned because Artemis was away, busy at the birth of Alexander. Cicero repeats the joke, and ties it to the historian Timaeus. A bitter little line. Tradition puts Alexander's birth that same night, though modern summaries note the date itself is disputed. A joke, not evidence.",
+      "shots": [
+        {
+          "image": "Wide shot of The burning night: the Temple of Artemis, Ephesus (before 356 BC) with roofing timbers aflame, orange firelight on marble columns, smoke rolling into a dark sky, small figures of citizens in the street below, dramatic, no gore",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "embers",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of Artemis of Ephesus, the cult statue, standing in the dim temple interior, gilded and dark wood, arms outstretched palms forward, orange firelight flickering on her face and headdress, solemn",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "embers",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of a Greek queen in a candlelit palace chamber far away, attendants gathered around her bed in warm lamplight, a tender and tense moment, no medical detail, oil painting, period-accurate Macedonian interior",
+          "camera": "drift",
+          "transition": "dissolve",
+          "fx": "candle",
+          "label": "Pella, Macedon"
+        },
+        {
+          "image": "Close-up of a Greek writer's hand holding a reed pen over a papyrus, mouth set in a wry smile just visible above, lamplight, readable midtones",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "candle",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "A Certain Herostratus",
+      "stage": 5,
+      "mood": "grief",
+      "delivery": "low, steady and grave, restrained grief, clearly projected",
+      "narration": "Dawn. The smoke still rising from the platform. Blackened marble. The roof gone. And then the question that runs through the streets. Who? Who would do this? The answer, when it comes, is almost insulting. Not an enemy army. Not a rival god. One man, who wanted to be known. Strabo gives us a single clause. The temple, he says, was set on fire by a certain Herostratus. A certain Herostratus. The city has found its culprit. It has also found its problem.",
+      "shots": [
+        {
+          "image": "Wide shot of the Temple of Artemis, Ephesus (before 356 BC) at dawn after the fire, roof gone, blackened marble columns standing in pale smoke, ash on the steps, a silent crowd of Ephesians in the foreground, pearl-grey and gold light",
+          "camera": "pull_out",
+          "transition": "cut",
+          "fx": "fog",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of Ephesian citizens in saffron and blue wraps standing in the street, faces drawn with shock and grief, a woman covering her mouth, soot on their clothes, morning light",
+          "camera": "pan_right",
+          "transition": "cut",
+          "fx": "embers",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of a charred and cracked marble column base with ash across the carved relief, soft dawn light, artifact study",
+          "camera": "tilt_up",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 5,
+      "mood": "mystery",
+      "delivery": "[gravely] quiet and deliberate, letting each short phrase land",
+      "narration": "Look at how little that sentence holds. A man. A fire. A name. No father. No trade. No face. [gravely] Everything else we think we know was added later, by writers who needed him to be someone. And the city, standing in the ash, needed the same thing. A man with a motive. A story it could hold in its hands. A person it could punish. Notice what happens next. Ephesus will fill that empty space with anger.",
+      "shots": [
+        {
+          "image": "Close-up of Herostratus, imagined AI reconstruction, lean man in his thirties with dark curly hair and short beard, plain undyed wool chiton, standing in a dim street at dawn, face partly in shadow, expression unreadable, natural skin, oil painting",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "fog",
+          "label": "AI reconstruction"
+        },
+        {
+          "image": "Extreme close-up of a blank wax tablet held in the hands of an Ephesian Magistrate, smooth empty wax, a bronze stylus poised above it, soft light, artifact study",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of an Ephesian Magistrate in an ivory himation looking out over the burned temple platform, jaw tight, anger beginning in his eyes, dawn light",
+          "camera": "drift",
+          "transition": "cut",
+          "fx": "embers",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "Tests, Allies, Enemies",
+      "stage": 6,
+      "mood": "tension",
+      "delivery": "serious, careful and clear, weighing the evidence, no melodrama",
+      "narration": "Later tradition says he was arrested. Questioned under torture. And that he confessed he had done it to be remembered. It is the story that gave us the phrase Herostratic fame. But weigh it carefully. The modern writer Albert Borowitz notes gaps in the account, and confessions under torture are weak evidence in any age. A man in that room says whatever will end it. And this confession reaches us through writers who never heard it. We do not know those words were spoken. We know only that the story needed them.",
+      "shots": [
+        {
+          "image": "Medium shot of a bare stone chamber in Ephesus with a single barred window, Ephesian Magistrate standing with a wax tablet facing a seated Herostratus, imagined AI reconstruction, plain wool chiton, head bowed, tense stillness, no violence shown, cool daylight shaft",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Close-up of Herostratus, imagined AI reconstruction, lean face, dark curly hair, tired eyes lifting slowly, fear and resolve mixed, natural skin, soft shaft of window light",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of the Ephesian Magistrate's hands holding a wax tablet and stylus, pausing before writing, knuckles tight, warm light",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a later writer's hand on a papyrus, scratching out a line with a reed pen, lamplight, the ink unreadable, suggesting a story handed down second-hand",
+          "camera": "drift",
+          "transition": "dissolve",
+          "fx": "candle",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 6,
+      "mood": "mystery",
+      "delivery": "clear and level, investigative, firm on the line between theory and finding",
+      "narration": "Some modern scholars go further. Dieter Knibbe doubts the story as told. He suggests the temple's own overseers may have set the fire, with Herostratus as a useful scapegoat. Albert Borowitz raises another possibility: that enemies of Ephesus paid him. Hold on. These are theories. None is a finding. Nothing that survives settles it. What we can follow, more firmly, is the choice the city made next. Because it did not wait for certainty. It reached for a punishment.",
+      "shots": [
+        {
+          "image": "Wide shot of the Temple of Artemis, Ephesus (before 356 BC) at night, a single temple custodian holding a bronze oil lamp on the steps between columns, the precinct otherwise dark and quiet, luminous oil painting, labeled as AI reconstruction",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": "Theory: an inside job"
+        },
+        {
+          "image": "Medium shot of a shadowy figure in a plain tunic slipping away from the temple precinct steps at night, face hidden, torchlight on marble, suggesting a conspiracy theory, painterly",
+          "camera": "pan_left",
+          "transition": "cut",
+          "fx": "none",
+          "label": "Theory: a hired arsonist"
+        },
+        {
+          "image": "Close-up of an Ephesian Magistrate's face, searching and uncertain in the daylight, grey beard, bronze fillet, a trace of doubt",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 6,
+      "mood": "tension",
+      "delivery": "measured, with growing tension, still conversational",
+      "narration": "So picture the assembly. Stone seats under open sky. Men in heavy wool, arguing. Fear moving through them. Fear of ill omens would not be surprising after a catastrophe like this. Who was to blame? Who might be next? We can say a little about how Greek cities worked. Decrees were proposed, voted on, and often cut into stone for all to read. Here, no such inscription survives. We have no stone. We have a report, written centuries later.",
+      "shots": [
+        {
+          "image": "Wide shot of the Ephesian Assembly, open-air civic gathering with stone seating, men in himatia standing and sitting, a speaker on a platform with raised hand, bright daylight, tension in the crowd",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of a speaker on the platform in the Ephesian Assembly, an Ephesian Magistrate reading from a wax tablet, citizens leaning forward, hard daylight shadows",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of several Ephesian men's faces in the assembly, frowning, anxious, one glancing skyward, varied ages, sharp directional light",
+          "camera": "pan_right",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of an empty patch of pale limestone wall where an inscription would be, smooth and uncarved, afternoon light, artifact study",
+          "camera": "still",
+          "transition": "dissolve",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "The Decree",
+      "stage": 7,
+      "mood": "dread",
+      "delivery": "[gravely] steady and weighty, slowing slightly on the key idea",
+      "narration": "Now the noose tightens, not on a body but on a memory. According to Valerius Maximus, the Ephesians decreed that no one should speak or write the name of the man who burned the temple. Not in a prayer. Not in a record. Nowhere. In the ancient world this was no small punishment. To be spoken of was a way of surviving, and a name nobody says belongs to a man already half gone. Take away the tongue, and you hope to take away the man. That was the theory.",
+      "shots": [
+        {
+          "image": "Medium shot of the Ephesian Magistrate in the Ephesian Assembly, solemn, raising a hand as the decree is voted, citizens raising theirs in answer, daylight, grave mood",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of a bronze stylus pressing into a wax tablet, a long line of letters forming, hand of the Ephesian Magistrate, warm light, artifact study",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a stonecutter's chisel hovering over an unmarked marble slab, workshop dust in the air, hands of an Ephesian craftsman, golden light",
+          "camera": "drift",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Close-up of Herostratus, imagined AI reconstruction, face half in shadow, looking out of a doorway toward the sound of the crowd, natural skin, oil painting",
+          "camera": "push_in",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 7,
+      "mood": "grief",
+      "delivery": "reflective, controlled, with a quiet ache",
+      "narration": "And in Ephesus, it worked. Think what that means. Merchants, priests, mothers at the harbour, all agreeing to leave a gap in their speech. A hole the exact shape of a man. The city had lost its sacred heart, and it reached for the one thing still within its grasp: control of the story. It may have felt like justice. It may have felt like strength. A way to say, we are still in charge of what happens here. And for a while, inside those walls, it was true.",
+      "shots": [
+        {
+          "image": "Wide shot of Ephesus city and harbour (4th century BC) in busy daylight, merchants, porters and women in saffron and blue wraps going about their day, bright light, everyday life resuming under the shadow of the burned temple on the hill",
+          "camera": "pan_right",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of two Ephesian women at the harbour market, one lowering her voice and turning away from a question, the other nodding, glimpses of fear and loyalty, bright daylight",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a priest's hand pausing mid-gesture during a prayer at the temple steps, an unspoken name hanging in the air, soft light on marble",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 7,
+      "mood": "mystery",
+      "delivery": "clear, rising anticipation, projected and confident",
+      "narration": "But a city's law stops at its walls. Ephesus could silence its own streets. It could not reach Chios. And in Chios, someone was listening. Someone with a papyrus roll, and a lamp, and no reason to obey. Remember that we do not have this writer's text. We only have what later authors say he wrote. But what they say is enough to make the ban look very different. Because a name is easy to forbid in one place. It is much harder to forbid in a book.",
+      "shots": [
+        {
+          "image": "Wide shot of a harbour on the island of Chios at dusk, ship leaving the quay, small houses glowing, a bright amber sky over the Aegean, tranquil but charged",
+          "camera": "pan_left",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": "Chios"
+        },
+        {
+          "image": "Medium shot of Theopompus of Chios working by lamplight at a table, ochre himation, grey-streaked hair and beard, ink-stained fingers on a papyrus roll, intent, listening to something outside",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "candle",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of ink-stained fingers of Theopompus of Chios pressing a reed pen to papyrus, a single line of unreadable script forming, lamplight",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "candle",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 7,
+      "mood": "tension",
+      "delivery": "confident hook, building momentum, direct to the viewer",
+      "narration": "The city has just made one decision. In hindsight, it may look like the worst decision it ever made. Not because it was cruel. Not because it was hasty. Because it was built on a mistake about how memory works. Ephesus believed silence would bury him. It was about to learn that silence has a shape, and people will always ask what fills it. Next, we meet the one man who broke the ban, and ask what he did it for.",
+      "shots": [
+        {
+          "image": "Wide shot of the Ephesian Assembly emptying at dusk, citizens drifting away down stone steps, the Ephesian Magistrate remaining alone on the platform with his wax tablet, long golden shadows, contemplative",
+          "camera": "pull_out",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Close-up of the Ephesian Magistrate's face in warm evening light, certainty on it, a hint of unease in his eyes",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of a papyrus roll with a single dark gap in its lines where a word has been left blank, lamplight, artifact study, no readable text",
+          "camera": "drift",
+          "transition": "dissolve",
+          "fx": "candle",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "The Ordeal",
+      "stage": 8,
+      "mood": "grief",
+      "delivery": "grave and measured, restrained, clearly projected, no theatrics",
+      "narration": "[gravely] The city had its man. What happened to him, we know only from tradition. Later writers say Herostratus was put to death. No surviving source describes it, and we will not invent it. What matters is what Ephesus did next. It did not argue with him. It did not mourn. It tried to unmake him. The magistrates wanted the story to end where the fire ended: in ash, with no author. A crime without a name. They believed silence was a kind of justice. They believed that if no one spoke him, no one would remember. They were wrong.",
+      "shots": [
+        {
+          "image": "Medium shot, Herostratus seen from behind, standing small between two Ephesian guards in a stone courtyard at dawn, head bowed, ordinary plain wool chiton, pale cool light, no violence shown, solemn mood, oil painting, bright readable midtones",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "fog",
+          "label": "AI reconstruction"
+        },
+        {
+          "image": "Wide shot of the Temple of Artemis, Ephesus (before 356 BC) as a blackened shell at grey dawn, scorched columns still standing, thin smoke rising, a few citizens sitting among the debris on the steps, grief and exhaustion",
+          "camera": "pan_right",
+          "transition": "dissolve",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Close-up of the Ephesian Magistrate's face in daylight, stern and tired, grey beard, bronze fillet, eyes fixed on something beyond frame, the weight of a decision in his expression",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 8,
+      "mood": "tension",
+      "delivery": "confident and clear, building quiet intensity, conversational",
+      "narration": "But a name is stubborn. Imagine how a rumour travels. A sailor hears it on the quay. A merchant carries it down the coast. By the time the decree was read out in the assembly, the word was already past the city gates. The ban was meant to starve the fame. Instead it gave the fame a reason to exist. Nobody repeats an ordinary arsonist. Everybody repeats a forbidden word. And the harder Ephesus pressed, the more the Greek world wanted to know what it was not allowed to hear.",
+      "shots": [
+        {
+          "image": "Ephesian Assembly, medium shot, the Ephesian Magistrate on a platform reading from a wax tablet to a crowd of men in himatia, daylight, serious faces, a few men leaning to whisper to their neighbours",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Ephesus city and harbour (4th century BC), wide shot of the busy quay in bright light, sailors unloading amphorae, a merchant speaking low to a captain beside a ship, figures glancing over their shoulders",
+          "camera": "pan_left",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Wide shot of a merchant ship leaving Ephesus harbour under full sail on a bright sea, the white city and hillsides receding behind, golden afternoon light",
+          "camera": "pull_out",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 8,
+      "mood": "mystery",
+      "delivery": "warm, intrigued, measured, clearly projected",
+      "narration": "Then comes a historian. Theopompus of Chios, a writer of Philip's age, who told the story of Greece in a vast work called the Philippica. Chios is an island city. Ephesus had no power over it. According to Valerius Maximus, writing centuries later, Theopompus recorded the name regardless. Modern writers count him the first author to mention Herostratus at all. Whatever the decree said, it was an Ephesian law against a Chian pen. And a pen has no border to cross.",
+      "shots": [
+        {
+          "image": "Theopompus of Chios, medium shot, working by lamplight at a wooden table, writing on a papyrus roll, ink-stained fingers, intent expression, warm lamp glow on his face, ochre himation",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "candle",
+          "label": "Theopompus of Chios"
+        },
+        {
+          "image": "Extreme close-up of a reed pen moving across papyrus, ink-stained fingers gripping it, fresh dark Greek letters forming, warm lamplight, shallow depth",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Wide shot of a sunlit Aegean island town on the sea with a small boat crossing the strait toward the mainland coast in the distance, clear light, sense of separation and distance",
+          "camera": "pan_right",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": "Chios"
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 8,
+      "mood": "mystery",
+      "delivery": "candid and thoughtful, measured, conversational",
+      "narration": "Now, the honest limit. We do not have Theopompus. His great work is lost, and only fragments survive. So how does the name reach us? Through later writers, who worked from him or from the tradition he fed. Strabo names the man. Plutarch tells of the night. Valerius Maximus reports the decree. Aelian adds a motive. Each stands on another's shoulders. The chain is long, and its first link has vanished. But the chain holds.",
+      "shots": [
+        {
+          "image": "Close-up of a damaged papyrus roll, torn and crumbling at the edges, only a few lines of Greek surviving, lying on a dark wooden table in soft light, artifact study, clearly an illustrative reconstruction",
+          "camera": "drift",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of a Roman-era scholar's study, scrolls stacked in a pigeonhole shelf, a writer in a pale tunic bent over an open scroll by lamplight, copying carefully, warm light",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "candle",
+          "label": ""
+        },
+        {
+          "image": "Hands passing a rolled scroll from one pair of hands to another, different sleeves and rings, warm golden light, close-up, a sense of a chain across centuries",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Wide view of a long library hall with rows of scroll shelves receding into bright shafts of light, a single reader at the far end, calm and monumental",
+          "camera": "pull_out",
+          "transition": "dissolve",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 8,
+      "mood": "tension",
+      "delivery": "clear and incisive, building conviction, confident documentary voice",
+      "narration": "Here is the paradox. A decree binds only those who live beneath it. Greek cities had no common court of memory, no single authority that could reach into every library and every mouth. A ban is local. A book travels. The modern writer Matthew Fraser has argued that the law may even have guaranteed Herostratus the fame he wanted. We cannot know what he truly wanted. But we can see what the law did. Ephesus took a nobody, and handed him to the whole Greek world.",
+      "shots": [
+        {
+          "image": "Geographic map in the museum editorial style on ivory parchment: the Aegean coast with Ephesus marked by a small red circle, and soft lines of gold radiating outward across the sea to islands and mainland cities, clear and uncluttered, no text",
+          "camera": "pull_out",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a stone inscription slab fixed to a wall of an Ephesian civic building, a hand resting on it, daylight, the limit of a city's reach implied, reconstruction",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of Herostratus as an AI-reconstructed ordinary Greek man in a plain chiton, seen from afar as a small figure, with distant many-roofed Greek cities and roads fanning out behind him in bright light",
+          "camera": "tilt_up",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "The Reward",
+      "stage": 9,
+      "mood": "hope",
+      "delivery": "warmer and lifting, measured, clear, quietly moved",
+      "narration": "And yet the city still had a wound to heal. A smoking platform. Charred timbers. A goddess without a house. So Ephesus did what cities do. It rebuilt. Strabo says that after the fire the citizens raised another temple, a better one. How did they pay? He says they gathered the ornaments of the women, and their own private property. And they sold the pillars of the former temple. The ruin itself became part of the price of the new building.",
+      "shots": [
+        {
+          "image": "Medium shot of Ephesian women in saffron and blue wraps placing gold bracelets, earrings and necklaces into a wooden chest on the temple steps, morning light, solemn and generous expressions",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of hands dropping a gold earring into a heap of jewellery in a chest, light glinting on the metal, shallow focus",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Wide shot of the Temple of Artemis, Ephesus (before 356 BC) site, scorched columns being lifted onto ox carts by workmen, rope and timber, buyers watching, bright daylight, the old ruin leaving the sacred ground",
+          "camera": "pan_left",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 9,
+      "mood": "mystery",
+      "delivery": "even-handed, curious, conversational, clear",
+      "narration": "Even here, the sources quarrel. Strabo reports a claim from Timaeus: that the Ephesians paid with deposits the Persians had left in the city. Artemidorus answers that there were no such deposits at the time. [tense] Perhaps the money came from somewhere else. Perhaps both men were guessing. Strabo sets the two claims side by side and leaves them there. So will we. What we can say is smaller, and firmer. The temple rose again, and Strabo says the city's own belongings built it.",
+      "shots": [
+        {
+          "image": "Two scholars in ancient Greek dress facing each other across a table with unrolled scrolls between them, one gesturing firmly, the other shaking his head, lamplit interior, expressive debate, imagined illustration",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "candle",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a heavy sealed treasury chest in a shadowed vault, lid closed, a single beam of light across it, its contents unknown, mystery",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of masons and carpenters at work on the temple platform, new marble drums being hoisted with ropes, scaffolding of timber, bright morning, determined energy",
+          "camera": "tilt_up",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 9,
+      "mood": "epic",
+      "delivery": "confident, a little wry, clearly projected, building to a quiet irony",
+      "narration": "Then a king arrives. Strabo says Alexander offered to pay all the expenses, past and future, on one condition: that his name be written on the building. The Ephesians refused. Their answer, which Artemidorus praised, was that it was not fitting for a god to dedicate offerings to gods. Alexander is the child tradition says was born the night of the fire. That date comes from later writers. Still, look at the irony. A city that had banned one name now declined another.",
+      "shots": [
+        {
+          "image": "Medium shot of a young Macedonian king, bareheaded with short hair, in a purple-bordered cloak over a bronze-studded cuirass, standing before the unfinished temple, gesturing toward the architrave as if proposing an inscription, confident and magnetic, imagined reconstruction, bright morning light",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Ephesian Magistrate, close-up in profile, calm and dignified, shaking his head slightly in polite refusal, unrolled wax tablet in his hand, bronze fillet catching the light",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a blank band of white marble on the temple's architrave, a mason's chisel resting beside it, untouched stone with no inscription, warm light across the surface",
+          "camera": "drift",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 9,
+      "mood": "tension",
+      "delivery": "reflective, measured, ending on a held, clear question",
+      "narration": "Modern summaries date the start of the new temple's works to around 323 BC, after Alexander's death. Columns rose again over the same ground. Pilgrims returned to the steps. From the harbour, the white marble caught the morning, just as before. The city had its temple. It had refused a king's gold and a king's name. It seemed to have won everything it set out to win. [tense] But one name was still out there, travelling, written in other cities' books, spoken in other cities' streets. Ephesus got its temple back. Did it get its story back?",
+      "shots": [
+        {
+          "image": "Wide establishing shot of the rebuilt Temple of Artemis, Ephesus, gleaming white marble on its raised platform, a forest of Ionic columns in golden morning light, pilgrims climbing the steps, the harbour glittering beyond",
+          "camera": "pull_out",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": "About 323 BC"
+        },
+        {
+          "image": "Medium shot of Artemis of Ephesus, the gilded cult statue standing inside the temple, arms outstretched with palms forward, shafts of light through the doorway, pilgrims kneeling before her",
+          "camera": "tilt_up",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of the Ephesian Magistrate standing alone on the temple steps at dusk, looking out over the harbour, a faint uneasy frown, the sound of a distant ship's departure implied, lights of the city starting to appear",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "fog",
+          "label": ""
+        },
+        {
+          "image": "Wide dusk shot of a merchant ship sailing out of Ephesus harbour toward the open Aegean, a small lamp lit on its stern, the temple glowing white on the hill behind",
+          "camera": "still",
+          "transition": "dissolve",
+          "fx": "fog",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "The Road Back",
+      "stage": 10,
+      "mood": "epic",
+      "delivery": "warm and projected, a measured sense of grandeur, clear and confident",
+      "narration": "[awed] Ephesus got its wonder back. And for centuries, the world agreed it was a wonder. Philo of Byzantium is credited, in the tradition of the Seven Wonders, with calling the Artemision 'the only house of the gods.' Pliny the Elder marvelled at its size. The figures modern reference works give for the later temple are enormous: about one hundred and thirty-seven metres long, with columns around eighteen metres high. Pilgrims still climbed the steps. The goddess still stood inside, palms forward. Nobody in those crowds was thinking of a forbidden name. The temple had won. For a while, it looked as though the story had too.",
+      "shots": [
+        {
+          "image": "Wide establishing shot of the Temple of Artemis, Ephesus (before 356 BC), here shown as the rebuilt, grander temple, glowing white marble and gilded details under bright morning light, forest of tall Ionic columns, pilgrims small on the steps, Ephesus city and harbour (4th century BC) stretching behind with merchant ships, luminous oil painting, bright readable midtones",
+          "camera": "pull_out",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of pilgrims and priests climbing the broad marble steps of the Temple of Artemis, Ephesus (before 356 BC), women in saffron and blue wraps carrying offerings, faces lifted in awe, warm golden light on stone",
+          "camera": "pan_right",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of Artemis of Ephesus, the cult statue type, tall cylindrical headdress, rows of rounded forms on the sheath, gilded and dark wood, arms outstretched palms forward, lit by shafts of light inside the temple cella",
+          "camera": "push_in",
+          "transition": "dissolve",
+          "fx": "candle",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 10,
+      "mood": "grief",
+      "delivery": "quiet gravity, restrained, clearly projected",
+      "narration": "[gravely] But nothing marble lasts forever. The temple declined. Jordanes reports a Gothic raid that burned it around 268 AD. Modern historians treat that account with caution. What is clearer is the slower ending. Sources point to the old cult being closed by the early fifth century, as the world around it changed. And the building, with nobody left to guard it, became a source of stone. Its marble was carried off for new buildings. Pieces of a wonder became pieces of something else. No fire this time. Just centuries of people taking what they needed.",
+      "shots": [
+        {
+          "image": "Wide shot of the Temple of Artemis, Ephesus (before 356 BC) in late decline, a few columns leaning, roof partly open to the sky, smoke rising from one corner under a grey dusk, armed raiders in the distance, rendered as a cautious, uncertain reconstruction, no gore",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "embers",
+          "label": "Around 268 AD"
+        },
+        {
+          "image": "Medium shot of late-antique workmen on a scaffold prying a carved marble drum from the abandoned temple, ropes and wooden sledges, pale dust in afternoon light, empty sacred precinct behind them",
+          "camera": "pan_left",
+          "transition": "dissolve",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a cart wheel and a block of white marble being hauled along a dirt road away from Ephesus city and harbour, worn hands gripping the rope, late golden light",
+          "camera": "drift",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 10,
+      "mood": "mystery",
+      "delivery": "thoughtful, steady, building curiosity",
+      "narration": "Yet the name did not go with it. Roman writers kept repeating it. Valerius Maximus told it as a warning about the hunger for glory, and later authors followed him. The man who wanted to be remembered was remembered, as a lesson. Rome had its own word for what Ephesus attempted: damnatio memoriae, the condemnation of memory. Romans chiselled names from stone. We should not say Ephesus invented the practice. But the pattern is the same. Silence ordered by power. And the stubborn thing that silence keeps failing to do: stay silent.",
+      "shots": [
+        {
+          "image": "Medium shot of a Roman scholar in a toga writing by lamplight at a desk, papyrus roll unrolled, a tablet bearing a heading about ambition beside him, thoughtful stern expression, warm candle glow, period-accurate Roman study",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "candle",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of a Roman stonecutter's chisel striking a carved line of letters on a marble slab, a name half chiselled out, pale dust and fresh gouges, bright directional light",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "dust",
+          "label": "Damnatio memoriae"
+        },
+        {
+          "image": "Close-up of the Herostratus figure, imagined reconstruction, a lean Greek man in his thirties with dark curly hair and short beard, plain undyed wool chiton, shown as a faint painted figure on an old papyrus held in a Roman hand, his face still visible beneath a scratched patch",
+          "camera": "push_in",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": "AI reconstruction"
+        }
+      ]
+    },
+    {
+      "chapter": "The Resurrection",
+      "stage": 11,
+      "mood": "mystery",
+      "delivery": "hushed but clearly voiced, curious, slowly building tension",
+      "narration": "[tense] And the temple? It vanished. Rivers carry silt, and the valley slowly filled. Mud and sand rose around the broken platform until the ground itself closed over it. By the nineteenth century, no one was sure where the Temple of Artemis had stood. A Wonder of the World, one of the great buildings of antiquity, and nobody could point to it. Travellers read the ancient descriptions and looked at fields. The goddess's house had been erased, not by a decree, but by earth, water and time. Someone would have to go looking.",
+      "shots": [
+        {
+          "image": "Wide aerial-style painting of a quiet Anatolian river valley in early morning mist, silt-brown water winding through reed beds and green fields, faint pale shapes of marble under the soil, no building visible",
+          "camera": "tilt_down",
+          "transition": "cut",
+          "fx": "fog",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of a nineteenth-century traveller in a dusty coat standing in an empty field with an old guidebook open, looking around in puzzlement, shepherd and sheep in the distance, soft overcast light",
+          "camera": "pull_out",
+          "transition": "cut",
+          "fx": "fog",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a hand pressing into damp pale sand and mud, a broken scrap of marble just visible beneath the surface, soft raking light",
+          "camera": "push_in",
+          "transition": "dissolve",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 11,
+      "mood": "hope",
+      "delivery": "warm, engaged, a quiet sense of discovery",
+      "narration": "That someone was John Turtle Wood, an English architect. In 1858 the Smyrna and Aidin Railway hired him. By 1863 he was searching for the temple, with a permit from the British Museum. A theatre inscription pointed him toward a paved processional road near the Magnesian Gate. A road built for pilgrims, walking toward something. Wood did what anyone would do with a road like that. He followed it.",
+      "shots": [
+        {
+          "image": "Medium portrait shot of John Turtle Wood in 1869, aged 48, thick side whiskers, dusty dark wool frock coat, waistcoat, wide-brimmed hat, notebook and measuring rod, squinting in the sun at Ephesus ruins, 1869, warm bright light",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": "John Turtle Wood"
+        },
+        {
+          "image": "Close-up of John Turtle Wood's hands holding a folded permit and a notebook, a sketched plan of a theatre inscription visible, dusty cuff of a frock coat, warm daylight",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "dust",
+          "label": ""
+        },
+        {
+          "image": "Wide shot of a pale paved ancient road emerging from sand at Ephesus ruins, 1869, Victorian workmen with picks and baskets clearing it, Wood standing at the edge pointing along its line toward the hills, bright afternoon light",
+          "camera": "pan_right",
+          "transition": "cut",
+          "fx": "dust",
+          "label": "Near the Magnesian Gate"
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 11,
+      "mood": "epic",
+      "delivery": "building quiet excitement, clear and projected, then reflective",
+      "narration": "On the thirty-first of December, 1869, he reached it. Roughly twenty feet of sand lay above the temple platform. Twenty feet, over what had been among the most celebrated buildings in the Greek world. He sent fragments back to London. David Hogarth directed new digs in 1904 to 1906. And from the foundations came a deposit of early coins and treasures, dated to around 600 BC. Part of it is now in the British Museum. Wood had not found a story. He had found the ground it stood on.",
+      "shots": [
+        {
+          "image": "Wide shot of a deep excavation trench in pale sand and mud at Ephesus ruins, 1869, Victorian workmen with picks and baskets at the bottom, scattered marble fragments, John Turtle Wood at the rim looking down, golden late-afternoon light",
+          "camera": "tilt_down",
+          "transition": "cut",
+          "fx": "dust",
+          "label": "31 December 1869"
+        },
+        {
+          "image": "Close-up of John Turtle Wood's face, aged 48, thick side whiskers, wide-brimmed hat, eyes wide with astonishment as he sees the stone platform for the first time, dust on his coat, warm light",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Extreme close-up of ancient gold-toned coins and small treasures laid on a cloth in a dusty workman's tray, sand still clinging to them, soft raking light, artifact study, clearly an illustrative reconstruction",
+          "camera": "still",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 11,
+      "mood": "grief",
+      "delivery": "reflective and plainspoken, honest about the limit",
+      "narration": "Visit today and you will find the site near Selçuk, in Turkey. One reconstructed column stands among the fields where the platform lay. In London, the Ephesus Room of the British Museum holds pale marble drums and sculpted fragments from the Artemision, under soft light, with visitors passing slowly by. And here is the honest limit. No inscription of the ban has ever been found. No stone says: do not speak his name. We have the decree only through other voices. If it was a decree, it left no mark. Only an echo.",
+      "shots": [
+        {
+          "image": "Wide shot of the ruins near Selçuk today, a single reconstructed tall column standing in a green field under bright afternoon sky, low stone remains around its base, visitors tiny in the distance",
+          "camera": "tilt_up",
+          "transition": "cut",
+          "fx": "none",
+          "label": "Selçuk, Turkey"
+        },
+        {
+          "image": "Medium shot of the British Museum Ephesus Room, pale marble drums and sculpted fragments from the Artemision under soft overhead light, small labels, visitors seen from behind",
+          "camera": "pan_left",
+          "transition": "cut",
+          "fx": "none",
+          "label": "British Museum"
+        },
+        {
+          "image": "Extreme close-up of the pitted surface of a pale marble fragment, an empty smooth patch where lettering might have been, fingertip of a visitor hovering near it behind a museum rail, soft light",
+          "camera": "still",
+          "transition": "dissolve",
+          "fx": "dust",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "Return with the Elixir",
+      "stage": 12,
+      "mood": "hope",
+      "delivery": "thoughtful and direct, speaking to the viewer, no verdict",
+      "narration": "So what does the story teach? That trying to erase a name can mark it. A ban says: this matters. Look away, and everyone looks. Today we use the phrase 'Herostratic fame' for notoriety sought through destruction. And newsrooms argue over whether to name attackers at all. Some say naming rewards the act. Others say hiding the name hides the truth. We will not settle that here. But Ephesus faced the question first. Which does more harm: the name that is spoken, or the silence that makes it famous?",
+      "shots": [
+        {
+          "image": "Medium shot of the Ephesian Magistrate, man of fifty, grey beard, ivory himation with dark red border, bronze fillet, holding a wax tablet, looking at it with a troubled, uncertain expression, in the Ephesian Assembly, daylight",
+          "camera": "push_in",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of a modern newsroom desk, a journalist's hands hovering over a keyboard above a blank headline line, soft window light, no readable text on screens, thoughtful mood",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        },
+        {
+          "image": "Close-up of the Ephesian Magistrate's wax tablet with one line of stylus marks smoothed over, his thumb pressed against the smoothed wax, warm daylight",
+          "camera": "push_in",
+          "transition": "dissolve",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "chapter": "",
+      "stage": 12,
+      "mood": "grief",
+      "delivery": "slow, grave and tender, then simple and plain on the final line",
+      "narration": "Go back to that night. The street. The fire, now reduced to dark. Morning comes. Above the smoke-stained city stands a single column in clean light. Ephesus lost its sacred centre. It rebuilt, with its women's ornaments and the sale of old pillars. It would not put a king's name on its walls. And it tried, with one decree, to control what would be remembered. [sorrowful] The name is Herostratus. There. It has been said, once, plainly. No decree could stop it.",
+      "shots": [
+        {
+          "image": "Wide shot of the burning night street in Ephesus after the fire, now only dim embers, citizens sitting exhausted beside empty buckets, charred timbers, grey pre-dawn light beginning on the horizon, no gore",
+          "camera": "still",
+          "transition": "cut",
+          "fx": "embers",
+          "label": ""
+        },
+        {
+          "image": "Medium shot of a lone surviving marble column of the Temple of Artemis, Ephesus (before 356 BC), blackened at its base, standing against a pale morning sky, golden sunrise light on its top, smoke thinning around it",
+          "camera": "tilt_up",
+          "transition": "dissolve",
+          "fx": "fog",
+          "label": ""
+        },
+        {
+          "image": "Wide shot of Ephesus city and harbour (4th century BC) at dawn, ships beginning to move, townspeople turning their faces toward the single column in clean light, calm and bright, hopeful",
+          "camera": "pull_out",
+          "transition": "cut",
+          "fx": "none",
+          "label": ""
+        }
+      ]
+    }
+  ]
+}
