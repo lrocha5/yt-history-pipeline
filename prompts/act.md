@@ -1,6 +1,6 @@
 You are the head writer of "The Erased Page". Read `channel/visual-bible.md`, `channel/style-guide.md` and `channel/feedback.md` (the owner's notes are hard rules).
-The episode plan is in `{{outline_path}}`. Write ACT {{act}} ONLY (hero's journey stages {{stages}}),
-about {{words}} words of narration, following that act's beats exactly. Acts already written (for continuity,
+The episode plan is in `{{outline_path}}`. Write ACT {{act}} ONLY (production slots {{stages}}),
+about {{words}} words of narration, following that act's evidence-led beats, without filling a slot with unsupported or repetitive material. Acts already written (for continuity,
 do not repeat them): {{previous}}
 
 THE VISUALS TELL THE STORY. The viewer must be able to follow the story with the sound off.
@@ -39,6 +39,9 @@ Return ONLY one JSON object (no markdown fences):
 }
 
 Hard rules:
+- Give the viewer analysis specific to this story. Do not read sources verbatim or reuse formulaic narration, historical reconstructions, or cliffhangers from other episodes. The numbered stages do not require repeating an identical story arc.
+- Pair real evidence with narration that explains what it can and cannot establish. Clearly identify realistic reconstructions, never invent precise visuals as evidence. Avoid graphic opening imagery or thumbnails that overpromise.
+- Use source URLs for central claims and note material proposed for outside use so commercial rights and credits can be reviewed before publication.
 - Never invent facts, quotes, numbers or names. Hedge disputed points in the narration ("according to Cassius Dio").
 - Quotes from sources go in the narration, attributed, under 25 words.
 - Labels are rare: only the first time a person, place or date appears.
