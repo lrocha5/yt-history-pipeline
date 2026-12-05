@@ -88,8 +88,8 @@ jobs:
           from pathlib import Path
           import re
           draft = Path("draft-work/narration.md").read_text()
-          assert re.search(r"(?m)^## Narration\\s*$", draft), "Missing narration heading"
-          notes = re.search(r"(?m)^## Editorial notes\\s*$", draft, re.I)
+          assert re.search(r"(?m)^## Narration\s*$", draft), "Missing narration heading"
+          notes = re.search(r"(?m)^## Editorial notes\s*$", draft, re.I)
           assert notes, "Missing independent-review handoff"
           assert len(draft[:notes.start()].split()) >= 1200, "Narration is incomplete"
           print("Draft and editorial notes received; independent review is still required.")
