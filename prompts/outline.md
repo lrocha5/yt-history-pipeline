@@ -12,28 +12,17 @@ inscriptions, court records, period newspapers) and reputable modern scholarship
 peer-reviewed work, Britannica). Collect 8 to 15 sources with working URLs. Note every concrete detail you can
 use on screen: places, buildings, clothing, objects, weather, ages, family, quotes, numbers.
 
-STEP 2. Plan a {{target_minutes}}-minute documentary (about {{target_words}} words of narration) using the
-HERO'S JOURNEY as the dramatic spine. Pick the protagonist whose arc carries the story (usually the person who was
-erased; for a disaster or mystery it can be a witness, investigator, or the community). Map the real history onto
-the 12 stages honestly. NEVER invent events to fill a stage: if the record is thin, fill the stage with verified
-context (the world, the family, the politics, how we know) and say what is unknown.
-
-  0. Cold open (60 to 90 s): start in the middle of the most dramatic verified moment, then cut away with an open question.
-  1. Ordinary World
-  2. Call to Adventure
-  3. Refusal of the Call (hesitation, doubt, warnings)
-  4. Meeting the Mentor (a teacher, parent, ally, or the advice they ignored)
-  5. Crossing the Threshold
-  6. Tests, Allies, Enemies
-  7. Approach to the Inmost Cave (the noose tightens)
-  8. The Ordeal (the climax: death, defeat, the erasure itself)
-  9. The Reward (what was gained or revealed, even in tragedy)
- 10. The Road Back (consequences, the purge, the cover-up)
- 11. The Resurrection (how the erased person or event came back: archaeology, a surviving text, a scraped portrait)
- 12. Return with the Elixir (what it means today, the lesson, the final image that echoes the cold open)
-
-Retention rules: an open loop or tease every 2 to 3 minutes ("but the strangest part was still to come"),
-a mid-video re-hook around minute 12, and each act ending on a question or a turn.
+STEP 2. Plan for around {{target_minutes}} minutes (approximately {{target_words}} words, never padding). Build this episode around a topic-specific central question and an original evidence-led conclusion.
+Select the structure the record calls for: object-led investigation, parallel accounts, chronological reversal,
+systems explanation, or another organic pattern. Do not force a hero's journey, invent a protagonist's feelings,
+fabricate a quote, pad a chapter, or reuse interchangeable cliffhangers. The existing numeric stage IDs and four
+act objects are production slots only. Give those slots a different editorial function when the evidence calls for
+it. Open with a concrete piece of evidence, contradiction or documented event; reveal information when it changes
+the answer. Distinguish evidence, later accounts, inference and reconstruction. Substance must differ from past
+episodes, not just names, locations and art prompts. Original research or analysis must be visible in the narration;
+do not read or lightly paraphrase another work, stitch clips as a substitute for analysis or make stock slideshows.
+Include reputable source URLs and make it clear which central claims they support. Avoid simulated archival evidence,
+graphic shock, and exploiting sensitive events for clicks.
 
 Return ONLY one JSON object (no markdown fences):
 {
@@ -47,7 +36,7 @@ Return ONLY one JSON object (no markdown fences):
   "thumbnail": {
     "text": "2 to 4 words, ALL CAPS, different from the title, strongest emotional hook",
     "accent": "the one word of text to color red",
-    "image": "image prompt for the thumbnail: extreme close-up of the protagonist's face, strong emotion, dramatic rim light, face partly chiseled away like damaged stone or scratched paint, dark warm background, subject on the right third, empty dark space on the left for text"
+    "image": "One topic-specific visual clue that actually appears in or is supported by the episode. Readable at mobile size. Bold curiosity without graphic shock or pretending a reconstruction is archival. Avoid default chiseled faces unless the evidence calls for one."
   },
   "characters": [
     {"name": "exact name used in shot prompts", "look": "fixed visual description: age, build, hair, beard, skin, clothing with colors, distinctive items. Historically accurate."}
