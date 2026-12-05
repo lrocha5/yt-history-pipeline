@@ -1,7 +1,7 @@
 """Episode pipeline with an approval gate.
 
     python -m pipeline.run --preview 45                       # write full script, render only the first ~45 s
-    python -m pipeline.run --episode-dir episodes/2026-12-04-x  # approved: render the full video and publish
+    python -m pipeline.run --episode-dir episodes/2026-12-04-x  # render the full video for review
     python -m pipeline.run                                    # no gate: full run in one go
     python -m pipeline.run --script-file tests/fixtures/sample_script.json --tts dummy --images placeholder --publish none
 """
@@ -112,7 +112,11 @@ def main() -> None:
         result = publish.publish(out, script, timeline, mode=a.publish, music=credits)
         (out / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False))
         if real_topic:
-            scr.set_topic_status(topic["id"], "done", published=result.get("publish_at", ""), video=result.get("url", ""))
+            status = "uploaded_unverified" if result.get("mode") == "youtube" else "rendered_for_review"
+            extra = {"pending_upload_url": result["url"]} if status == "uploaded_unverified" else {}
+            scr.set_topic_status(topic["id"], status,
+                                 episode_dir=str(out.relative_to(ROOT)) if out.is_relative_to(ROOT) else str(out),
+                                 **extra)
         log("done: " + json.dumps({k: v for k, v in result.items() if k != "description"}))
     except Exception as e:
         if real_topic:
