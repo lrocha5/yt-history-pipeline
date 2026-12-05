@@ -18,12 +18,14 @@ topics:
   video: https://www.youtube.com/watch?v=0VuIa22msIs
 - id: titanic-navy-search
   pillar: mystery
-  working_title: The Navy Had a Secret Condition for the Titanic Search
+  working_title: The Navy Sent Them to a Different Wreck Before Titanic
   angle: >-
     The 1985 team had to image an already-located wreck for the U.S. Navy before searching its Titanic area. The debris field
     helped change how the joint WHOI and IFREMER expedition searched. Distinguish the earlier search phases, give the French team
     its due, and separate the rediscovery from the 1912 sinking. Start with https://www.whoi.edu/press-room/news-release/titanic-40th/.
-  status: todo
+  status: done
+  video: https://www.youtube.com/watch?v=hXMnc3CwRvM
+  published: '2026-12-05'
 - id: herostratus
   pillar: erased
   working_title: The Man Ephesus Banned You From Naming
