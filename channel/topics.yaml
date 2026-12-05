@@ -16,11 +16,19 @@ topics:
     sources: https://www.metmuseum.org/art/collection/search/544448 and https://doi.org/10.15184/aqy.2025.64.'
   status: done
   video: https://www.youtube.com/watch?v=0VuIa22msIs
+- id: titanic-navy-search
+  pillar: mystery
+  working_title: The Navy Had a Secret Condition for the Titanic Search
+  angle: >-
+    The 1985 team had to image an already-located wreck for the U.S. Navy before searching its Titanic area. The debris field
+    helped change how the joint WHOI and IFREMER expedition searched. Distinguish the earlier search phases, give the French team
+    its due, and separate the rediscovery from the 1912 sinking. Start with https://www.whoi.edu/press-room/news-release/titanic-40th/.
+  status: todo
 - id: herostratus
   pillar: erased
   working_title: The Man Ephesus Banned You From Naming
   angle: Herostratus burns the Temple of Artemis in 356 BC for fame; the city makes saying his name a crime.
-  status: awaiting_approval
+  status: needs_research
   episode_dir: episodes/2026-12-05-herostratus
 - id: yezhov-photo
   pillar: erased
