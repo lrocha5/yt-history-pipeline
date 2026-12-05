@@ -1,0 +1,81 @@
+name: Hatshepsut production check
+on:
+  push:
+    branches: [hatshepsut-production-check]
+    paths: ['.github/workflows/hatshepsut-production-check.yml']
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+      TTS_MODEL: ${{ vars.TTS_MODEL || 'elevenlabs/eleven-v4' }}
+      TTS_VOICE: ${{ vars.TTS_VOICE || 'JBFqnCBsd6RMkjVDRZzb' }}
+    steps:
+      - run: |
+          python - <<'PY'
+          import base64, json, os, urllib.request, urllib.error
+          text = "Before the statue stood whole again, its pieces were separated by continents."
+          body = {"text": text, "voice": os.environ["TTS_VOICE"], "outputFormat": "mp3"}
+          request = urllib.request.Request("https://ai-gateway.vercel.sh/v4/ai/speech-model",
+            data=json.dumps(body).encode(), headers={
+              "Authorization": "Bearer " + os.environ["AI_GATEWAY_API_KEY"],
+              "ai-gateway-protocol-version": "0.0.1", "ai-speech-model-specification-version": "4",
+              "ai-model-id": os.environ["TTS_MODEL"], "Content-Type": "application/json"})
+          try:
+              with urllib.request.urlopen(request, timeout=75) as response:
+                  audio = base64.b64decode(json.load(response)["audio"], validate=True)
+          except urllib.error.HTTPError as error:
+              detail = error.read(8192).decode("utf-8", "replace").lower()
+              if any(p in detail for p in ("insufficient credit", "credit balance", "out of credits", "no credits")):
+                  kind = "insufficient credits"
+              elif any(p in detail for p in ("budget", "spend limit")):
+                  kind = "budget or spend limit"
+              else:
+                  kind = "provider did not return a recognized diagnostic"
+              raise SystemExit(f"Gateway voice HTTP {error.code}: {kind}")
+          if len(audio) < 1000:
+              raise SystemExit("Gate returned too little audio")
+          open("voice-check.mp3", "wb").write(audio)
+          print(f"Gateway returned {len(audio)} audio bytes")
+          PY
+      - run: ffprobe -v error -show_entries format=duration,format_name -of default=noprint_wrappers=1 voice-check.mp3
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TARGET_MINUTES: '27'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q PyYAML && npm install -g @anthropic-ai/claude-code
+      - name: Draft and fact-check without rendering
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from pipeline import script
+          t = script.next_topic()
+          assert t["id"] == "hatshepsut-erasure"
+          t = dict(t)
+          t["working_title"] = "Egypt Tried to Erase Its Female Pharaoh. Why Did It Wait Decades?"
+          t["angle"] += " The viewer should feel curiosity first: an immediately visible puzzle, not a biography lecture. Reveal what each real object establishes and what remains disputed. Lead with the recognizable object; build a clear question and payoff in each act. Create a plan for authentic artifact images and clearly identified cinematic reconstructions. No inference from a statue's damage alone that motives or perpetrators are known."
+          out = Path("draft")
+          out.mkdir()
+          script.write_script(t, out)
+          d = script.fact_check(out)
+          print(f'Fact-checked {script.word_count(d)} words in {len(d["segments"])} segments')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hatshepsut-claude-draft
+          path: draft/
+          retention-days: 14
