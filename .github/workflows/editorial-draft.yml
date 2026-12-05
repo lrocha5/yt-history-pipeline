@@ -44,9 +44,10 @@ jobs:
             echo "::error::No reviewed evidence brief exists for this topic."
             exit 1
           fi
-          mkdir -p draft-work
-          if ! timeout 12m claude -p --tools "" --no-session-persistence --output-format text --max-turns 2 > draft-work/narration.md 2>"$RUNNER_TEMP/claude-error.log" <<'BRIEF'
-          Write an original, English-language YouTube history documentary for The Erased Page. Working title:
+          mkdir -p draft-work "$RUNNER_TEMP/standalone-editorial"
+          if ! (cd "$RUNNER_TEMP/standalone-editorial" && timeout 12m claude -p --tools "" --no-session-persistence --output-format text --max-turns 2) > draft-work/narration.md 2>"$RUNNER_TEMP/claude-error.log" <<'BRIEF'
+          This brief contains all your inputs. Do not use or imitate any tools, open files, or mention plans to do so.
+          Write the narration now. Write an original English-language history documentary for The Erased Page. Title:
           The Navy Had a Secret Condition for the Titanic Search.
           This is a narration draft, not an approved fact check. Output Markdown only, not JSON or a code fence.
           Write 1,900 to 2,400 words and start with ## Narration. Use concise chapter headings, natural spoken
@@ -59,7 +60,8 @@ jobs:
           Primary evidence: Woods Hole Oceanographic Institution's 2025 institutional account:
           https://www.whoi.edu/press-room/news-release/titanic-40th/
           WHOI and the French institution IFREMER led the joint effort. The French team used side-scan sonar
-          in overlapping swaths and covered about half the search area without finding the wreck. The crew
+          in overlapping swaths and covered a substantial part of the area without finding it; do not give a percentage.
+          Credit Jean-Louis Michel as co-lead with Robert Ballard; French scientists were aboard both phases. The crew
           aboard research vessel Knorr used Argo, a towed platform whose cameras sent live images to the ship.
           They had been asked to image the Scorpion first, not discover it. As WHOI recounts, its scattered
           debris suggested using a trail of objects as the target instead of a single hull. Explain the
