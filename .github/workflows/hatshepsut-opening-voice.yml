@@ -1,0 +1,70 @@
+name: Hatshepsut opening narration
+on:
+  push:
+    branches: [hatshepsut-production-check]
+    paths: ['.github/workflows/hatshepsut-opening-voice.yml']
+permissions:
+  contents: read
+concurrency:
+  group: hatshepsut-opening-voice
+  cancel-in-progress: false
+jobs:
+  opening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+      TTS_MODEL: ${{ vars.TTS_MODEL || 'elevenlabs/eleven-v4' }}
+      TTS_VOICE: ${{ vars.TTS_VOICE || 'JBFqnCBsd6RMkjVDRZzb' }}
+    steps:
+      - name: Synthesize the actual opening
+        run: |
+          cat > opening.txt <<'NARRATION'
+          This is a statue of Hatshepsut. And for decades, its head and body were on different continents.
+          
+          The head had been taken to Berlin. In 1930, archaeologists in Egypt found the fragments of its body buried near her temple. The two eventually came back together. But the statue leaves us with a harder puzzle than fitting stone back together.
+          
+          Hatshepsut had ruled Egypt as pharaoh. Long after her death, some of her names and images were cut out of temple walls. If someone wanted her forgotten, why wait?
+          
+          And why do some of her shattered statues still have their faces?
+          
+          The walls and the statues leave different clues. Follow them separately, and a familiar story about an angry successor gets a lot harder to tell.
+          NARRATION
+          python - <<'PY'
+          import base64, json, os, pathlib, urllib.request, urllib.error
+          text = pathlib.Path("opening.txt").read_text().strip()
+          assert 150 < len(text) < 900
+          body = {"text": text, "voice": os.environ["TTS_VOICE"], "outputFormat": "mp3",
+                  "providerOptions": {"elevenlabs": {"voiceSettings": {"stability": 0.35, "similarityBoost": 0.8}}}}
+          req = urllib.request.Request("https://ai-gateway.vercel.sh/v4/ai/speech-model",
+             data=json.dumps(body).encode(), headers={
+               "Authorization": "Bearer " + os.environ["AI_GATEWAY_API_KEY"],
+               "ai-gateway-protocol-version": "0.0.1", "ai-speech-model-specification-version": "4",
+               "ai-model-id": os.environ["TTS_MODEL"], "Content-Type": "application/json"})
+          try:
+              with urllib.request.urlopen(req, timeout=120) as response:
+                  audio = base64.b64decode(json.load(response)["audio"], validate=True)
+          except urllib.error.HTTPError as error:
+              detail = error.read(8192).decode("utf-8", "replace").lower()
+              if any(p in detail for p in ("insufficient credit", "credit balance", "out of credits", "no credits")):
+                  kind = "insufficient credits"
+              elif any(p in detail for p in ("budget", "spend limit")):
+                  kind = "budget or spend limit"
+              else:
+                  kind = "unclassified response"
+              raise SystemExit(f"Gateway voice HTTP {error.code}: {kind}")
+          assert len(audio) > 10000
+          pathlib.Path("opening.mp3").write_bytes(audio)
+          print(f"Received {len(audio)} bytes of speech for {len(text)} characters")
+          PY
+      - name: Verify that the audio decodes
+        run: |
+          ffprobe -v error -show_entries format=duration,format_name -of default=noprint_wrappers=1 opening.mp3
+          ffmpeg -v error -i opening.mp3 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hatshepsut-opening-voice
+          path: |
+            opening.mp3
+            opening.txt
+          retention-days: 14
