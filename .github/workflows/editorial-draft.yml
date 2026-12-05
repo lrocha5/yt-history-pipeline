@@ -1,0 +1,98 @@
+name: Editorial draft (no media or publication)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/editorial-draft.yml']
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Editorial topic ID'
+        required: true
+        default: 'titanic-navy-search'
+permissions:
+  contents: read
+concurrency:
+  group: editorial-draft
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install editorial tools only
+        run: |
+          python -m pip install 'PyYAML==6.0.3'
+          npm install -g @anthropic-ai/claude-code
+      - name: Write and fact-check the draft
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          EDITORIAL_TOPIC: ${{ inputs.topic || 'titanic-navy-search' }}
+        run: |
+          test -n "$CLAUDE_CODE_OAUTH_TOKEN"
+          mkdir -p draft-work
+          if ! python - >"$RUNNER_TEMP/editorial.log" 2>&1 <<'PY'
+          import os
+          from pathlib import Path
+          from pipeline import script
+          topic = script.next_topic(os.environ["EDITORIAL_TOPIC"])
+          if topic["status"] != "todo":
+              raise RuntimeError("Editorial topic is not queued")
+          work = Path("draft-work").resolve()
+          script.write_script(topic, work)
+          script.fact_check(work)
+          for name in ("script.json", "outline.json", "factcheck.md"):
+              if not (work / name).stat().st_size:
+                  raise RuntimeError(f"Empty editorial file: {name}")
+          PY
+          then
+            # Log only the final progress checkpoint, not unpublished draft text.
+            grep -E '^(research \+|writing act )[[:alnum:] ()+.-]+$' "$RUNNER_TEMP/editorial.log" | tail -1 || true
+            echo "::error::Editorial drafting or fact-checking did not finish."
+            exit 1
+          fi
+      - name: Encrypt the editorial draft before artifact upload
+        run: |
+          cat > "$RUNNER_TEMP/recipient.crt" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIENTCCAp2gAwIBAgIUEVWtOYZQgsL/v3M1Ph6POAPH4H4wDQYJKoZIhvcNAQEL
+          BQAwKjEoMCYGA1UEAwwfVGhlIEVyYXNlZCBQYWdlIGVkaXRvcmlhbCBkcmFmdDAe
+          Fw0yNjEyMDUyMTQ3MjBaFw0yNzAxMDQyMTQ3MjBaMCoxKDAmBgNVBAMMH1RoZSBF
+          cmFzZWQgUGFnZSBlZGl0b3JpYWwgZHJhZnQwggGiMA0GCSqGSIb3DQEBAQUAA4IB
+          jwAwggGKAoIBgQCmBxd4R5DUarwUIDlvcvlPowp8apUPUgVKkQdxVd7TMSoInVtL
+          MJOQUGAhUaOT6aEvtK3qx7dN8LNXiN8ItcvrmoTJLVN5XF1ZXpOZGV0k9ORW3fMF
+          Z2Y7t8gL7VrWvZyHWk5BCFtCbZB5KzArYqZfLOpvx2b+j77kWPCCJ0TDEmZOfACw
+          msfhLwM3WUlXZng3ixN4kN3DHYQUBC3k+NwERH2GEKoymvqScC2q0z7YlbsqkkHl
+          mGisjOdYaqFiEpxak9oWzhGI+b0590FtvucdY6AmwN21rQKomvyyqE561sAE2SMM
+          a3RjsC/+mgq/j2XpR9vLRPlVfqPS9RLjv5+ckkIXnRVyQZaztb13i05puXyLiM0y
+          9jJovJ2U3tuCQyfDuH3LUhjIoc8IA4Jq92zEaJfIqSu4VvcWe3qK1iLtxITUhSaY
+          5NfMoVN2O+nVgHsnvLpG19audcQUaSfD9HEZ4uFLZKPvYdBVyD0nAEo7fWZzRFm4
+          OUXj6S/ocE5UK90CAwEAAaNTMFEwHQYDVR0OBBYEFG7TjZLRdAEhPm/SbhNTUJD6
+          9xkyMB8GA1UdIwQYMBaAFG7TjZLRdAEhPm/SbhNTUJD69xkyMA8GA1UdEwEB/wQF
+          MAMBAf8wDQYJKoZIhvcNAQELBQADggGBAEbMgNWBcsKiui3iZC/4HyKa0CjjNTGM
+          mydblOwXMcOqaxAQpexslPXWthsUB9gK+n5EylZ4xA9foAaJozYocqgut3j9MrdH
+          bWQfkYIPlbxlFqoCFYsj9E2La9eDbns5AU8YFXTZTuXpzuUUCD/t/a8PXTBxkOn0
+          hHy4M6E6TszsjikUgnYGR4uyF4IprWiKq/LCdS2NJmgeIIDlZJ8L6T1TWphYhPtu
+          nIb1CvNTYT9Ps4TgwMEPAEy78d84fM+qs84bBRY5OyMAWE9M5PBqrNaSbgYKuBKQ
+          hTXScr1/jaVmRLrO/6K5zlAMKMsdjvrq9Nc331SHjuqTaS8OIz1TURqb779MmT4y
+          J2lovxYlOgYUIDwdbb/ZmENWpdaw9ZziiSXnzyRsxBQiuVkkkCNEYFvdN9JRiare
+          o1i1WzgM9/ZJ9HaWFlEtCV08oaYm/kk0KA+PMSKVnCdyc/bv8wpGyPTK1xe1t3aJ
+          XjBluQzHZ012kGIlwrGotq0HGe5LBiSPBw==
+          -----END CERTIFICATE-----
+          CERT
+          tar -C draft-work -czf "$RUNNER_TEMP/draft.tar.gz" script.json outline.json factcheck.md
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER -in "$RUNNER_TEMP/draft.tar.gz" -out editorial-draft.cms "$RUNNER_TEMP/recipient.crt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-editorial-draft
+          path: editorial-draft.cms
+          if-no-files-found: error
+          retention-days: 7
