@@ -8,7 +8,7 @@ on:
       topic:
         description: 'Editorial topic ID'
         required: true
-        default: 'titanic-navy-search'
+        default: 'titanic-full-length'
 permissions:
   contents: read
 concurrency:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   draft:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,47 +34,38 @@ jobs:
       - name: Draft narration from the verified evidence brief
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          EDITORIAL_TOPIC: ${{ inputs.topic || 'titanic-navy-search' }}
+          EDITORIAL_TOPIC: ${{ inputs.topic || 'titanic-full-length' }}
         run: |
           if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
             echo "::error::Claude Code credential was not configured."
             exit 1
           fi
-          if [ "$EDITORIAL_TOPIC" != titanic-navy-search ]; then
+          if [ "$EDITORIAL_TOPIC" != titanic-full-length ]; then
             echo "::error::No reviewed evidence brief exists for this topic."
             exit 1
           fi
           mkdir -p draft-work "$RUNNER_TEMP/standalone-editorial"
-          if ! (cd "$RUNNER_TEMP/standalone-editorial" && timeout 12m claude -p --tools "" --no-session-persistence --output-format text --max-turns 2) > draft-work/narration.md 2>"$RUNNER_TEMP/claude-error.log" <<'BRIEF'
-          This brief contains all your inputs. Do not use or imitate any tools, open files, or mention plans to do so.
-          Write the narration now. Write an original English-language history documentary for The Erased Page. Title:
-          The Navy Had a Secret Condition for the Titanic Search.
-          This is a narration draft, not an approved fact check. Output Markdown only, not JSON or a code fence.
-          Write 1,900 to 2,400 words and start with ## Narration. Use concise chapter headings, natural spoken
-          British English, an immediate hook, and a motivating question. End with ## Editorial notes and list
-          the sources below and any claims that need independent checking. Do not invent dialogue, thoughts,
-          quotations, precise dates other than those supplied, or an exact deadline from the Navy.
-          The central reveal is not the 1912 collision. The 1985 expedition was asked to image a different,
-          already-located wreck first: the USS Scorpion. Reveal that early. Keep the deeper question open:
-          why did the crew have better odds when they stopped looking for the shape of the Titanic?
-          Primary evidence: Woods Hole Oceanographic Institution's 2025 institutional account:
-          https://www.whoi.edu/press-room/news-release/titanic-40th/
-          WHOI and the French institution IFREMER led the joint effort. The French team used side-scan sonar
-          in overlapping swaths and covered a substantial part of the area without finding it; do not give a percentage.
-          Credit Jean-Louis Michel as co-lead with Robert Ballard; French scientists were aboard both phases. The crew
-          aboard research vessel Knorr used Argo, a towed platform whose cameras sent live images to the ship.
-          They had been asked to image the Scorpion first, not discover it. As WHOI recounts, its scattered
-          debris suggested using a trail of objects as the target instead of a single hull. Explain the
-          change in search geometry simply and avoid treating the French phase as wasted. On September 1,
-          1985, the distinctive pattern on a boiler was the first clue confirmed by researchers aboard Knorr.
-          They followed the debris to Titanic. Give the French partnership equal credit; do not name unnamed
-          staff as the first person to see it or invent where anyone was standing. Wreck depth about 3,800 m.
-          Restrained language for both tragedies. No mystery-mongering about why the submarine sank.
-          Compare archival photography with labelled reconstructions. Source suggestions for visual ideas:
-          US Navy photo NH 97230, Scorpion in 1960; Library of Congress, The Titanic (2001704335).
-          No copyrighted discovery footage or clips from films are assumed available. An original diagram
-          tracing a search line across a debris trail is a useful evidence-led scene. No text-only shots.
-          The ending should connect the mechanical clue to the idea that a wreck is not always one object.
+          if ! (cd "$RUNNER_TEMP/standalone-editorial" && timeout 17m claude -p --tools "" --no-session-persistence --output-format text --max-turns 2) > draft-work/narration.md 2>"$RUNNER_TEMP/claude-error.log" <<'BRIEF'
+          This brief contains all inputs. Do not use tools or open files. Return original English narration only in Markdown, followed by a clearly separated Editorial notes section. Start with ## Narration. This is a source-grounded 27–30 minute documentary, not a preview, recap, or slowed adaptation. Target 4,300–4,600 SPOKEN words excluding headings and notes, subject to a timed read; preserve narrative momentum and do not stretch to hit the target. Use a natural British-English narration voice and the section sequence below. Do not quote sources, invent dialogue, put thoughts into minds, assume motives, imply foul play, or present disputed details as settled. Headings are not spoken. Do not insert visual markup among spoken paragraphs. Add independent factual uncertainties and a chapter-to-source breakdown after the narration. Only use verified facts in this brief. Write the actual complete narration now.
+
+          Title working premise: The Navy Sent Them to a Different Wreck Before Titanic. The dramatic engine is not how the collision happened or who did something wrong. The Navy wanted the team to survey another wreck first, one the Navy already knew how to find. The central puzzle is how scientists found the world's most recognisable ship by looking for anything but its silhouette. Reveal the Scorpion assignment early; delay the geometrical solution until the audience understands why it matters. Credit Jean-Louis Michel and Robert Ballard, plus IFREMER and WHOI, as partners throughout.
+
+          1. Cold open (170–185 spoken words): Famous ship versus anonymous fragments on the seabed. Establish a search rather than a sinking retelling; show the Navy wanted images of the already-located submarine USS Scorpion first. Ask why the shape of Titanic was the wrong target. Do not use the phrase 'cover-up' or claim a secret caused the sinking.
+          2. Why finding the site took decades (465–510): 1912 catastrophe and ocean depth, roughly 3,800 m. Distinguish knowing a ship sank in a region from reliably recognising its wreck at the bottom. Discuss the failed 1953 acoustic-profiling attempt at a high level and advances in deep-tow surveys that enabled unsuccessful 1980, 1981 and 1983 searches associated with Jack Grimm and oceanographer William Ryan. NOAA says earlier expeditions came close. The basic problem has three parts worth explaining: uncertain position, narrow observations and validation. Don't provide exact earlier coordinates or supply disputed numerical margins. Explain distance and unknowns through original everyday analogies.
+          3. The French sweep (520–550): The WHOI–IFREMER joint mission also tested new deep-water engineering. Michel aboard Le Suroit goes first in July 1985 with a deep-towed side-looking sonar system called SAR; sound returns can cast apparent 'shadows' that show shapes rather than material or identity. Explain a swath and why overlap matters using an original conceptual example; the real area's valley and tributaries could cause confusing returns. The crew faced rough weather and covered substantial area but did not identify Titanic. Published coverage numbers disagree; use no precise survey percentages or grid spacing. They narrowed the remaining problem, and three IFREMER scientists joined the Knorr phase. Give both groups specific intellectual work rather than a token credit.
+          4. The Navy's different assignment (460–490): The USS Scorpion was a nuclear submarine lost in 1968. Its location was already known; the Navy wanted imagery of the wreckage. Explain the different objectives of documenting a known site and finding an unknown one. Both shipwrecks deserve restraint. No submarine loss speculation, estimated Navy deadlines, 'they hid the truth', secret submarine locations, or implication that the French themselves were merely part of a cover story. WHOI’s institutional account links the scattered field associated with Scorpion to the Titanic strategy; do not invent a single moment of private inspiration.
+          5. How a trail changes the odds (575–620): Original map thought experiment: start with a compact hull between two tracks, then show a long sparse trail extending into a track; explain why the chance can improve without implying a guarantee or that every trail has the same angle. Distinguish debris observed and ship inferred; the fragments can be uninformative individually. Show that widening the kind of thing the team was willing to consider mattered as much as the hardware. Do not claim the wreck drift path or search orientation was known in advance. This is an abstract relationship, not real coordinates, reconstruction of ship motion, or tactical search guidance.
+          6. Argo in the dark (520–550): Explain slow towed operation and the division of labour: active sound can give wide clues, near-seafloor cameras can reveal identity, and Argo's live black-and-white video reached a watch team on Knorr; it could not turn the whole seafloor into one picture. Contrast ANGUS still photography and Argo live video, without asserting ANGUS never took images until after discovery. Compare a blank screen with genuine negative evidence, and a spot changing on a monitor with a recognisable object; do not fabricate actual individuals, logs, or fragments. Three IFREMER scientists were aboard Knorr; avoid making this a one-person expedition.
+          7. The boiler and the proof (480–515): In the late August 31/early September 1 sequence, scattered debris appears before a distinct boiler provides confirming evidence. Its construction/rivet pattern supplies a better match than ambiguous bits; do not assert a unique exact rivet count or identify the first individual to see it. Then came the following of the debris to the wreck. Distinguish inference, identification and charting. More imagery was gathered during the voyage. The Knorr return drew considerable interest; some aboard held a brief memorial. No invented dialogue, cheers, pause timings, or footage reconstruction passed off as archival.
+          8. They went back (new material, 560–590): Explain why September 1985 established identification, not a full site survey. The 1986 WHOI mission returned on Atlantis II with the occupied Alvin and smaller tethered Jason Jr, which could photograph areas more closely than the survey platform; explain nested scale without invented dive drama. NOAA says later researchers combined 1985 and 1986 observations in a preliminary map spanning bow, stern and dispersed features. This is the discovery thesis turned into a new problem: an archaeological map preserves relationships (where an object was), not just a catalogue of spectacular things.
+          9. What a site can keep telling us (new material, 550–590): NOAA revisited in 2003 and 2004 to create a baseline, record environmental change and document effects of human activity. A large-scale multibeam terrain model put the wreck in context of Titanic Canyon. Explain why repeated views versus single closeups can show change, and why an archaeology baseline asks a different question from the original search. End on a specific inversion: in 1985 the pieces pointed to the ship; in science afterwards the ship pointed back to its setting. Treat it as a place of loss, not a treasure reveal. Avoid legal, deterioration-rate or precise visitation claims unless in the evidence.
+
+          Sources are facts, not visual licences:
+          - Woods Hole Oceanographic Institution, 40-year institutional account (Scorpion sequence, early confirming boiler, platform roles, 1986): https://www.whoi.edu/press-room/news-release/titanic-40th/
+          - WHOI, 1985 discovery (French scope/weather, Michel, Argo, French scientists on Knorr, confirmation and return): https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/1985-discovery-of-rms-titanic/
+          - NOAA Office of National Marine Sanctuaries, previous missions (1953, Grimm/Ryan, SAR, initial debris before confirmation, 1986 follow-up, subsequent mapping): https://sanctuaries.noaa.gov/maritime/titanic/past_expeditions.html
+
+          Further constraints: unequivocally identify visual reconstructions as such; use no made-up 1985 footage, no Hollywood footage, no maps ad-libbed as real expedition tracks. This is not promotional copy and does not require adopting sponsor claims. Do not saturate narration with source names but specify consequential attributions naturally. Preserve flow by varying the rhythm; intersperse wider perspective with small concrete contrasts. Run through a single story rather than making nine interchangeable essays.
           BRIEF
           then
             if grep -Eiq '401|unauthenticated|invalid.*token|not logged in' "$RUNNER_TEMP/claude-error.log"; then
