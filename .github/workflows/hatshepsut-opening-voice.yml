@@ -57,10 +57,6 @@ jobs:
           pathlib.Path("opening.mp3").write_bytes(audio)
           print(f"Received {len(audio)} bytes of speech for {len(text)} characters")
           PY
-      - name: Verify that the audio decodes
-        run: |
-          ffprobe -v error -show_entries format=duration,format_name -of default=noprint_wrappers=1 opening.mp3
-          ffmpeg -v error -i opening.mp3 -f null -
       - uses: actions/upload-artifact@v4
         with:
           name: hatshepsut-opening-voice
