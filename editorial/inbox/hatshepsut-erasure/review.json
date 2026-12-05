@@ -1,0 +1,137 @@
+{
+  "draft_sha256": "d8295667b946ca1ff18e9a686bc37c309a429d0133a9daa462e594a42d4d62fe",
+  "notes": [
+    {
+      "segment": 0,
+      "priority": "must",
+      "request": "Make the physical contradiction immediate: this statue's head and body were on different continents. Avoid the unverified absolute 'entirely unharmed'; a face recognizable despite breakage is enough.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/544448"
+      ]
+    },
+    {
+      "segment": 1,
+      "priority": "must",
+      "request": "State the Met record plainly: the head had been found and taken to Berlin, and this object's body fragments were found near her temple in 1930. Winlock organized the exchange; do not assign an exact reunification date. Focus on what these pieces make us ask.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/544448"
+      ]
+    },
+    {
+      "segment": 2,
+      "priority": "should",
+      "request": "Cut the channel boilerplate and turn quickly toward the central tension: intentional erasure on temple walls and varied breakage on statues are separate lines of evidence.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/544448",
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    },
+    {
+      "segment": 14,
+      "priority": "must",
+      "request": "Introduce Punt as one of her reign's best documented expeditions, not her first act or proof of an exclusively peaceful reign.",
+      "sources": [
+        "https://www.metmuseum.org/perspectives/hatshepsut-female-pharaoh-egypt"
+      ]
+    },
+    {
+      "segment": 19,
+      "priority": "must",
+      "request": "Say erasure began late in the sole reign of Thutmose III and seems to have continued under Amenhotep II, with attribution. Remove ambiguous chronology about Year 20 and any unnecessary quotation.",
+      "sources": [
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    },
+    {
+      "segment": 22,
+      "priority": "should",
+      "request": "Make Winlock's historical interpretation vivid but don't imply bad faith or that the excavation was biased before it started. Avoid a promised reveal that never arrives.",
+      "sources": [
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    },
+    {
+      "segment": 23,
+      "priority": "must",
+      "request": "Remove the absolute claim that every neighboring name survived; explain selective damage by citing patterns without inventing the exact worker or staging.",
+      "sources": [
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    },
+    {
+      "segment": 24,
+      "priority": "must",
+      "request": "Avoid claims about electrum, exact sight lines, the reason the wall was built, or dates when obelisks fell unless necessary and sourced. Acknowledge containment or concealment as an interpretation, then move on.",
+      "sources": [
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    },
+    {
+      "segment": 30,
+      "priority": "must",
+      "request": "Have the narrator return to the real museum object, not the painting, for the claim about its face; the visualization should follow the narrated distinction. Keep the exchange separate from what caused the damage.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/544448",
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    },
+    {
+      "segment": 32,
+      "priority": "must",
+      "request": "Do not claim that the first thing to vanish was a written line: no chronology establishes that. Use later king-list omission as a distinct piece of evidence, not proof of a named author or motive.",
+      "sources": [
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    },
+    {
+      "segment": 34,
+      "priority": "must",
+      "request": "Answer the why-wait question as far as the evidence goes: a delayed campaign weakens immediate-personal-revenge framing; succession is a proposed explanation, not established. Drop the 'Year 20' detour and names of individual scholars unless necessary.",
+      "sources": [
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    },
+    {
+      "segment": 35,
+      "priority": "must",
+      "request": "Do not lump the political erasure of walls and ritual treatment of statues into competing explanations for the very same act. Clearly separate political motive possibilities from Wong's interpretation of factors affecting artifact breaks.",
+      "sources": [
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    },
+    {
+      "segment": 36,
+      "priority": "must",
+      "request": "Say nineteenth century or about eighty years before the Met's 1930 find, not an exact 1845 date. Avoid imagined moments in a precise museum room.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/544448"
+      ]
+    },
+    {
+      "segment": 37,
+      "priority": "must",
+      "request": "Do not conflate Wong's pit excavation seasons and the museum's object-specific 1930 record, nor invent clothing, jobs, depths, or the precise sorting scene. General chronology should be attributed.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/544448",
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    },
+    {
+      "segment": 38,
+      "priority": "must",
+      "request": "Remove the unsupported claim of conflicting dates or a literal scene of museum staff testing the join. Met credits Winlock's exchange. Draw attention to the assembled artifact we can actually see.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/544448"
+      ]
+    },
+    {
+      "segment": 41,
+      "priority": "must",
+      "request": "The museum artifact is original fragments reassembled, not a modern invented likeness. End with a clear payoff rather than two vague rhetorical questions: names were deliberately targeted long after her death; statue breaks have multiple possible histories. Use the intact expression to make that distinction stick.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/544448",
+        "https://www.cambridge.org/core/journals/antiquity/article/afterlife-of-hatshepsuts-statuary/F22D001E29438008136B6DA04F57C627"
+      ]
+    }
+  ]
+}
