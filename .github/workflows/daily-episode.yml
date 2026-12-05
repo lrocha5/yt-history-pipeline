@@ -1,8 +1,7 @@
 name: Daily episode
 
 on:
-  schedule:
-    - cron: "17 9 * * *" # 06:17 Sao Paulo
+  # Scheduled editorial work is handled separately. This is a manual preview tool.
   workflow_dispatch:
     inputs:
       topic:
@@ -25,8 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'none' }}
-  REQUIRE_APPROVAL: ${{ vars.REQUIRE_APPROVAL || 'true' }}
+  PUBLISH_MODE: 'none'
   PREVIEW_SECONDS: ${{ vars.PREVIEW_SECONDS || '45' }}
   CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
   AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
@@ -65,7 +63,7 @@ jobs:
           test -n "$CLAUDE_CODE_OAUTH_TOKEN" || { echo "::error::Missing secret CLAUDE_CODE_OAUTH_TOKEN (run 'claude setup-token')"; exit 1; }
           test -n "$AI_GATEWAY_API_KEY" || { echo "::error::Missing secret AI_GATEWAY_API_KEY"; exit 1; }
 
-      - name: Make the episode (preview for approval, or full)
+      - name: Render a preview only
         id: make
         if: ${{ !inputs.smoke }}
         env:
@@ -73,19 +71,18 @@ jobs:
           EPISODE_DIR: ${{ inputs.episode_dir }}
         run: |
           if [ -n "$EPISODE_DIR" ]; then
-            python -m pipeline.run --episode-dir "$EPISODE_DIR" --preview "$PREVIEW_SECONDS" && echo "mode=preview" >> "$GITHUB_OUTPUT"
+            python -m pipeline.run --episode-dir "$EPISODE_DIR" --preview "$PREVIEW_SECONDS" --publish none
+            echo "mode=preview" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           if grep -q "status: awaiting_approval" channel/topics.yaml; then
             echo "::notice::An episode preview is still waiting for approval; not starting a new one."
             echo "mode=skip" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          T=""; [ -n "$TOPIC" ] && T="--topic $TOPIC"
-          if [ "$REQUIRE_APPROVAL" = "true" ]; then
-            python -m pipeline.run --preview "$PREVIEW_SECONDS" $T && echo "mode=preview" >> "$GITHUB_OUTPUT"
-          else
-            python -m pipeline.run $T && echo "mode=full" >> "$GITHUB_OUTPUT"
-          fi
+          args=()
+          if [ -n "$TOPIC" ]; then args+=(--topic "$TOPIC"); fi
+          python -m pipeline.run --preview "$PREVIEW_SECONDS" --publish none "${args[@]}"
+          echo "mode=preview" >> "$GITHUB_OUTPUT"
 
       - name: Save backlog and episode metadata
         if: ${{ always() && !inputs.smoke && steps.make.outputs.mode != 'skip' }}
