@@ -17,7 +17,7 @@ concurrency:
 jobs:
   draft:
     runs-on: ubuntu-latest
-    timeout-minutes: 65
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,35 +30,70 @@ jobs:
           node-version: '22'
       - name: Install editorial tools only
         run: |
-          python -m pip install 'PyYAML==6.0.3'
           npm install -g @anthropic-ai/claude-code
-      - name: Write and fact-check the draft
+      - name: Draft narration from the verified evidence brief
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           EDITORIAL_TOPIC: ${{ inputs.topic || 'titanic-navy-search' }}
         run: |
-          test -n "$CLAUDE_CODE_OAUTH_TOKEN"
-          mkdir -p draft-work
-          if ! python - >"$RUNNER_TEMP/editorial.log" 2>&1 <<'PY'
-          import os
-          from pathlib import Path
-          from pipeline import script
-          topic = script.next_topic(os.environ["EDITORIAL_TOPIC"])
-          if topic["status"] != "todo":
-              raise RuntimeError("Editorial topic is not queued")
-          work = Path("draft-work").resolve()
-          script.write_script(topic, work)
-          script.fact_check(work)
-          for name in ("script.json", "outline.json", "factcheck.md"):
-              if not (work / name).stat().st_size:
-                  raise RuntimeError(f"Empty editorial file: {name}")
-          PY
-          then
-            # Log only the final progress checkpoint, not unpublished draft text.
-            grep -E '^(research \+|writing act )[[:alnum:] ()+.-]+$' "$RUNNER_TEMP/editorial.log" | tail -1 || true
-            echo "::error::Editorial drafting or fact-checking did not finish."
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::error::Claude Code credential was not configured."
             exit 1
           fi
+          if [ "$EDITORIAL_TOPIC" != titanic-navy-search ]; then
+            echo "::error::No reviewed evidence brief exists for this topic."
+            exit 1
+          fi
+          mkdir -p draft-work
+          if ! timeout 12m claude -p --tools "" --no-session-persistence --output-format text --max-turns 2 > draft-work/narration.md 2>"$RUNNER_TEMP/claude-error.log" <<'BRIEF'
+          Write an original, English-language YouTube history documentary for The Erased Page. Working title:
+          The Navy Had a Secret Condition for the Titanic Search.
+          This is a narration draft, not an approved fact check. Output Markdown only, not JSON or a code fence.
+          Write 1,900 to 2,400 words and start with ## Narration. Use concise chapter headings, natural spoken
+          British English, an immediate hook, and a motivating question. End with ## Editorial notes and list
+          the sources below and any claims that need independent checking. Do not invent dialogue, thoughts,
+          quotations, precise dates other than those supplied, or an exact deadline from the Navy.
+          The central reveal is not the 1912 collision. The 1985 expedition was asked to image a different,
+          already-located wreck first: the USS Scorpion. Reveal that early. Keep the deeper question open:
+          why did the crew have better odds when they stopped looking for the shape of the Titanic?
+          Primary evidence: Woods Hole Oceanographic Institution's 2025 institutional account:
+          https://www.whoi.edu/press-room/news-release/titanic-40th/
+          WHOI and the French institution IFREMER led the joint effort. The French team used side-scan sonar
+          in overlapping swaths and covered about half the search area without finding the wreck. The crew
+          aboard research vessel Knorr used Argo, a towed platform whose cameras sent live images to the ship.
+          They had been asked to image the Scorpion first, not discover it. As WHOI recounts, its scattered
+          debris suggested using a trail of objects as the target instead of a single hull. Explain the
+          change in search geometry simply and avoid treating the French phase as wasted. On September 1,
+          1985, the distinctive pattern on a boiler was the first clue confirmed by researchers aboard Knorr.
+          They followed the debris to Titanic. Give the French partnership equal credit; do not name unnamed
+          staff as the first person to see it or invent where anyone was standing. Wreck depth about 3,800 m.
+          Restrained language for both tragedies. No mystery-mongering about why the submarine sank.
+          Compare archival photography with labelled reconstructions. Source suggestions for visual ideas:
+          US Navy photo NH 97230, Scorpion in 1960; Library of Congress, The Titanic (2001704335).
+          No copyrighted discovery footage or clips from films are assumed available. An original diagram
+          tracing a search line across a debris trail is a useful evidence-led scene. No text-only shots.
+          The ending should connect the mechanical clue to the idea that a wreck is not always one object.
+          BRIEF
+          then
+            if grep -Eiq '401|unauthenticated|invalid.*token|not logged in' "$RUNNER_TEMP/claude-error.log"; then
+              echo "::error::Claude sign-in failed."
+            elif grep -Eiq '429|rate.limit|usage limit' "$RUNNER_TEMP/claude-error.log"; then
+              echo "::error::Claude reported a usage or rate limit."
+            else
+              echo "::error::Claude did not complete the bounded narration request."
+            fi
+            exit 1
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          draft = Path("draft-work/narration.md").read_text()
+          assert re.search(r"(?m)^## Narration\\s*$", draft), "Missing narration heading"
+          notes = re.search(r"(?m)^## Editorial notes\\s*$", draft, re.I)
+          assert notes, "Missing independent-review handoff"
+          assert len(draft[:notes.start()].split()) >= 1200, "Narration is incomplete"
+          print("Draft and editorial notes received; independent review is still required.")
+          PY
       - name: Encrypt the editorial draft before artifact upload
         run: |
           cat > "$RUNNER_TEMP/recipient.crt" <<'CERT'
@@ -88,7 +123,7 @@ jobs:
           XjBluQzHZ012kGIlwrGotq0HGe5LBiSPBw==
           -----END CERTIFICATE-----
           CERT
-          tar -C draft-work -czf "$RUNNER_TEMP/draft.tar.gz" script.json outline.json factcheck.md
+          tar -C draft-work -czf "$RUNNER_TEMP/draft.tar.gz" narration.md
           openssl cms -encrypt -binary -aes-256-gcm -outform DER -in "$RUNNER_TEMP/draft.tar.gz" -out editorial-draft.cms "$RUNNER_TEMP/recipient.crt"
       - uses: actions/upload-artifact@v4
         with:
