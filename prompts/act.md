@@ -39,6 +39,7 @@ Return ONLY one JSON object (no markdown fences):
 }
 
 Hard rules:
+- Plan a new source visual for every shot in the episode, not just a new angle in the edit. Never reuse a generated frame, archival photo, or illustration as filler. A crop, pan, zoom, flip, filter or label on the same source does not make it a new shot. When revisiting a subject, show different evidence or a genuinely different composition. Distinct shots that belong to one continuous animation may use the same scene within that shot. Fewer strong shots beat repeating filler; flag shortages before rendering.
 - Give the viewer analysis specific to this story. Do not read sources verbatim or reuse formulaic narration, historical reconstructions, or cliffhangers from other episodes. The numbered stages do not require repeating an identical story arc.
 - Pair real evidence with narration that explains what it can and cannot establish. Clearly identify realistic reconstructions, never invent precise visuals as evidence. Avoid graphic opening imagery or thumbnails that overpromise.
 - Use source URLs for central claims and note material proposed for outside use so commercial rights and credits can be reviewed before publication.
