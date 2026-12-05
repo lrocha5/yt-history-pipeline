@@ -9,9 +9,10 @@ topics:
     video: https://www.youtube.com/watch?v=fx9pf_rsli8
   - id: hatshepsut-erasure
     pillar: erased
-    working_title: "Why Egypt Chiseled Away Its Greatest Female Pharaoh"
+    working_title: "Egypt Tried to Erase Its Female Pharaoh. Why Did It Wait Decades?"
     angle: "Open with the Met's granite statue: its head was taken to Berlin; its body fragments were uncovered at Deir el-Bahri in 1930; the pieces were reunited. Then ask why Hatshepsut's names and images were erased long after her death. Distinguish intentional erasure on temple walls from the more varied condition of freestanding statues. Discuss Jun Yi Wong's 2025 deactivation and reuse interpretation as a hypothesis, not a definitive verdict or proof of Thutmose III's motive. Starting sources: https://www.metmuseum.org/art/collection/search/544448 and https://doi.org/10.15184/aqy.2025.64."
-    status: todo
+    # An illustrated preview already exists outside the default job. Wait for its release decision.
+    status: awaiting_approval
   - id: herostratus
     pillar: erased
     working_title: "The Man Ephesus Banned You From Naming"
