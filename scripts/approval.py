@@ -56,7 +56,7 @@ def open_issue() -> None:
 
 ---
 {"**Responda com um comentário:**" if not smoke else ""}
-{"- `/approve` → renderiza o vídeo completo e publica" if not smoke else ""}
+{"- `/approve` → renderiza o vídeo completo para revisão, sem publicar" if not smoke else ""}
 {"- `/reject o que mudar` → seu comentário vira regra para os próximos roteiros e uma nova prévia é gerada" if not smoke else ""}
 {"- `/rerender` → refaz só a prévia com o mesmo roteiro (útil depois de ajustes visuais)" if not smoke else ""}
 
@@ -81,6 +81,11 @@ def decide() -> None:
     sys.path.insert(0, str(ROOT))
     from pipeline import script as scr
     script = json.loads((ROOT / ep / "script.json").read_text())
+    topic = next((t for t in scr.load_topics()["topics"] if t["id"] == script["id"]), {})
+    if topic.get("status") != "awaiting_approval" or topic.get("episode_dir") != ep:
+        print("Ignoring stale feedback: this episode is not awaiting preview review.")
+        output(action="skip")
+        return
     if comment.startswith("/rerender"):
         gh("workflow", "run", "daily-episode.yml", "-f", f"episode_dir={ep}")
         gh("issue", "comment", num, "--body", "Refazendo a prévia com o mesmo roteiro. Uma nova issue chega quando ficar pronta.")
