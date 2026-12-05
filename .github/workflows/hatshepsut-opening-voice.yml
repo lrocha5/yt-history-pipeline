@@ -1,4 +1,4 @@
-name: Hatshepsut opening narration
+name: Hatshepsut full narration
 on:
   push:
     branches: [hatshepsut-production-check]
@@ -6,61 +6,221 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: hatshepsut-opening-voice
+  group: hatshepsut-full-voice
   cancel-in-progress: false
 jobs:
-  opening:
+  narration:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     env:
       AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
       TTS_MODEL: ${{ vars.TTS_MODEL || 'elevenlabs/eleven-v4' }}
       TTS_VOICE: ${{ vars.TTS_VOICE || 'JBFqnCBsd6RMkjVDRZzb' }}
     steps:
-      - name: Synthesize the actual opening
+      - name: Synthesize full narration, retaining completed chapters
         run: |
-          cat > opening.txt <<'NARRATION'
-          This is a statue of Hatshepsut. And for decades, its head and body were on different continents.
-          
-          The head had been taken to Berlin. In 1930, archaeologists in Egypt found the fragments of its body buried near her temple. The two eventually came back together. But the statue leaves us with a harder puzzle than fitting stone back together.
-          
-          Hatshepsut had ruled Egypt as pharaoh. Long after her death, some of her names and images were cut out of temple walls. If someone wanted her forgotten, why wait?
-          
-          And why do some of her shattered statues still have their faces?
-          
-          The walls and the statues leave different clues. Follow them separately, and a familiar story about an angry successor gets a lot harder to tell.
-          NARRATION
+          cat > narration.json <<'NARRATION_JSON'
+          [
+            {
+              "id": 3,
+              "narration": "The trail leads from the walls of her temple to a pit full of royal stone. But to understand why those two places tell different stories, we first have to see what Hatshepsut built while she was alive."
+            },
+            {
+              "id": 4,
+              "narration": "Egypt, around fifteen hundred BC. The Eighteenth Dynasty. The Nile rises every summer, floods the fields, and leaves black silt behind. When the water falls, farmers return to the fresh black soil, and Egypt eats. The whole country lives by that rhythm. At Thebes, on the river's east bank, stands the great temple of Karnak, home of the god Amun. Sandstone pylons. Columns like a forest. Obelisks tipped with electrum. This is the world Hatshepsut is born into. A world where gods and kings are one story, and the king stands between them."
+            },
+            {
+              "id": 5,
+              "narration": "Her father is Thutmose the First, a king remembered as a conqueror. When she grows up, she marries her half-brother, Thutmose the Second. Marriages like this were not unusual in the royal house. So Hatshepsut becomes queen. Her title is Great Royal Wife. Picture her in white linen, a broad gold collar at her throat, the vulture and cobra crown above her brow. A hand on the carved arm of a chair, still and steady. A queen born to power, and dressed for it. Nothing here is unusual. Nothing yet."
+            },
+            {
+              "id": 6,
+              "narration": "On the river, barges carry grain, stone and priests between the temples of Thebes. Life looks settled. But before we go on, a warning about our sources. What survives from this age is mostly monuments. Temple walls. Tomb inscriptions. Statues. Monuments are not diaries. They were made to be seen, and they say what their makers wanted said. So when we read about Hatshepsut, we are often reading her own side of the story, or the side of those who came after. Keep that in mind. It matters later."
+            },
+            {
+              "id": 7,
+              "narration": "Then, around 1479 BC, Thutmose the Second dies. The heir is a boy. Thutmose the Third, the son of a lesser wife named Isis. A child cannot rule. Egypt now has a king who cannot yet be a king. So someone must rule for him. Hatshepsut steps forward as regent. At first, the regency was entirely conventional. A widowed queen guarding a young king's throne. Nothing about it breaks the rules. Remember that. Because it does not last."
+            },
+            {
+              "id": 8,
+              "narration": "Then the record changes. By around Year seven of the shared reign, Hatshepsut is acknowledged as pharaoh. The evidence is modest. Labels on jars, found in the tomb of her official, Senenmut, that treat her as king. Why did she do it? We do not know. No source we have states her motives. Any account of her feelings is a guess. We can only say what the record shows. A regent became a king."
+            },
+            {
+              "id": 9,
+              "narration": "Did she hesitate? We cannot say. There is no private diary, no letter, nothing that records her doubts. What we can see is how she handled the risk. First, the regency, before any crown. Second, the child king, kept in his place and never discarded. Thutmose the Third remains part of the reign. And third, a story. The temple texts say the god Amun himself was her father, and that Thutmose the First had chosen her to follow him. These words were written by her supporters."
+            },
+            {
+              "id": 10,
+              "narration": "Listen to what that story is asking Egypt to believe. These are claims made to persuade. They show what her side wanted Egypt to believe. They do not show what happened in any private room. Royal propaganda is not a lie by default. But it is never neutral. So weigh it. A divine father. A chosen heir. Painted in stone, in the finest colours the temple painters had. It is an argument, not a record."
+            },
+            {
+              "id": 11,
+              "narration": "Then comes the step that cannot be taken back. She takes the king's titles. In some statues she is shown as a woman, in a fitted linen dress. In others, as a king, with the striped headcloth and the ceremonial beard. Every detail built to say one word. Pharaoh. So here is the question. If she was made into a king this carefully, who later tried to unmake her? And how do we know it wasn't someone else? Because the walls and the statues may not tell the same story."
+            },
+            {
+              "id": 12,
+              "narration": "A king is not born. A king is assembled. Titles. Rituals. A divine father, and a precedent to stand on. Hatshepsut needed all of it, and she knew exactly where to look. She looked to her father. Thutmose the First, remembered as a conquering king, a model Hatshepsut could invoke. In the texts of her reign, his name returns again and again. According to those texts, he chose her. We have met that claim before, and we named it: royal propaganda, written by her supporters. But propaganda tells us what she wanted Egypt to believe."
+            },
+            {
+              "id": 13,
+              "narration": "Then there is Senenmut. A man of the court, and an overseer of royal works and tutor to the princess Neferure. He rose high in her service. That much is solid. What is not solid is the story you may have heard, that he was her lover. There is no evidence for it. None. It is a romance laid over the record by later tellers, and we leave it where it belongs. What the sources do give us is a man who stood close to the work of building a reign. An official with a palette, a plan, and a pharaoh's trust."
+            },
+            {
+              "id": 14,
+              "narration": "Picture the machinery. A royal titulary, each name a claim. A crown. A false beard, worn in the old way, for a woman who would be shown as a king. Priests to speak the rituals. And an architect to make the stone say what the words could not. We cannot sit in the room where it was decided. No diary survives to tell us who suggested what. So we keep to what the sources state, and no further. By the time the monuments rose, the plan was complete: a woman, made king, in granite, gold and painted limestone."
+            },
+            {
+              "id": 15,
+              "narration": "One of the clearest pictures of her reign comes from a voyage to Punt. On the walls of her temple, Hatshepsut had ships, cargo and trees carved into the stone. The expedition brought back valuable goods, including incense and trees associated with it. The carvings weren't just a record of what came home. They made a claim about the king who sent the ships: under her rule, wealth and offerings flowed back to Egypt."
+            },
+            {
+              "id": 16,
+              "narration": "Be careful here. Some modern accounts call her reign a golden age of peace, a pharaoh who preferred trade to war. That is too neat. What we can say with confidence is this: she built. Across Thebes, new work rose in stone, and above all at Deir el-Bahri, where terraces climbed a pale cliff toward the sky. A mortuary temple, freshly painted, bright in the desert light. It was the most visible thing a king could make. And it was meant to be seen."
+            },
+            {
+              "id": 17,
+              "narration": "This temple was a machine for being seen. Walk its terraces and her image walks with you. Osiride figures stand against the pillars, the king in the pose of the god Osiris. Sphinxes line the way. The numbers come from Jun Yi Wong, in a 2025 study. About forty Osiride statues recovered. Up to one hundred and twenty sphinxes represented. And the original number, he suggests, likely ran into the hundreds. Hundreds of images of one king, in one place, in stone. Whatever else she was, Hatshepsut was not hiding."
+            },
+            {
+              "id": 18,
+              "narration": "At Karnak, the message rose higher. Obelisks, their tips said to be gilded, and her names inside cartouches, the oval frames that mark a king. She had allies. Officials such as Senenmut stood in her service. But enemies? Here the record falls silent. No source names a rival faction. No source names a plot. We do not know who opposed her in life, or whether anyone did. So when you hear of a hostile court, waiting in the wings, remember: that is a story told afterwards. It is not a fact the stone gives us."
+            },
+            {
+              "id": 19,
+              "narration": "Now, picture the story you have probably heard. Hatshepsut dies. Her nephew, Thutmose the Third, has waited years in her shadow. And in a fury, he smashes everything she ever made. It is a vivid picture. It is also not what the evidence will support. The damage is real, but it's not evidence of an immediate outburst. So let us separate the two kinds of damage. The walls. And the statues. Because they may not tell the same story at all."
+            },
+            {
+              "id": 20,
+              "narration": "Look first at the walls. Names and figures were cut out in a deliberate pattern. And the timing is the unsettling part. The work appears to have begun late in Thutmose the Third's sole reign, long after Hatshepsut died, and may have carried over into the reign of his son. No surviving order explains the delay. If it was all personal revenge, what made it worth doing only after so many years?"
+            },
+            {
+              "id": 21,
+              "narration": "Thutmose the Third ruled alone for a long time. About 1458 to 1425 BC, according to Wong. A campaigning king, and a powerful one. And at Deir el-Bahri, beside hers, he built his own temple, with a causeway laid across the older ground. Here the problem stops being her story. It becomes the scholars' problem. Because that causeway runs right over a rubble-filled pit, the Hatshepsut Hole. And it is the one context sealed under Thutmose the Third's reign. Something was buried there. What?"
+            },
+            {
+              "id": 22,
+              "narration": "Here is what the hole establishes. The causeway covered it, so whatever lay inside was there before the causeway was built. Wong counts seven small kneeling statues. Five had no facial damage. Of six heads found in the hole, five were undamaged. Now, what it does not establish. The intent of whoever buried them. Wong says the statues appear to have been used as in-fill, 'without much deliberation'. That is his reading, not a verdict. A pit does not confess. It only holds."
+            },
+            {
+              "id": 23,
+              "narration": "Herbert Winlock, who led the Met's excavations, read the fragmented statues as evidence of spite. It was a compelling story. Once you have seen a chiseled name on a wall, it is easy to see the same anger in a broken face. But the finds in the pit invite a different question. If the point was to destroy the face, why were so many faces still there?"
+            },
+            {
+              "id": 24,
+              "narration": "A royal name could sit inside an oval frame called a cartouche. At Deir el-Bahri, parts of Hatshepsut's names and images were cut away. That kind of selective removal is different from natural wear. The wall tells us what was singled out. It does not tell us what the person ordering the work hoped to achieve."
+            },
+            {
+              "id": 25,
+              "narration": "At Karnak, another feature has been read as a concealment: masonry built around Hatshepsut's obelisks. Reading someone's intention from that wall takes an inference. Stone can show that someone built around the monuments without explaining why. In the temple reliefs, though, the selective cutting of her names and figures is harder to mistake."
+            },
+            {
+              "id": 26,
+              "narration": "Now the statues. Here the picture changes. The breaks fall in familiar places: the neck, the waist, the feet. Bases are often missing. And the faces, the part we might expect an enemy to destroy first, are often intact. Jun Yi Wong set this out in a 2025 study in Antiquity. Picture the two kinds of evidence side by side. A chiselled cartouche, cut with intent. A statue of a king, split at a seam. Both are broken. They are not broken in the same way. And that difference is the whole problem."
+            },
+            {
+              "id": 27,
+              "narration": "Wong sorted the freestanding statues into two groups. Group A: nine statues with faces intact, or nearly so. They were found in a small area, mostly in the Hatshepsut Hole and the nearby quarry. Group B: nine statues with damage to the face. These were scattered more widely, and not one was found near-complete. Eighteen statues in all have at least part of the head recovered. Set them side by side. Whole faces in a pit. Marked faces over wider ground. It looks like a pattern. But look at how small it is."
+            },
+            {
+              "id": 28,
+              "narration": "And now the warning, which Wong himself gives. Eighteen is a small sample. Many findspots are vague. Depths were rarely recorded, in digs carried out a century ago, by people who were not asking our questions. Rubble was moved, and moved again. So a pattern in this data is a hint, not a proof. A careful historian holds it lightly. The honest picture is a crime scene that was disturbed before anyone knew it was one. We can see the stones. We can't see the hands."
+            },
+            {
+              "id": 29,
+              "narration": "So what else could explain it? Wong offers a hypothesis, and he calls it that. Perhaps the statues were deactivated. A statue could hold ritual power, and ending that power might mean breaking it. After that, the stone was useful. He points to a stone house built mostly from fragments of Osiride statues, to tools made from the pieces, and to missing bases in the hole. Reuse, he notes, continued into the Graeco-Roman period. He does not deny that she was persecuted. But he concludes that the evidence does not allow a definitive answer."
+            },
+            {
+              "id": 30,
+              "narration": "Here is what we gain by refusing the easy story. A damaged statue, by itself, cannot say who broke it or why. Break marks do not carry a motive. A wall is different. An erased name shows that someone with authority wanted it gone. A broken statue shows that stone was broken, moved, reused or buried, and that later disturbance may have done the rest. So sort the claims. Proven: her names were cut from walls. Argued: that this was a campaign, and that some statues were deactivated. Unknown: who gave the order, and what they felt."
+            },
+            {
+              "id": 31,
+              "narration": "Go back to the statue in New York. Its head and body turned up separately, and the Met credits an exchange with reuniting them. You can still see a face on a figure that had been broken apart. That survival is evidence of how uneven the damage could be. The join is not a signature. It cannot tell us the identity or the motive of the person who broke the stone."
+            },
+            {
+              "id": 32,
+              "narration": "The more we learn about the statues, the less they look like a shortcut to the answer. The deliberate work on the walls still needs explaining. So does the long gap between Hatshepsut's death and the campaign. To understand why that gap matters, look at the version of the royal line that came after her."
+            },
+            {
+              "id": 33,
+              "narration": "In later royal lists, Hatshepsut could be left out of the line of kings. A list can make a reign disappear for the reader without destroying every monument it left behind. That's a different piece of evidence from the stone that turned up at the temple. It shows a choice about whose reign was remembered, but it doesn't tell us who made every one of those choices, or why."
+            },
+            {
+              "id": 34,
+              "narration": "Then came the long afterlife of the stone. Pieces of her statues were left where they fell, buried in rubble, or put to new work. Jun Yi Wong's study points to a house built largely from Osiride fragments, and to tools made from broken pieces. Reuse went on into the Graeco-Roman period, centuries after her reign. Earthquakes, weather and slow decay will have added their own damage. So the broken faces we inherit carry many hands. Some may be angry. Some may be practical. Some are simply time."
+            },
+            {
+              "id": 35,
+              "narration": "Why wait? There is no answer written on the wall. But the delay changes what counts as a good explanation. An immediate outburst of personal revenge is a poor fit for a campaign that began much later. One possibility is that the way Egypt remembered its rulers mattered anew when a successor was coming to the throne. That's a political interpretation, not something an excavator can read off a broken statue."
+            },
+            {
+              "id": 36,
+              "narration": "That political question is about the decision to target Hatshepsut's place in the royal record. The question of what happened to individual statues is different. Some breaks may have come with removal or ritual deactivation. Some pieces were reused long afterward. Different people may have broken or moved the same object for different reasons. No single motive has to account for every mark on every stone."
+            },
+            {
+              "id": 37,
+              "narration": "In the nineteenth century, the Prussian Egyptologist Richard Lepsius found the head of one of the kneeling statues, and it was taken to Berlin. By the time the Met's excavators found the body's fragments in Egypt in 1930, the head and body had been apart for decades. For the rest of the story we have to turn from ancient intention to the patient work of fitting surviving pieces together."
+            },
+            {
+              "id": 38,
+              "narration": "The Met's expedition worked around the temple across several seasons. Fragments were recovered from more than one location, and the records do not always tell modern researchers exactly where each piece lay. The museum does give us a date for the discovery of the body fragments of the statue we've been following: 1930. That precision belongs to one object, not to everything found around the site."
+            },
+            {
+              "id": 39,
+              "narration": "The museum credits Herbert Winlock with organizing the exchange that brought the head and body fragments back together. The result is the figure we started with: still on its knees, holding two round offering vessels. You can see a king performing a ritual. You can also see stone that fell out of a royal temple's story and came back into a museum's."
+            },
+            {
+              "id": 40,
+              "narration": "Winlock tried to explain how one king's statues had ended up in pieces. Wong went back to the records and asked what happened to each kind of statue, where it was found and which parts survived. The result doesn't make the erasure less real. It gives us a better reason to look closely at the type of damage before deciding what made it."
+            },
+            {
+              "id": 41,
+              "narration": "A wall can preserve the deliberate outline of something removed. A surviving statue can bear damage from removal, transport, reuse and time. Both are evidence. They just answer different questions. When we give each kind of evidence its own question, the missing names and the surviving faces stop contradicting each other."
+            },
+            {
+              "id": 42,
+              "narration": "Back in the gallery, the head and body are together again. Hatshepsut's names and images were targeted long after her death. The delay makes an old tale of immediate revenge hard to sustain. But this face belongs to a piece of stone with a longer history than the campaign against her. Whoever cut out the names could change what a wall said. They could not erase every way she would be seen again."
+            }
+          ]
+          NARRATION_JSON
+          mkdir -p narration
           python - <<'PY'
-          import base64, json, os, pathlib, urllib.request, urllib.error
-          text = pathlib.Path("opening.txt").read_text().strip()
-          assert 150 < len(text) < 900
-          body = {"text": text, "voice": os.environ["TTS_VOICE"], "outputFormat": "mp3",
-                  "providerOptions": {"elevenlabs": {"voiceSettings": {"stability": 0.35, "similarityBoost": 0.8}}}}
-          req = urllib.request.Request("https://ai-gateway.vercel.sh/v4/ai/speech-model",
-             data=json.dumps(body).encode(), headers={
-               "Authorization": "Bearer " + os.environ["AI_GATEWAY_API_KEY"],
-               "ai-gateway-protocol-version": "0.0.1", "ai-speech-model-specification-version": "4",
-               "ai-model-id": os.environ["TTS_MODEL"], "Content-Type": "application/json"})
-          try:
-              with urllib.request.urlopen(req, timeout=120) as response:
-                  audio = base64.b64decode(json.load(response)["audio"], validate=True)
-          except urllib.error.HTTPError as error:
-              detail = error.read(8192).decode("utf-8", "replace").lower()
-              if any(p in detail for p in ("insufficient credit", "credit balance", "out of credits", "no credits")):
-                  kind = "insufficient credits"
-              elif any(p in detail for p in ("budget", "spend limit")):
-                  kind = "budget or spend limit"
-              else:
-                  kind = "unclassified response"
-              raise SystemExit(f"Gateway voice HTTP {error.code}: {kind}")
-          assert len(audio) > 10000
-          pathlib.Path("opening.mp3").write_bytes(audio)
-          print(f"Received {len(audio)} bytes of speech for {len(text)} characters")
+          import base64, concurrent.futures, json, os, pathlib, time, urllib.request, urllib.error
+          pieces = json.loads(pathlib.Path("narration.json").read_text())
+          assert [p["id"] for p in pieces] == list(range(3,43))
+          def voice(p):
+              i, text = p["id"], p["narration"]
+              body = {"text": text, "voice": os.environ["TTS_VOICE"], "outputFormat":"mp3",
+                      "providerOptions":{"elevenlabs":{"voiceSettings":{"stability":0.35,"similarityBoost":0.8}}}}
+              req = urllib.request.Request("https://ai-gateway.vercel.sh/v4/ai/speech-model",
+                    data=json.dumps(body).encode(),headers={
+                       "Authorization":"Bearer "+os.environ["AI_GATEWAY_API_KEY"],
+                       "ai-gateway-protocol-version":"0.0.1","ai-speech-model-specification-version":"4",
+                       "ai-model-id":os.environ["TTS_MODEL"],"Content-Type":"application/json"})
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req, timeout=80) as response:
+                          audio = base64.b64decode(json.load(response)["audio"], validate=True)
+                      if len(audio) < 10000: raise ValueError("short audio")
+                  except urllib.error.HTTPError as e:
+                      if e.code not in (429, 500, 502, 503, 504):
+                          return i, f"HTTP {e.code}"
+                      time.sleep(4*(attempt+1)); continue
+                  except (TimeoutError, urllib.error.URLError, ValueError, KeyError):
+                      time.sleep(4*(attempt+1)); continue
+                  pathlib.Path(f"narration/{i:02d}.mp3").write_bytes(audio)
+                  return i, "ok"
+              return i, "transient failure"
+          results=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              for i,status in pool.map(voice,pieces):
+                  results.append({"id":i,"status":status})
+                  print(f"Chapter audio {i:02d}: {status}",flush=True)
+          pathlib.Path("narration/status.json").write_text(json.dumps(results))
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: hatshepsut-opening-voice
-          path: |
-            opening.mp3
-            opening.txt
-          retention-days: 14
+          name: hatshepsut-full-narration
+          path: narration
+          retention-days: 3
