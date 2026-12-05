@@ -18,6 +18,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from .visual_variety import require_unique_images, require_unique_prompts
 from .config import (ART_STYLE, CACHE_DIR, GATEWAY_URL, IMAGE_MODEL, IMAGE_PROVIDER, IMAGE_QUALITY,
                      IMAGE_SIZE, IMAGE_WORKERS)
 
@@ -166,6 +167,7 @@ def illustrate(script: dict, out_dir: Path, provider: str = IMAGE_PROVIDER, log=
             path = img_dir / f"s{si:03d}_{ki}.jpg"
             shot["file"] = f"images/{path.name}"
             jobs.append((safe_prompt(expand(shot["image"], script)), path))
+    require_unique_prompts(p for p, _ in jobs)
     log(f"illustrations: {len(jobs)} shots via {provider}")
     # Prove the provider works before starting parallel requests; cache the real first image.
     if jobs and provider != "placeholder":
@@ -176,5 +178,6 @@ def illustrate(script: dict, out_dir: Path, provider: str = IMAGE_PROVIDER, log=
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=IMAGE_WORKERS if provider != "placeholder" else 4) as ex:
         list(ex.map(lambda j: generate(j[0], j[1], provider), jobs_remaining))
+    require_unique_images(p for _, p in jobs)
     log(f"illustrations done in {time.time() - t0:.0f}s")
     return [p for _, p in jobs]
