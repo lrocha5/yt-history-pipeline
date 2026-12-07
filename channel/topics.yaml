@@ -37,70 +37,41 @@ topics:
   working_title: The Man Stalin Removed From a Photograph
   angle: Nikolai Yezhov, head of the NKVD, executed in 1940 and retouched out of the canal photo with Stalin.
   status: todo
-- id: marino-faliero
-  pillar: erased
-  working_title: The Black Shroud in Venice's Hall of Doges
-  angle: Doge Marino Faliero beheaded in 1355 for a coup; his portrait replaced with a painted black cloth.
-  status: todo
-- id: akhenaten-amarna
-  pillar: erased
-  working_title: The Pharaoh Egypt Called 'That Criminal'
-  angle: Akhenaten's religious revolution, Amarna abandoned, his name removed from king lists.
-  status: todo
-- id: sejanus
-  pillar: erased
-  working_title: From Rome's Second Man to Unperson in One Day
-  angle: 'Sejanus in 31 AD: the Senate letter from Tiberius, the execution, statues torn down.'
-  status: todo
-- id: year-without-summer
-  pillar: forgotten
-  working_title: '1816: The Year Summer Never Came'
-  angle: Tambora's 1815 eruption, snow in June in New England, famine in Europe; why nobody knew the cause then.
-  status: todo
-- id: london-beer-flood
-  pillar: forgotten
-  working_title: The Day a Wave of Beer Hit London
-  angle: Meux brewery vat failure in St Giles, 1814; eight dead; the inquest ruled it an act of God.
-  status: todo
-- id: carrington-event
-  pillar: forgotten
-  working_title: '1859: The Night the Telegraph Lines Caught Fire'
-  angle: The Carrington solar storm, auroras near the tropics, telegraphs running without batteries.
-  status: todo
 - id: halifax-explosion
   pillar: forgotten
   working_title: The Biggest Explosion Before the Atomic Bomb
   angle: Halifax Harbour, 6 December 1917, the Mont-Blanc and the Imo; Vince Coleman's telegraph warning.
-  status: todo
-- id: cambyses-army
-  pillar: mystery
-  working_title: The Persian Army the Desert Swallowed
-  angle: Herodotus's account of 50,000 soldiers lost in a sandstorm; the evidence for and against.
-  status: todo
-- id: roanoke
-  pillar: mystery
-  working_title: 'Croatoan: What Really Happened at Roanoke'
-  angle: John White returns in 1590 to an empty colony; the archaeology at Hatteras and Site X.
-  status: todo
-- id: mary-celeste
-  pillar: mystery
-  working_title: The Ship Found Sailing With No One Aboard
-  angle: Mary Celeste found in 1872; separating the facts from Conan Doyle's fiction that replaced them.
-  status: todo
-- id: library-ashurbanipal
-  pillar: erased
-  working_title: The Fire That Saved a Library
-  angle: Nineveh sacked in 612 BC; the clay tablets baked hard by the fire; rediscovery in the 1850s.
   status: todo
 - id: princes-in-tower
   pillar: mystery
   working_title: Two Princes Walked Into the Tower and Vanished
   angle: Edward V and Richard of Shrewsbury, 1483; the 1674 bones; competing suspects.
   status: todo
-- id: tunguska
+- id: akhenaten-amarna
+  pillar: erased
+  working_title: The Pharaoh Egypt Called 'That Criminal'
+  angle: Akhenaten's religious revolution, Amarna abandoned, his name removed from king lists.
+  status: todo
+- id: year-without-summer
+  pillar: forgotten
+  working_title: '1816: The Year Summer Never Came'
+  angle: Tambora's 1815 eruption, snow in June in New England, famine in Europe; why nobody knew the cause then.
+  status: todo
+- id: mary-celeste
   pillar: mystery
-  working_title: Something Flattened 80 Million Trees in Siberia
-  angle: Tunguska 1908, the delayed 1927 Kulik expedition, airburst evidence.
+  working_title: The Ship Found Sailing With No One Aboard
+  angle: Mary Celeste found in 1872; separating the facts from Conan Doyle's fiction that replaced them.
+  status: todo
+- id: sejanus
+  pillar: erased
+  working_title: From Rome's Second Man to Unperson in One Day
+  angle: 'Sejanus in 31 AD: the Senate letter from Tiberius, the execution, statues torn down.'
+  status: todo
+- id: general-slocum
+  pillar: forgotten
+  working_title: New York's Deadliest Day Before 9/11
+  angle: The excursion steamer General Slocum burns in the East River on 15 June 1904 with over 1,000 dead, mostly German-American
+    families from Little Germany; the inquiry, the lifeboats and the single conviction.
   status: todo
 - id: antikythera
   pillar: mystery
@@ -116,4 +87,63 @@ topics:
   pillar: forgotten
   working_title: The Year Civilization Almost Ended (1177 BC)
   angle: Sea Peoples, Medinet Habu reliefs, the Ugarit letters never sent.
+  status: todo
+- id: tunguska
+  pillar: mystery
+  working_title: Something Flattened 80 Million Trees in Siberia
+  angle: Tunguska 1908, the delayed 1927 Kulik expedition, airburst evidence.
+  status: todo
+- id: library-ashurbanipal
+  pillar: erased
+  working_title: The Fire That Saved a Library
+  angle: Nineveh sacked in 612 BC; the clay tablets baked hard by the fire; rediscovery in the 1850s.
+  status: todo
+- id: carrington-event
+  pillar: forgotten
+  working_title: '1859: The Night the Telegraph Lines Caught Fire'
+  angle: The Carrington solar storm, auroras near the tropics, telegraphs running without batteries.
+  status: todo
+- id: roanoke
+  pillar: mystery
+  working_title: 'Croatoan: What Really Happened at Roanoke'
+  angle: John White returns in 1590 to an empty colony; the archaeology at Hatteras and Site X.
+  status: todo
+- id: marino-faliero
+  pillar: erased
+  working_title: The Black Shroud in Venice's Hall of Doges
+  angle: Doge Marino Faliero beheaded in 1355 for a coup; his portrait replaced with a painted black cloth.
+  status: todo
+- id: messina-earthquake
+  pillar: forgotten
+  working_title: The Earthquake That Drowned a City in Minutes
+  angle: Messina, 28 December 1908, a major earthquake followed by a tsunami kills tens of thousands in Sicily and Calabria;
+    the relief effort and the contemporary eyewitness accounts.
+  status: todo
+- id: flannan-isles
+  pillar: mystery
+  working_title: Three Lighthouse Keepers Vanished and the Log Said Why
+  angle: December 1900, the relief boat finds the Flannan Isles lighthouse empty; the Northern Lighthouse Board inquiry,
+    the log entries and the competing explanations.
+  status: todo
+- id: domitian-memory
+  pillar: erased
+  working_title: The Emperor the Senate Voted Out of History
+  angle: Domitian is assassinated in 96 AD and the Senate decrees damnatio memoriae; inscriptions chiseled away, and
+    what Pliny and Suetonius wrote afterward.
+  status: todo
+- id: london-beer-flood
+  pillar: forgotten
+  working_title: The Day a Wave of Beer Hit London
+  angle: Meux brewery vat failure in St Giles, 1814; eight dead; the inquest ruled it an act of God.
+  status: todo
+- id: cambyses-army
+  pillar: mystery
+  working_title: The Persian Army the Desert Swallowed
+  angle: Herodotus's account of 50,000 soldiers lost in a sandstorm; the evidence for and against.
+  status: todo
+- id: new-england-dark-day
+  pillar: forgotten
+  working_title: The Day Noon Turned to Midnight in New England
+  angle: On 19 May 1780 a dark sky fell over New England at midday; contemporary diaries and legislative records, and
+    the later identification of wildfire smoke as the likely cause.
   status: todo
